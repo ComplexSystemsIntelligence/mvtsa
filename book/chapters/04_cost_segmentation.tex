@@ -1,0 +1,85 @@
+\chapter{Cost-based segmentation}\label{ch:cost}
+
+\begin{roadmap}
+Most segmentation methods minimize a sum of segment costs, \cref{eq:found:objective}. This chapter takes the three ingredients apart. The \emph{cost} decides which changes are seen: shifts of the level, the variance, the correlation, the trend, the dynamics or the relation between variables. The \emph{search} decides how the minimum is found: exactly by dynamic programming, or greedily by merging or splitting segments. The \emph{selection} decides how many segments there are. Bottom-up merging receives special attention: one run produces a whole hierarchy of segmentations, which the package exposes as a merge tree with a segmentogram, merge persistence and the relative reduction rate of the cost.
+\end{roadmap}
+
+\section{Segment costs}\label{sec:cost:costs}
+
+A cost $\ell(a,b)$ measures how badly one model fits the samples of the segment $[a,b)$. \Cref{tab:cost:costs} lists the costs of the package. Every cost precomputes what it can on the whole series in \code{fit}, so that \code{error(a, b)} is cheap: the L2 and linear costs need only cumulative sums of the samples and of their products with time, the Gaussian and PCA costs cumulative sums of the outer products $\vx_t\vx_t\T$, from which the covariance of any segment, and hence its eigenvalues, follows in $O(n^2)$ plus an eigendecomposition.
+
+\begin{table}[htbp]\centering\small
+\caption{Segment costs. $\bar\vx_{ab}$ and $\hat\mSigma_{ab}$ are the mean and covariance of the segment, $\lambda_i$ its eigenvalues in decreasing order, $k$ a kernel.}\label{tab:cost:costs}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X l@{}}\toprule
+Cost & $\ell(a,b)$ & detects \\\midrule
+\code{"l2"} & $\sum_{t=a}^{b-1}\lVert\vx_t-\bar\vx_{ab}\rVert^2$ & level \\
+\code{"l1"} & $\sum_t\lVert\vx_t-\operatorname{med}_{ab}\rVert_1$ & level, robustly \\
+\code{"normal"} & $(b-a)\log\det\hat\mSigma_{ab}$ & level, variance, correlation \\
+\code{"linear"} & residual sum of squares of a line in $t$ per variable & trend \\
+\code{"ar"} & residual sum of squares of an AR($q$) model per variable & dynamics (univariate) \\
+\code{"kernel"} & $\sum_t k(\vx_t,\vx_t)-\frac{1}{b-a}\sum_{s,t}k(\vx_s,\vx_t)$ & distribution \\
+\code{"pca"} & $(b-a)\sum_{i>p}\lambda_i$ ($Q$), $(b-a)\sum_{i\le p}\lambda_i$ ($\Tsq$) & correlation structure \\
+\code{"regression"} & residual of regressing the targets on the other variables & relation between variables \\\bottomrule
+\end{tabularx}
+\end{table}
+
+The kernel cost with a Gaussian kernel compares segment distributions in a reproducing kernel Hilbert space \cite{harchaoui2007kernel,arlot2019kernel}; for long series it can use random Fourier features. The PCA cost, which sums the $Q$ or the (unscaled) $\Tsq$ statistics of the samples under the local PCA model of the segment, is the subject of \cref{ch:latent}; its two parts add up to the L2 cost. The regression cost is the model-based cost of the energy-targeting segmentation of Abonyi, Kulcs\'ar, Balaton and Nagy \cite{abonyi2013energy}: a segment is homogeneous if one linear model predicts the key indicator from the operating variables. The example below compares five costs on a series with changes of the level, the variance and the correlation: the Gaussian and kernel costs see every change, the L2 and linear costs only the level shifts, the PCA cost only the correlation changes.
+
+\pysnippet{examples/02_cost_segmentation/plot_01_costs_and_search.py}{costs}
+
+\section{Search strategies}\label{sec:cost:search}
+
+\paragraph{Exact search.} For a fixed number of segments, \eqref{eq:found:objective} is solved exactly by the dynamic program of segment neighbourhoods \cite{auger1989}: with $F_k(t)$ the minimal cost of $[0,t)$ in $k$ segments, $F_k(t)=\min_{s<t}\{F_{k-1}(s)+\ell(s,t)\}$, which costs $O(cT^2)$ evaluations of $\ell$ (\code{OptimalPartition}). With a penalty instead of a fixed $c$, optimal partitioning computes $F(t)=\min_{s<t}\{F(s)+\ell(s,t)+\beta\}$; PELT prunes every candidate $s$ that can never become optimal again, $F(s)+\ell(s,t)>F(t)$, and runs in linear expected time when the number of change points grows with $T$ \cite{killick2012pelt} (\code{PELT}). The default penalty is of BIC type, the number of segment parameters times $\log T$ (scaled by a robust noise variance for least-squares costs); \code{penalty\_path} traces the number of change points over a range of penalties, in the spirit of CROPS \cite{haynes2017crops}.
+
+\paragraph{Greedy searches.} Top-down or binary segmentation splits recursively at the point that decreases the cost most \cite{scott1974} (\code{TopDown}). Bottom-up segmentation starts from many small segments and repeatedly merges the adjacent pair whose union increases the cost least \cite{keogh2001swab,himberg2001} (\code{BottomUp}, \cref{alg:cost:bu}). The sliding window grows a segment until its cost exceeds a threshold (\code{SlidingWindow}); SWAB combines a sliding buffer with bottom-up merging inside it for on-line use \cite{keogh2001swab} (\code{SWAB}). The window discrepancy method scores every position by the cost reduction of splitting a window centred on it and picks the peaks (\code{WindowDiscrepancy}). \Cref{fig:cost:search} compares the strategies with the Gaussian cost.
+
+\begin{algobox}{Bottom-up segmentation with a merge tree}{cost:bu}
+\KwIn{series $\mX$, cost $\ell$, initial segment length $m$, stopping rule (number of segments $c$, penalty $\beta$ or maximal cost)}
+\KwOut{segmentation $\Ss$ and merge tree (removed change points, merge criteria, total costs)}
+cut $[0,T)$ into segments of length $m$\;
+\For{every pair of adjacent segments $S_k,S_{k+1}$}{$\Delta_k\gets\ell(S_k\cup S_{k+1})-\ell(S_k)-\ell(S_{k+1})$\tcp*{merge cost}}
+\While{more than one segment remains}{
+  $k^\ast\gets\argmin_k\Delta_k$; record the removed change point, $\Delta_{k^\ast}$ and the new total cost\;
+  merge $S_{k^\ast}$ and $S_{k^\ast+1}$; recompute $\Delta_{k^\ast-1}$ and $\Delta_{k^\ast}$\;
+  \lIf{the stopping rule holds and no full tree is requested}{\textbf{break}}
+}
+\Return the segmentation at the requested level and the merge tree\;
+\end{algobox}
+
+\pysnippet{examples/02_cost_segmentation/plot_01_costs_and_search.py}{search}
+
+\exfig{02_cost_segmentation/plot_01_costs_and_search_1}[PELT with the Gaussian cost]{A series with changes of the level, the variance and the correlation, segmented by PELT with the Gaussian cost; true change points as orange marks at the top. Produced by \code{examples/02\_cost\_segmentation/plot\_01\_costs\_and\_search.py}.}{cost:search}
+
+Bottom-up merging is the workhorse of this book. It is simple, fast with a heap of merge costs, and it works with \emph{any} cost, including costs that have no cumulative-sum shortcut and dissimilarities between adjacent segments that are not costs at all (\cref{sec:modern:predictive}). Its initial segment length matters: segments must hold enough samples for the model of the cost -- for a PCA model of $n$ variables with $L$ lags, at least a few times $n(L+1)$.
+
+\section{The merge hierarchy}\label{sec:cost:tree}
+
+A bottom-up run that continues to a single segment produces every segmentation from the finest to the coarsest, each obtained from the previous one by removing one change point. The package keeps this hierarchy as a \code{MergeTree}: the initial change points, the change point removed by every merge, the merge criteria and the total cost after every merge. \code{cut(c)} returns the change points of the level with $c$ segments, \code{cost\_curve} the total cost as a function of $c$, \code{levels} all segmentations. Two new tools make the hierarchy readable (\cref{fig:cost:segmentogram}).
+
+\paragraph{Segmentogram.} The segmentogram draws the levels of the hierarchy as rows -- the finest at the bottom, the coarsest at the top -- with the change points of every level as ticks. A change point that survives many merges forms a long vertical line; spurious boundaries disappear after a few merges.
+
+\paragraph{Merge persistence.} In analogy with topological persistence, every initial change point is \emph{born} at level zero and \emph{dies} when it is removed. Measuring the death on the scale of the merge criterion -- the running maximum of the merge costs, so that the levels form a filtration -- makes the persistence comparable across change points: a boundary between genuinely different segments is removed only at a high merge cost. The change points ranked by persistence give the most important boundaries first, and a large gap in the logarithmic persistences suggests the number of segments.
+
+\pysnippet{examples/02_cost_segmentation/plot_02_segmentogram.py}{tree}
+
+\exfig{02_cost_segmentation/plot_02_segmentogram_1}[Segmentogram and merge persistence]{Segmentogram of a bottom-up run with the PCA cost on a series with five correlation regimes (rows: levels with 2 to 12 segments) and the persistence of the change points (right). The four true boundaries survive to the top; the others vanish within a few merges. Produced by \code{examples/02\_cost\_segmentation/plot\_02\_segmentogram.py}.}{cost:segmentogram}
+
+\section{How many segments?}\label{sec:cost:selection}
+
+The total cost decreases monotonically with the number of segments, so it cannot choose $c$ by itself. The package offers five rules (\code{select\_n\_segments}):
+\begin{itemize}
+  \item \emph{knee}: the point of the normalized cost curve farthest from the chord between its end points;
+  \item \emph{relative reduction rate}: Bank\'o's $RR(c)=\bigl(\ell_{c-1}-\ell_c\bigr)/\ell_{c-1}$, the relative decrease of the total cost when a segment is added \cite{banko2015phd}; the number of segments is the last $c$ before the reduction falls below a threshold (\cref{fig:cost:rr});
+  \item \emph{BIC}: $T\log(\ell_c/T)+k\,c\log T$ for Gaussian errors with $k$ parameters per segment;
+  \item \emph{permutation test}: the cost reduction from $c-1$ to $c$ segments is compared with the reductions after permuting the samples inside the segments of the coarser level, which keeps the coarse structure and destroys the finer one; $c$ grows while the reduction is significant \cite{vasko2002};
+  \item \emph{persistence}: the largest gap of the logarithmic merge persistences (\cref{sec:cost:tree}).
+\end{itemize}
+They agree when the segments are clearly different and disagree otherwise, which is itself informative; the stability analysis of \cref{sec:eval:stability} provides an independent check.
+
+\pysnippet{examples/02_cost_segmentation/plot_03_number_of_segments.py}{rules}
+
+\exfig[0.8\textwidth]{02_cost_segmentation/plot_02_segmentogram_2}[Cost curve and relative reduction rate]{Total cost (line) and relative reduction rate $RR(c)$ (bars) of the hierarchy of \cref{fig:cost:segmentogram}. The reduction rate collapses after $c=5$, the true number of segments. Produced by \code{examples/02\_cost\_segmentation/plot\_02\_segmentogram.py}.}{cost:rr}
+
+\begin{summarybox}{Cost-based segmentation}
+A segmentation method combines a cost, a search and a selection rule. Costs decide what is homogeneous: levels (L2, L1), distributions (Gaussian, kernel), trends (linear), dynamics (AR), correlation structure (PCA), relations between variables (regression). Exact searches (optimal partitioning, PELT) minimize \eqref{eq:found:objective}; greedy ones (top-down, bottom-up, sliding window, SWAB) approximate it quickly and work with any cost. A full bottom-up run yields a merge tree: its segmentogram, the persistence of its change points and the relative reduction rate of its cost curve support the choice of the number of segments, together with the knee, BIC and permutation-test rules. In \code{mvtsa}: \code{get\_cost}, \code{BottomUp}, \code{TopDown}, \code{OptimalPartition}, \code{PELT}, \code{SWAB}, \code{MergeTree}, \code{select\_n\_segments}, \code{penalty\_path}.
+\end{summarybox}

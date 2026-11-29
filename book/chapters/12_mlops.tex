@@ -1,0 +1,63 @@
+\chapter{Model operations}\label{ch:mlops}
+
+\begin{roadmap}
+An analysis that runs once in a notebook is an experiment; an analysis that runs every day on new data is a model in operation, and it has to be reproducible, versioned, monitored and documented. This chapter shows how \code{mvtsa} supports the life cycle of time-series models: configurations as code, an analysis pipeline that learns regimes and labels new data, model files with integrity checks, a registry with stages, experiment tracking, data contracts, drift monitoring and model cards. The layer is deliberately light -- files and JSON -- and mirrors to MLflow when it is available \cite{zaharia2018mlflow}.
+\end{roadmap}
+
+\section{The life cycle}\label{sec:mlops:cycle}
+
+\Cref{fig:mlops:cycle} shows the life cycle the package supports. An analysis is designed and tuned on historical data (\cref{ch:eval}); its configuration is written to a file; the fitted model is saved with its metadata and registered; the production version labels new data; a monitor compares every new batch with the reference data and raises an alert when the data drift; the alert triggers a new round of analysis. Every arrow of the figure is a function of the package.
+
+\begin{figure}[htbp]\centering
+\adjustbox{max width=\textwidth}{\begin{tikzpicture}[node distance=6mm and 8mm, every node/.style={font=\footnotesize}]
+  \node[data, minimum width=26mm] (hist) {historical data};
+  \node[block, right=of hist, minimum width=30mm] (design) {design and tune\\[-1pt]\scriptsize \code{Benchmark}, \code{grid\_search}};
+  \node[block, right=of design, minimum width=26mm] (cfg) {configuration\\[-1pt]\scriptsize \code{to\_config}, YAML};
+  \node[block, below=of cfg, minimum width=26mm] (fit) {fit and save\\[-1pt]\scriptsize \code{save\_model}};
+  \node[block, left=of fit, minimum width=30mm] (reg) {registry\\[-1pt]\scriptsize staging $\to$ production};
+  \node[result, left=of reg, minimum width=26mm] (prod) {label new data\\[-1pt]\scriptsize \code{predict}};
+  \node[result, below=of reg, minimum width=30mm] (mon) {monitor drift\\[-1pt]\scriptsize \code{DriftMonitor}};
+  \node[data, left=of mon, minimum width=26mm] (new) {new batches};
+  \node[block, right=of mon, minimum width=26mm] (card) {document\\[-1pt]\scriptsize \code{model\_card}};
+  \draw[arrow] (hist) -- (design); \draw[arrow] (design) -- (cfg); \draw[arrow] (cfg) -- (fit);
+  \draw[arrow] (fit) -- (reg); \draw[arrow] (reg) -- (prod); \draw[arrow] (new) -- (mon);
+  \draw[arrow] (reg) -- (mon); \draw[arrow] (fit) -- (card);
+  \draw[arrow, fcverm] (mon.west) ++(0,-0.15) -| ([xshift=-6mm]hist.south west) -- (hist.west) node[pos=0.4, left, text=fcverm, font=\scriptsize] {alert};
+\end{tikzpicture}}
+\caption[Life cycle of a time-series model]{Life cycle of a time-series model in \code{mvtsa}: design on historical data, configuration as code, fitted and registered models, production use, drift monitoring that triggers a new analysis, and documentation.}
+\label{fig:mlops:cycle}
+\end{figure}
+
+\section{Configurations and pipelines}\label{sec:mlops:config}
+
+Every object of the package -- segmenters, costs, warping models, clusterers, pipelines, nested ensembles -- is written to a plain dictionary by \code{to\_config} and rebuilt by \code{from\_config}; \code{save\_config} and \code{load\_config} store the dictionary as JSON or YAML. A configuration file under version control is the reproducible description of an analysis. \code{AnalysisPipeline} is the deployable unit: it standardizes the data, segments them, learns recurring regimes by clustering the segment models of the training data (Gaussian descriptors and the 2-Wasserstein distance by default) and labels the segments of new data with the nearest regime model.
+
+\pysnippet{examples/10_mlops/plot_01_pipeline_registry.py}{config}
+
+\section{Model files, registry and tracking}\label{sec:mlops:registry}
+
+\code{save\_model} writes a model directory with the pickled object, its configuration and a metadata file: the versions of the package and its libraries, the creation time, a fingerprint of the training data, metrics and tags, and a SHA-256 hash of the model file that \code{load\_model} verifies, so that a corrupted or replaced file is detected before it is used. \code{ModelRegistry} keeps the versions of named models in a folder with stages -- staging, production, archived -- and loads the production version by name. \code{ExperimentTracker} records runs with their parameters, metrics, figures and models in local JSON files and mirrors them to MLflow when it is installed.
+
+\pysnippet{examples/10_mlops/plot_01_pipeline_registry.py}{registry}
+
+\section{Contracts and drift}\label{sec:mlops:drift}
+
+A model is valid only while the data look like the training data. A \code{DataContract} inferred from the reference data checks the schema (number and names of the variables), missing values and ranges of new data before anything else. The \code{DriftMonitor} checks every new batch against the reference in several ways: the fractions of samples beyond the $\Tsq$ and $Q$ limits of the reference PCA model (expected: the significance level), the Krzanowski similarity of the batch PCA model to the reference model, the largest per-variable Kolmogorov--Smirnov statistic, the population stability index of every variable,
+\begin{equation}\label{eq:mlops:psi}
+  \mathrm{PSI}=\sum_{b}\bigl(q_b-p_b\bigr)\log\frac{q_b}{p_b},
+\end{equation}
+with $p_b$ and $q_b$ the reference and current shares of bin $b$, and optionally the distribution of segment durations under a segmenter. An alert is raised when an exceedance rate is several times the significance level, the similarity falls below a threshold or a PSI exceeds 0.25. In \cref{fig:mlops:drift} the correlation structure of the process changes after the reference period; the $Q$ exceedance and the similarity react in the first batch after the change.
+
+\pysnippet{examples/10_mlops/plot_02_drift_monitoring.py}{drift}
+
+\exfig[0.75\textwidth]{10_mlops/plot_02_drift_monitoring_1}[Drift monitoring]{Batch-wise drift monitoring: Krzanowski similarity of every batch model to the reference model (circles) and the rate of $Q$ exceedances (squares); the true changes of the correlation structure are dashed. Produced by \code{examples/10\_mlops/plot\_02\_drift\_monitoring.py}.}{mlops:drift}
+
+\section{Model cards and the command line}\label{sec:mlops:cards}
+
+A model card documents what a model is for, on which data it was evaluated, how well it performed and where its limits are \cite{mitchell2019cards}; \code{model\_card} writes one in Markdown from the model's configuration, the metrics and free-text fields. Finally, the \code{mvtsa} command line segments a CSV file with any registered method and writes the segmentation and a plot, computes the distance matrix of a folder of series, monitors a file against a saved reference, and reports the installation -- the entry points for scheduled jobs.
+
+\pysnippet{examples/10_mlops/plot_03_tracking_cards.py}{card}
+
+\begin{summarybox}{Model operations}
+Configurations as code make analyses reproducible; \code{AnalysisPipeline} learns regimes and labels new data; model files carry versions, data fingerprints and integrity hashes; the registry manages versions and stages; the tracker records experiments locally and in MLflow; data contracts and the drift monitor -- $\Tsq$/$Q$ exceedances, PCA similarity, KS, PSI, segment durations -- tell when a model is no longer valid; model cards document it. In \code{mvtsa}: \code{to\_config}, \code{from\_config}, \code{AnalysisPipeline}, \code{save\_model}, \code{load\_model}, \code{ModelRegistry}, \code{ExperimentTracker}, \code{DataContract}, \code{DriftMonitor}, \code{model\_card}, the \code{mvtsa} command.
+\end{summarybox}

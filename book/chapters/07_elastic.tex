@@ -1,0 +1,70 @@
+\chapter{Elastic similarity}\label{ch:elastic}
+
+\begin{roadmap}
+Two series that follow the same pattern at different speeds are far apart in the Euclidean sense and close in any sensible one. This chapter develops the family of elastic measures that compensate time distortions: dynamic time warping with its constraints, step patterns and lower bounds; its variants for derivatives, phase penalties, local shape and multivariate data; the edit-type measures; the soft, differentiable relatives with their expected alignments; and the averaging, diagnosis and learning of warping. \Cref{ch:cbdtw} builds on these tools to warp sequences of segments instead of samples.
+\end{roadmap}
+
+\section{Dynamic time warping}\label{sec:elastic:dtw}
+
+The recursion \eqref{eq:found:dtw} defines DTW \cite{sakoe1978}; three choices refine it. The \emph{step pattern} fixes the allowed steps and their weights: in the symmetric pattern of type I every step costs $c_{ij}$, in the symmetric type II a diagonal step costs $2c_{ij}$ so that all paths have the same total weight $T_x+T_y$ and the distance can be normalized by it, and the asymmetric pattern lets only one of the series be stretched \cite{rabiner1993,giorgino2009dtw}. A \emph{penalty} added to every non-diagonal step discourages pathological warping. A \emph{global constraint} restricts the path to the Sakoe--Chiba band $\lvert i-j\rvert\le w$ \cite{sakoe1978} or to the Itakura parallelogram \cite{itakura1975}; besides speed, a band of a few per cent of the length often improves nearest-neighbour accuracy \cite{ratanamahatana2004window,ratanamahatana2005myths}. \code{dtw} returns the distance, \code{dtw\_path} the full result with the path and the matrices; \code{window\_mask} builds the constraints (integer half-width, fraction of the length, or \code{("itakura", s)} with maximal slope $s$).
+
+\pysnippet{examples/05_warping/plot_01_dtw_basics.py}{dtw}
+
+\exfig{05_warping/plot_01_dtw_basics_1}[A DTW alignment]{A DTW alignment of two warped copies of a two-bump signal; every third pair of matched samples is connected. Produced by \code{examples/05\_warping/plot\_01\_dtw\_basics.py}.}{elastic:alignment}
+
+\paragraph{Lower bounds.} Nearest-neighbour search under DTW is accelerated by lower bounds that are cheaper than DTW and discard most candidates. LB\_Kim compares the first, last, largest and smallest values \cite{kim2001lb}; LB\_Keogh compares the query with the envelope of the candidate under a band of half-width $r$ and lower-bounds the constrained DTW \cite{keogh2005lb}. \code{subsequence\_dtw} finds the best match of a short query anywhere in a long series by an open-begin, open-end recursion; \code{fast\_dtw} approximates DTW in linear time by refining a coarse path \cite{salvador2007fastdtw}.
+
+\pysnippet{examples/05_warping/plot_01_dtw_basics.py}{bounds}
+
+\section{Variants}\label{sec:elastic:variants}
+
+\paragraph{Derivative DTW} aligns the estimated derivatives instead of the values, which matches shapes rather than levels and avoids the singularities of DTW on series with different offsets \cite{keogh2001ddtw} (\code{ddtw}). \paragraph{Weighted DTW} multiplies the local cost by a logistic function of the phase difference, $w(\lvert i-j\rvert)=w_{\max}/\bigl(1+\exp(-g(\lvert i-j\rvert-m/2))\bigr)$, a soft band \cite{jeong2011wdtw} (\code{wdtw}). \paragraph{Amerced DTW} adds a constant penalty $\omega$ to every non-diagonal step; small $\omega$ gives DTW, large $\omega$ the Euclidean distance, and the penalty is easier to tune than a window \cite{herrmann2023adtw} (\code{adtw}). \paragraph{shapeDTW} aligns local shape descriptors (raw subsequences, slopes, PAA) of a window around every sample \cite{zhao2018shapedtw} (\code{shape\_dtw}). \paragraph{Multivariate DTW} has two strategies: the dependent one uses the squared Euclidean distance of the sample vectors as local cost (one path for all variables, \code{dtw}), the independent one warps every variable separately and sums the distances (\code{dtw\_independent}); neither dominates \cite{shokoohi2017dtwd}, and both extend to the other elastic measures \cite{shifaz2023elastic}.
+
+\section{Edit-type measures}\label{sec:elastic:edit}
+
+Edit distances count the cost of transforming one series into the other. LCSS matches samples within a tolerance $\varepsilon$ and a time window $\delta$ and counts the length of the longest common subsequence, ignoring outliers \cite{vlachos2002lcss}; EDR counts the edits needed under the same tolerance \cite{chen2005edr}. ERP charges gaps against a constant reference value $g$ and is a metric \cite{chen2004erp}. TWED combines edit operations with a stiffness parameter $\nu$ that penalizes time differences and a constant $\lambda$ for deletions, also a metric \cite{marteau2009twed}. MSM transforms one series into the other by move, split and merge operations with a cost $c$ for splits and merges \cite{stefan2013msm}. All are dynamic programs with the same $O(T_xT_y)$ structure as DTW and run in the same compiled kernels. \Cref{fig:elastic:variants} compares the measures on the Cylinder--Bell--Funnel problem \cite{saito1994cbf}, the classic test of elastic similarity: the three classes differ in shape, but the onsets and lengths of the events vary.
+
+\pysnippet{examples/05_warping/plot_02_dtw_variants.py}{variants}
+
+\exfig{05_warping/plot_02_dtw_variants_2}[Elastic measures on Cylinder--Bell--Funnel]{Leave-one-out 1-NN accuracy of thirteen measures on 45 Cylinder--Bell--Funnel series. All elastic measures beat the Euclidean distance; derivative DTW suffers from the noise of the derivatives. Produced by \code{examples/05\_warping/plot\_02\_dtw\_variants.py}.}{elastic:variants}
+
+\section{Soft alignment}\label{sec:elastic:soft}
+
+DTW is not differentiable: its minimum switches between paths. Soft-DTW replaces the minimum of the recursion by the soft minimum
+\begin{equation}\label{eq:elastic:softmin}
+  \operatorname{min}^\gamma(a_1,\dots,a_k)=-\gamma\log\sum_{i=1}^k e^{-a_i/\gamma},
+\end{equation}
+which tends to the minimum as $\gamma\to0$ \cite{cuturi2017softdtw}. The resulting value $\mathrm{sdtw}_\gamma(\mX,\mY)$ is differentiable, and its gradient with respect to the cost matrix is the \emph{expected alignment} $\mathbf{E}=\partial\,\mathrm{sdtw}_\gamma/\partial\mC$: the probability, under a Gibbs distribution over all paths, that $(i,j)$ are aligned. A backward recursion computes it at the cost of the forward pass. The expected alignment shows how certain an alignment is: a sharp ridge where the series match unambiguously, a diffuse band where they do not (\cref{fig:elastic:soft}). Because $\mathrm{sdtw}_\gamma(\mX,\mX)<0$, soft-DTW is not a proper dissimilarity; the soft-DTW divergence
+\begin{equation}\label{eq:elastic:divergence}
+  D_\gamma(\mX,\mY)=\mathrm{sdtw}_\gamma(\mX,\mY)-\tfrac12\mathrm{sdtw}_\gamma(\mX,\mX)-\tfrac12\mathrm{sdtw}_\gamma(\mY,\mY)
+\end{equation}
+is non-negative and zero only for identical series \cite{blondel2021divergence}. The global alignment kernel sums the exponentiated similarities of all paths and is positive definite, which makes it usable in kernel methods such as spectral clustering \cite{cuturi2007ga,cuturi2011gak} (\code{gak}). The shape-based distance SBD is one minus the maximal normalized cross-correlation over all shifts, computed with the fast Fourier transform \cite{paparrizos2015kshape} (\code{sbd}).
+
+\pysnippet{examples/05_warping/plot_03_soft_dtw.py}{soft}
+
+\exfig{05_warping/plot_03_soft_dtw_1}[Expected alignments of soft-DTW]{Expected alignments of soft-DTW for three temperatures, with the hard DTW path. At $\gamma=0.01$ the expectation concentrates on the DTW path; at $\gamma=1$ it spreads over many plausible paths. Produced by \code{examples/05\_warping/plot\_03\_soft\_dtw.py}.}{elastic:soft}
+
+\section{Averaging}\label{sec:elastic:averaging}
+
+The arithmetic mean of warped series blurs their features. DTW barycenter averaging (DBA) iterates two steps: align every series to the current average with DTW, then replace every sample of the average by the mean of the samples aligned to it \cite{petitjean2011dba} (\cref{alg:elastic:dba}). The soft-DTW barycenter minimizes the sum of soft-DTW values to the series by gradient descent \cite{cuturi2017softdtw}. The medoid -- the member with the smallest total distance -- is the robust alternative. Averages are the centres of $k$-means clustering under DTW (\cref{ch:cluster}).
+
+\begin{algobox}{DTW barycenter averaging (DBA)}{elastic:dba}
+\KwIn{collection $\mX^{(1)},\dots,\mX^{(N)}$; initial average $\mathbf{A}$ (e.g.\ the medoid); iterations $I$}
+\KwOut{average $\mathbf{A}$}
+\For{$I$ iterations}{
+  for every sample $\mathbf{a}_k$ of $\mathbf{A}$ start an empty list $L_k$\;
+  \For{every series $\mX^{(m)}$}{compute the DTW path between $\mathbf{A}$ and $\mX^{(m)}$; append every $\vx^{(m)}_j$ aligned to $\mathbf{a}_k$ to $L_k$\;}
+  $\mathbf{a}_k\gets$ mean of $L_k$ for every $k$\;}
+\end{algobox}
+
+\exfig[0.8\textwidth]{05_warping/plot_03_soft_dtw_2}[Arithmetic mean, DBA and soft-DTW barycenter]{Twelve warped noisy copies of a damped oscillation (grey) and three averages: the arithmetic mean blurs the oscillation, DBA and the soft-DTW barycenter keep its shape. Produced by \code{examples/05\_warping/plot\_03\_soft\_dtw.py}.}{elastic:dba}
+
+\section{Diagnosing and learning warping}\label{sec:elastic:learning}
+
+How much warping does a data set need? A warping path is summarized by its length relative to the series, the share of non-diagonal steps, the longest horizontal and vertical runs and the area between the path and the diagonal (\code{path\_statistics}); the warping function $\phi(i)$, the average aligned index of $\mY$ for every index of $\mX$, shows the distortion directly. The tightness of warping (ToW) of Bank\'o and Abonyi, the average path length relative to the number of aligned elements over many pairs, compares how much different measures warp \cite{banko2015mdpla} (\code{tightness\_of\_warping}, \cref{sec:cbdtw:pla}). A window can be learned by maximizing the leave-one-out 1-NN accuracy over candidate widths \cite{ratanamahatana2004window} (\code{learn\_window}), and the elastic ensemble lets several measures vote, each with a weight equal to its leave-one-out accuracy on the training collection \cite{lines2015ee} (\code{ElasticEnsemble}).
+
+\pysnippet{examples/05_warping/plot_04_diagnostics_learning.py}{window}
+
+\begin{summarybox}{Elastic similarity}
+DTW aligns two series by a monotone path of minimal cost; step patterns, penalties and Sakoe--Chiba or Itakura windows shape the path, and LB\_Kim and LB\_Keogh accelerate searches. Derivative, weighted, amerced and shape DTW change what is aligned or how warping is penalized; the dependent and independent strategies extend DTW to many variables. LCSS, EDR, ERP, TWED and MSM count edits; soft-DTW makes alignment differentiable and yields expected alignments, its divergence a proper dissimilarity; GAK is a positive definite kernel, SBD a fast shape distance. DBA and the soft-DTW barycenter average warped series. Path statistics, the tightness of warping, window learning and the elastic ensemble diagnose and tune warping. In \code{mvtsa}: \code{dtw}, \code{dtw\_path}, \code{window\_mask}, \code{lb\_keogh}, \code{ddtw}, \code{wdtw}, \code{adtw}, \code{shape\_dtw}, \code{lcss}, \code{edr}, \code{erp}, \code{twed}, \code{msm}, \code{soft\_dtw}, \code{soft\_dtw\_alignment}, \code{gak}, \code{sbd}, \code{dba}, \code{pairwise\_distances}.
+\end{summarybox}

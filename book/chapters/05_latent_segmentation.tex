@@ -1,0 +1,131 @@
+\chapter{Latent-variable segmentation}\label{ch:latent}
+
+\begin{roadmap}
+This chapter is the core of the group's contribution to segmentation. A segment is homogeneous if one latent-variable model -- a PCA model, a dynamic PCA model of the lagged variables, or a probabilistic PCA model inside a fuzzy cluster -- describes all of its samples. We start with the PCA costs of bottom-up segmentation, extend them to dynamics with dynamic PCA, run them on line with recursive PCA and a variable forgetting factor, make the segments fuzzy with the modified Gath--Geva algorithm, and finally segment historical data by the information they carry for parameter estimation. Each method answers a question that the costs of \cref{ch:cost} cannot.
+\end{roadmap}
+
+\section{PCA segmentation}\label{sec:latent:pca}
+
+Abonyi, Feil, N\'emeth and \'Arva observed that the homogeneity of a segment of process data is best measured by the hidden structure of the variables rather than by their means \cite{abonyi2003ida,abonyi2005mgg}: a segment is homogeneous if a PCA model with few components reconstructs its samples well. Bank\'o made this the cost of bottom-up segmentation \cite{banko2015phd}. For a segment $S$ with covariance eigenvalues $\lambda_1\ge\dots\ge\lambda_n$ and a local PCA model of $p$ components,
+\begin{equation}\label{eq:latent:pcacost}
+  \ell_Q(S)=\sum_{t\in S}Q_t=\lvert S\rvert\sum_{i=p+1}^{n}\lambda_i,\qquad
+  \ell_{\Tsq}(S)=\sum_{t\in S}\tilde T^2_t=\lvert S\rvert\sum_{i=1}^{p}\lambda_i,
+\end{equation}
+where $\tilde T^2_t=\lVert\vy_t\rVert^2$ is the unscaled Hotelling statistic used by Bank\'o, the variation inside the model. The $Q$ cost reacts to changes of the correlation structure, the $\Tsq$ cost to drifts within it, and their sum is the L2 cost (\cref{fig:latent:pcacost}). The aggregate can be the sum (long segments weigh more) or the mean (segments compete on equal terms). With cumulative outer-product sums, the covariance of any segment is available in $O(n^2)$ and the cost of a merge in one eigendecomposition. The number of components is a fixed integer or a fraction of explained variance, resolved once on the whole series and then kept fixed, so that all segments are compared with models of equal size.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \k/\h/\c in {1/2.2/fcblue, 2/0.9/fcblue, 3/0.35/fcverm, 4/0.22/fcverm, 5/0.15/fcverm}{
+    \fill[\c!55] (\k*0.75,0) rectangle ++(0.55,\h);
+    \node[font=\scriptsize, below] at (\k*0.75+0.27,0) {$\lambda_{\k}$};}
+  \draw[fcgray, dashed] (2.08,-0.1) -- (2.08,2.4);
+  \node[font=\footnotesize, text=fcblue, align=center] at (1.1,2.65) {$\ell_{\Tsq}$: inside the model\\[-2pt]\scriptsize (drift)};
+  \node[font=\footnotesize, text=fcverm!85!black, align=center] at (3.75,0.95) {$\ell_Q$: outside the model\\[-2pt]\scriptsize (broken correlation)};
+  \node[font=\scriptsize, text=fcgray] at (2.08,-0.6) {$p=2$};
+  \begin{scope}[xshift=7.9cm]
+    \node[block, minimum width=36mm] (a) at (0,1.9) {$\ell_Q+\ell_{\Tsq}=\ell_{L2}$};
+    \node[data, minimum width=36mm] (b) at (0,0.9) {sum: long segments weigh more};
+    \node[data, minimum width=36mm] (c) at (0,0) {mean: segments compete equally};
+  \end{scope}
+\end{tikzpicture}
+\caption[The two PCA costs of a segment]{The two PCA costs of a segment are sums of the eigenvalues of its covariance: those outside the $p$-dimensional model ($\ell_Q$) and those inside ($\ell_{\Tsq}$). Their sum is the L2 cost.}
+\label{fig:latent:pcacost}
+\end{figure}
+
+\pysnippet{examples/03_latent_segmentation/plot_01_pca_t2_q.py}{statistics}
+
+\noindent A closely related criterion compares adjacent segments directly instead of costing them one by one: \code{KrzanowskiSegmenter} merges neighbouring segments in the order of the dissimilarity $1-\spca$ of their PCA models, optionally adding a term for the distance of their means -- the bottom-up form of the similarity-driven merging that Dobos and Abonyi used for Fisher matrices (\cref{sec:latent:fisher}). On a series whose correlation structure switches while the variances stay equal, $Q$ finds every change and $\Tsq$ none, as expected. The loadings of the segment models (\cref{fig:latent:loadings}) explain the segmentation: every segment has its own first principal direction.
+
+\exfig{03_latent_segmentation/plot_01_pca_t2_q_2}[Loadings of the segment models]{First principal direction of the PCA model of every segment found by the $Q$ cost. The segments differ in how the four variables load on the common latent factor. Produced by \code{examples/03\_latent\_segmentation/plot\_01\_pca\_t2\_q.py}.}{latent:loadings}
+
+\section{Dynamic PCA segmentation}\label{sec:latent:dpca}
+
+When segments differ in their \emph{dynamics} -- a time constant, a damping, a dead time -- while their static correlations stay similar, a static PCA model sees little. Dynamic PCA \cite{ku1995dpca} fits the PCA model to the lag matrix \eqref{eq:found:lag}: an exact dynamic relation such as $y_{k}=a_1y_{k-1}+a_2y_{k-2}+b\,u_{k-1}$ becomes a static relation among the columns of $\mX_L$, i.e.\ a direction of (near-)zero variance, and a change of the parameters rotates this direction. Segmenting with the PCA costs of the lag matrix detects changes of the dynamics \cite{banko2011dpca,dobos2012ces}. Two details matter in practice. First, the initial segments must be long enough for a model of $n(L+1)$ variables; the package enforces at least $5n(L+1)$ samples. Second, the number of lags must be chosen. Ku, Storer and Georgakis count the near-zero eigenvalues of the lag-matrix covariance and increase $L$ until no new linear relation appears; slow dynamics and step-like inputs create approximate relations to which this count is sensitive. The package therefore also offers a criterion based on the smallest eigenvalue: the ratio $\lambda_{\min}/\lambda_{\max}$ drops by orders of magnitude at the lag that completes a dynamic relation and only slightly at superfluous lags, and the selected lag is the last drop larger than a factor (\code{select\_dpca\_lag}; default factor 8).
+
+\pysnippet{examples/03_latent_segmentation/plot_02_dynamic_pca.py}{dpca}
+
+\pysnippet{examples/03_latent_segmentation/plot_02_dynamic_pca.py}{lag}
+
+\exfig{03_latent_segmentation/plot_02_dynamic_pca_1}[Dynamic PCA segmentation of a second-order system]{A second-order system whose damping changes twice while its static gain stays one. Static PCA misses the changes; dynamic PCA with two lags finds both exactly. Produced by \code{examples/03\_latent\_segmentation/plot\_02\_dynamic\_pca.py}.}{latent:dpca}
+
+The pH neutralization process \cite{mcavoy1972ph} is the classical test of this idea, used by Bank\'o, Dobos and Abonyi \cite{banko2011dpca}: the titration curve makes the process gain change by orders of magnitude around neutrality, so the local dynamics differ between operating ranges (\cref{fig:latent:ph}). \Cref{sec:apps:ph} uses the same segmentation to identify local models.
+
+\exfig{03_latent_segmentation/plot_02_dynamic_pca_2}[Dynamic PCA segmentation of the pH process]{Dynamic PCA segmentation of the simulated pH neutralization process (base flow and pH). The segments follow the operating ranges of the titration curve. Produced by \code{examples/03\_latent\_segmentation/plot\_02\_dynamic\_pca.py}.}{latent:ph}
+
+\section{On-line segmentation with recursive PCA}\label{sec:latent:rpca}
+
+Batch segmentation needs the whole record. Dobos and Abonyi developed an on-line version for monitoring \cite{dobos2012ces}: a recursive (dynamic) PCA model is updated with every sample, and the Krzanowski similarity between the running model and the model of the current segment signals a change. The recursive update of the mean and the covariance with a forgetting factor $\lambda$ \cite{li2000rpca} is
+\begin{equation}\label{eq:latent:rpca}
+  \vmu_t=\vmu_{t-1}+(1-\lambda_t)\,\mathbf{d}_t,\qquad
+  \mSigma_t=\lambda_t\bigl(\mSigma_{t-1}+(1-\lambda_t)\,\mathbf{d}_t\mathbf{d}_t\T\bigr),\qquad \mathbf{d}_t=\vx_t-\vmu_{t-1}.
+\end{equation}
+A constant $\lambda$ trades tracking speed against noise. A variable forgetting factor in the spirit of Fortescue, Kershenbaum and Ydstie \cite{fortescue1981} shortens the memory when a sample is poorly explained: with $m_t$ the Mahalanobis distance of $\mathbf{d}_t$ under $\mSigma_{t-1}$,
+\begin{equation}\label{eq:latent:vff}
+  \lambda_t=\operatorname{clip}\bigl(1-(1-\lambda_0)\,m_t/n,\;\lambda_{\min},\;\lambda_{\max}\bigr).
+\end{equation}
+\Cref{alg:latent:rpca} states the detector. Because the recursive model needs some samples to follow a change, the detection comes with a delay; the package optionally removes it by a retrospective search for the best two-segment split of the samples of the closing segment, which places the reported change point where the change happened rather than where it was noticed.
+
+\begin{algobox}{On-line segmentation with recursive PCA}{latent:rpca}
+\KwIn{stream $\vx_1,\vx_2,\dots$; threshold $s_{\min}$; components $p$; forgetting $\lambda_0$; warm-up $w$; patience $h$}
+\KwOut{change points, declared on line}
+start a segment; collect $w$ samples; fit the reference model $\mU_{\mathrm{ref}}$ and initialize the recursion\;
+\For{every new sample $\vx_t$}{
+  update $\vmu_t,\mSigma_t$ by \eqref{eq:latent:rpca} with $\lambda_t$ from \eqref{eq:latent:vff}; $\mU_t\gets$ leading $p$ eigenvectors of $\mSigma_t$\;
+  $s_t\gets\spca(\mU_{\mathrm{ref}},\mU_t)$\;
+  \If{$s_t<s_{\min}$ for $h$ consecutive samples}{
+    declare a change at the first of them (or at the best retrospective split)\;
+    start a new segment with the samples after the change; collect up to $w$ samples; refit $\mU_{\mathrm{ref}}$\;}
+}
+\end{algobox}
+
+\pysnippet{examples/03_latent_segmentation/plot_03_recursive_pca.py}{stream}
+
+\exfig{03_latent_segmentation/plot_03_recursive_pca_1}[On-line segmentation with recursive PCA]{On-line segmentation with recursive PCA. Top: detected (lines) and true (marks) change points; middle: Krzanowski similarity of the running model to the segment model with the threshold; bottom: the variable forgetting factor, which drops after every change. Produced by \code{examples/03\_latent\_segmentation/plot\_03\_recursive\_pca.py}.}{latent:rpca}
+
+\section{Fuzzy segmentation}\label{sec:latent:fuzzy}
+
+Transitions between operating regimes are rarely abrupt. The modified Gath--Geva algorithm of Abonyi, Feil, N\'emeth and \'Arva treats segmentation as fuzzy clustering of the time-extended samples $\vz_t=[t,\vx_t\T]\T$ \cite{abonyi2003ida,abonyi2005mgg,gath1989}. Every cluster $i$ is the product of a Gaussian in time, which keeps the cluster contiguous and defines a fuzzy set of the segment on the time axis, and a probabilistic PCA model of the variables \cite{tipping1999ppca,tipping1999mppca}, which measures the homogeneity of the segment by its latent structure:
+\begin{equation}\label{eq:latent:gg}
+  p(\vz_t\mid\eta_i)=\N\!\bigl(t\mid v_i^t,\sigma_i^2\bigr)\;\N\!\bigl(\vx_t\mid\vmu_i,\;\mathbf{W}_i\mathbf{W}_i\T+\sigma_{x,i}^2\mathbf{I}\bigr).
+\end{equation}
+The memberships follow the Gath--Geva (fuzzy maximum likelihood) iteration with distances $D_{it}^2=1/(\alpha_i\,p(\vz_t\mid\eta_i))$, where $\alpha_i$ are the cluster priors. The number of segments is chosen by compatible cluster merging: adjacent clusters with similar PPCA subspaces and overlapping time fuzzy sets are merged (\cref{alg:latent:gg}). The package adds two safeguards learned from practice: clusters with negligible total membership are pruned before merging, and the crisp segmentation is read off the memberships by a dynamic program that enforces a monotone sequence of labels, which removes the flicker of the raw maximum-membership labels at the boundaries. With \code{lags > 0} the PPCA models use lag-extended samples, which combines the fuzzy segmentation with dynamic PCA.
+
+\begin{algobox}{Modified Gath--Geva fuzzy segmentation}{latent:gg}
+\KwIn{series $\mX$; initial number of clusters $c$; latent dimension $p$; fuzzy exponent $m$; merge threshold $\kappa$}
+\KwOut{fuzzy memberships $\mU\in[0,1]^{T\times c'}$ and a monotone crisp segmentation}
+initialize the memberships with $c$ equal, overlapping segments\;
+\Repeat{the memberships converge}{
+  update $\alpha_i$, the time centres and spreads $v_i^t,\sigma_i$, and the PPCA models $\vmu_i,\mathbf{W}_i,\sigma_{x,i}$ from the weights $u_{it}^m$\;
+  $D_{it}^2\gets1/(\alpha_ip(\vz_t\mid\eta_i))$;\quad $u_{it}\gets1\big/\sum_j(D_{it}/D_{jt})^{2/(m-1)}$\;}
+prune clusters with small total membership\;
+\While{two adjacent clusters have compatibility $\spca(\mathbf{W}_i,\mathbf{W}_j)\,e^{-\Delta_{ij}^2/2}\ge\kappa$}{merge them and re-estimate}
+crisp labels $\gets$ monotone labelling of $\mU$ by dynamic programming\;
+\end{algobox}
+
+\pysnippet{examples/03_latent_segmentation/plot_04_fuzzy_segmentation.py}{gg}
+
+\exfig{03_latent_segmentation/plot_04_fuzzy_segmentation_1}[Fuzzy segmentation with the modified Gath--Geva algorithm]{Fuzzy segmentation with the modified Gath--Geva algorithm, started with six clusters. Top: the series with the crisp segments; bottom: the fuzzy memberships, which overlap at the transitions. Compatible cluster merging reduces the six initial clusters to the four true segments. Produced by \code{examples/03\_latent\_segmentation/plot\_04\_fuzzy\_segmentation.py}.}{latent:gg}
+
+\section{Segmentation by Fisher information}\label{sec:latent:fisher}
+
+When the purpose of an analysis is to identify a process model, the useful parts of a historical record are those that carry information on the model parameters. Optimal experiment design measures this information by the Fisher information matrix \cite{franceschini2008}; Dobos, Bank\'o and Abonyi turned it into a segmentation criterion \cite{dobos2009ishr,dobos2010acta,dobos2010sami,dobos2011escape,dobos2013ces}. With the output sensitivities $\mathbf{S}_t=\partial\vy_t/\partial\vtheta$ computed along the measured inputs, the information of a segment is
+\begin{equation}\label{eq:latent:fim}
+  \mF(a,b)=\frac{1}{b-a}\sum_{t=a}^{b-1}\mathbf{S}_t\T\mQ\,\mathbf{S}_t,
+\end{equation}
+where $\mQ$ is the inverse covariance of the measurement errors. Scalar OED criteria summarize it: $\log\det\mF$ (D-criterion), the trace of $\mF^{-1}$ (A), the smallest eigenvalue, and the condition number $\lambda_{\max}/\lambda_{\min}$, the modified E-criterion of Bernaerts et al.\ \cite{bernaerts2002}. Two segmentation principles are implemented (\code{FisherSegmenter}). The \emph{criterion} method computes a criterion in a moving window -- the ``evaluating time series'' of Dobos et al. -- and segments it with a univariate method (bottom-up L2 or PAA); the segments are then ranked by their information content. The \emph{eigen} method compares the \emph{directions} of the information: neighbouring segments are merged in the order of the Krzanowski similarity of the leading eigenvectors of their Fisher matrices, so that the final segments are informative about different parameter combinations \cite{dobos2013ces}. Sensitivities come from the model by finite differences (\code{finite\_difference\_sensitivities}) or, for ARX models, analytically (\code{arx\_sensitivities}).
+
+\pysnippet{examples/03_latent_segmentation/plot_05_fisher_mma.py}{fisher}
+
+\exfig{03_latent_segmentation/plot_05_fisher_mma_1}[Informative segments of a polymerization record]{Segmentation of an operating record of the methyl methacrylate polymerization reactor \cite{doyle1995mma} by Fisher information. From top: initiator flow, number-average molecular weight, and the windowed $\log\det\mF$ of the kinetic parameters $k_p,k_I,k_{fm}$. The excitation period and the grade transition carry the information; constant operation adds almost nothing. Produced by \code{examples/03\_latent\_segmentation/plot\_05\_fisher\_mma.py}.}{latent:fisher}
+
+\section{Model-based segmentation of energy indicators}\label{sec:latent:energy}
+
+The last latent-variable cost is a plain regression: a segment is homogeneous if one linear model predicts the target from the other variables. Abonyi, Kulcs\'ar, Balaton and Nagy used it to segment energy monitoring data, so that every segment yields a targeting model of the key energy indicator for one operating range \cite{abonyi2013energy} (\code{CostRegression}). On data whose coefficients change while every variable moves smoothly, the segments coincide with the operating ranges, and the local models are the targets (\cref{fig:latent:energy}). Kalman filtering of noisy measurements before segmentation \cite{feil2005kalman} combines with any of the costs of this chapter through \code{preprocessing.kalman\_smoother}.
+
+\pysnippet{examples/03_latent_segmentation/plot_06_energy_regression.py}{models}
+
+\exfig{03_latent_segmentation/plot_06_energy_regression_1}[Model-based segmentation of an energy indicator]{Model-based segmentation of energy monitoring data: the key energy indicator (top) depends linearly on the load and the feed temperature with coefficients that change between operating ranges; the regression cost recovers the ranges. Produced by \code{examples/03\_latent\_segmentation/plot\_06\_energy\_regression.py}.}{latent:energy}
+
+\begin{summarybox}{Latent-variable segmentation}
+A segment is homogeneous if one latent-variable model describes it. The PCA costs sum the eigenvalues outside ($Q$, correlation structure) or inside ($\Tsq$, drift) a $p$-component model; on the lag matrix they detect changes of the dynamics, with the lag chosen from the smallest eigenvalue. Recursive PCA with a variable forgetting factor and the Krzanowski similarity segments a stream on line, and a retrospective split removes the detection delay. The modified Gath--Geva algorithm makes segments fuzzy by combining Gaussian memberships in time with PPCA models and merges compatible clusters. Fisher information segments historical data by what they say about model parameters; a regression cost by the validity of one input--output model. In \code{mvtsa}: \code{PCASegmenter}, \code{DPCASegmenter}, \code{select\_dpca\_lag}, \code{RecursivePCASegmenter}, \code{GGSegmenter}, \code{FisherSegmenter}, \code{CostRegression}, \code{KrzanowskiSegmenter}.
+\end{summarybox}

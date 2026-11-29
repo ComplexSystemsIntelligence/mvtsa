@@ -1,0 +1,49 @@
+\chapter{Clustering}\label{ch:cluster}
+
+\begin{roadmap}
+Clustering groups series, segments or moving objects. This chapter starts with partitional methods, which need a notion of a cluster centre -- the arithmetic mean, the DBA or soft-DTW barycenter, the shape centroid of k-Shape, or a medoid -- and continues with relational methods, which need only a distance matrix and therefore work with every measure of \cref{ch:elastic,ch:cbdtw}. Maps of distance matrices, including the fuzzy Sammon mapping, show the structure of a collection. The last sections cluster features, segments and trajectories.
+\end{roadmap}
+
+\section{Partitional clustering}\label{sec:cluster:partitional}
+
+$k$-means alternates between assigning every series to the nearest centre and recomputing the centres. For time series the two steps need an elastic distance and a matching average: the arithmetic mean with the Euclidean distance, DBA with DTW \cite{petitjean2011dba}, or the soft-DTW barycenter with soft-DTW \cite{cuturi2017softdtw} (\code{TimeSeriesKMeans}, \code{metric="euclidean"}, \code{"dtw"}, \code{"softdtw"}). k-Shape uses the shape-based distance SBD and a centroid that maximizes the sum of squared normalized cross-correlations with the aligned members, the leading eigenvector of a matrix built from them \cite{paparrizos2015kshape} (\code{KShape}). The Odyssey benchmark found that none of 80 clustering methods outperformed k-Shape with a statistically significant difference \cite{paparrizos2023odyssey}, and a later study extended the comparison to 84 methods including deep learning and foundation models \cite{paparrizos2025clustering}; k-Shape is thus the natural baseline. When the centre is a member of the collection, any distance can be used: $k$-medoids by partitioning around medoids \cite{kaufman1990} (\code{KMedoids}) and the relational fuzzy $c$-medoids \cite{krishnapuram2001fcmdd} (\code{FuzzyCMedoids}), whose memberships $u_{ik}\propto d_{ik}^{-2/(m-1)}$ quantify the ambiguity of every assignment and feed the fuzzy Sammon mapping of \cref{sec:cluster:maps}.
+
+\pysnippet{examples/07_clustering/plot_01_partitional.py}{partitional}
+
+\exfig{07_clustering/plot_01_partitional_1}[Cluster prototypes of DBA $k$-means]{Clusters of the synthetic control charts \cite{alcock1999sc} found by $k$-means with DBA centres: members (grey), mean and standard deviation band, and the DBA centre (dashed). Produced by \code{examples/07\_clustering/plot\_01\_partitional.py}.}{cluster:partitional}
+
+\section{Relational clustering}\label{sec:cluster:relational}
+
+Relational methods take a distance matrix $\mD$. Agglomerative hierarchical clustering merges the closest clusters under single, complete, average or Ward linkage and returns a dendrogram that can be cut at any level (\code{HierarchicalClustering}). Spectral clustering embeds the objects by the leading eigenvectors of a normalized affinity matrix, $\exp(-d_{ij}^2/2\sigma^2)$ or a kernel such as GAK, and clusters the embedding \cite{ng2002spectral} (\code{SpectralClustering}). DBSCAN and HDBSCAN find dense groups and leave outliers unassigned \cite{ester1996dbscan,campello2013hdbscan} (\code{DensityClustering}). Consensus clustering accumulates the evidence of several clusterings in a co-association matrix -- the fraction of clusterings that put two objects together -- and clusters it hierarchically \cite{fred2005eac} (\code{ConsensusClustering}).
+
+The choice of linkage matters more than one might expect. Average linkage tends to isolate a few outlying series in clusters of their own and leave one huge cluster when the number of clusters is fixed; Ward's criterion and medoid-based methods give balanced partitions (\cref{fig:cluster:motions}). On BasicMotions, recordings of four activities with a wrist-worn accelerometer and gyroscope \cite{bagnall2018uea}, $k$-medoids on CBDTW distances with the Gaussian Wasserstein local cost reaches an adjusted Rand index of 0.88, ahead of every other combination of the example.
+
+\pysnippet{examples/07_clustering/plot_03_basic_motions.py}{motions}
+
+\exfig[0.6\textwidth]{07_clustering/plot_03_basic_motions_1}[Sammon map of BasicMotions]{Sammon map of the CBDTW (Gaussian $W_2$) distances of the forty BasicMotions recordings, coloured by activity. Produced by \code{examples/07\_clustering/plot\_03\_basic\_motions.py}.}{cluster:motions}
+
+\section{Maps of distance matrices}\label{sec:cluster:maps}
+
+A distance matrix is easier to understand as a picture. Sammon mapping places the objects in the plane so that their distances match the original ones, with small distances weighted more \cite{sammon1969} (\code{sammon}); metric MDS and t-SNE are the alternatives of \code{plot\_embedding}. For a fuzzy clustering, the fuzzy Sammon mapping of Feil, Balask\'o and Abonyi maps the objects relative to the cluster prototypes, preserving the distances to the prototypes weighted by the memberships \cite{feil2007fuzzsam} (\code{fuzzy\_sammon}). It needs only $Nc$ distances instead of $N^2/2$, so it scales to large collections, and it shows the clusters with the prototypes at their centres (\cref{fig:cluster:sammon}). Ordering a distance matrix by the clusters (\code{plot\_distance\_matrix}) and the dendrogram complete the views.
+
+\pysnippet{examples/07_clustering/plot_02_hierarchical_maps.py}{maps}
+
+\exfig{07_clustering/plot_02_hierarchical_maps_3}[Sammon and fuzzy Sammon maps]{Sammon map (left) and fuzzy Sammon map (right, with the medoid prototypes as stars) of DTW distances of Cylinder--Bell--Funnel series, coloured by class. Produced by \code{examples/07\_clustering/plot\_02\_hierarchical\_maps.py}.}{cluster:sammon}
+
+\section{Features, segments and trajectories}\label{sec:cluster:features}
+
+\paragraph{Features.} Clustering the feature vectors or path signatures of \cref{sec:repr:features} with any vector clusterer is fast, handles series of different lengths and gives interpretable clusters (\code{FeatureClustering}).
+
+\paragraph{Segments.} Clustering the \emph{segments} of many series instead of whole series yields a vocabulary of operating patterns: every series becomes a sequence of pattern labels, and the patterns can be compared across batches, shifts or units (\code{SegmentClustering}). The segment models are the Gaussian or PCA descriptors of \cref{sec:modern:states}, compared by the 2-Wasserstein distance or by PCA similarity in the spirit of Singhal and Seborg \cite{singhal2005clustering}. In \cref{fig:cluster:segments}, six batches cut from one process with three recurring regimes are segmented and their segments clustered; the sample-level agreement of the pattern labels with the true regimes reaches an adjusted Rand index of 0.90.
+
+\pysnippet{examples/07_clustering/plot_04_segment_clustering.py}{segclust}
+
+\exfig{07_clustering/plot_04_segment_clustering_1}[Segments of a batch coloured by pattern]{The segments of one batch, coloured by the pattern they were assigned to when the segments of all six batches were clustered together. Produced by \code{examples/07\_clustering/plot\_04\_segment\_clustering.py}.}{cluster:segments}
+
+\paragraph{Trajectories.} When many objects -- units, sensors, customers, countries -- move in a common phase space, two questions arise: which objects follow similar paths, and which stay neighbours over time. Tarcsay, Abonyi and N\'emeth answer the second with the neighbourhood preservation of the objects: the share of time steps at which two objects are among each other's $k$ nearest neighbours \cite{tarcsay2025traj}. DBSCAN on one minus this similarity yields groups of co-moving objects, and repeating the analysis in consecutive windows shows how the groups evolve (\code{TrajectoryClustering}; \code{method="trajectory"} clusters by the mean distance of whole trajectories instead).
+
+\pysnippet{examples/07_clustering/plot_05_trajectories.py}{traj}
+
+\begin{summarybox}{Clustering}
+Partitional methods need a centre: the mean, the DBA or soft-DTW barycenter, the k-Shape centroid, or a medoid; k-Shape is the strongest simple baseline. Relational methods -- hierarchical, spectral, density-based, consensus, $k$-medoids and fuzzy $c$-medoids -- work with any distance matrix; Ward's criterion and medoids give balanced partitions where average linkage isolates outliers. Sammon and fuzzy Sammon maps show distance matrices and fuzzy clusterings. Features and signatures, segments and trajectories are clustered with the same tools. In \code{mvtsa}: \code{TimeSeriesKMeans}, \code{KShape}, \code{KMedoids}, \code{FuzzyCMedoids}, \code{HierarchicalClustering}, \code{SpectralClustering}, \code{DensityClustering}, \code{ConsensusClustering}, \code{FeatureClustering}, \code{SegmentClustering}, \code{TrajectoryClustering}, \code{sammon}, \code{fuzzy\_sammon}.
+\end{summarybox}

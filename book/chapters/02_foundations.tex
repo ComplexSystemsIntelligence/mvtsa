@@ -1,0 +1,143 @@
+\chapter{Foundations}\label{ch:found}
+
+\begin{roadmap}
+This chapter fixes the notation and the three objects that the rest of the book builds on. A \emph{segmentation} is a partition of the time axis into contiguous segments, found by minimizing a sum of segment costs; a \emph{warping path} is a monotone alignment of two time axes, found by dynamic programming; a \emph{PCA model} describes the correlation structure of a set of samples and measures, by the $\Tsq$ and $Q$ statistics, how well a sample fits it. The chapter closes with the preprocessing steps and the conventions of the API.
+\end{roadmap}
+
+\section{Series, collections and notation}\label{sec:found:notation}
+
+A multivariate time series is a matrix $\mX=[\vx_1,\dots,\vx_T]\T\in\R^{T\times n}$; row $\vx_t$ is the sample at time $t$, column $j$ the trajectory of variable $j$. In the package a series is a NumPy array of shape $(T,n)$; a one-dimensional array is a univariate series and is treated as $(T,1)$. A \emph{collection} $\Cs=\{\mX^{(1)},\dots,\mX^{(N)}\}$ is a list of series with the same variables and possibly different lengths $T_i$. \Cref{tab:found:notation} summarizes the notation, which is the same in the docstrings, the documentation and this book.
+
+\begin{table}[htbp]\centering\small
+\caption{Notation of the book and the package.}\label{tab:found:notation}
+\begin{tabularx}{\textwidth}{@{}l X l@{}}\toprule
+Symbol & Meaning & Code \\\midrule
+$\mX\in\R^{T\times n}$, $\vx_t$ & series, sample at time $t$ & \code{X}, \code{X[t]} \\
+$T$, $n$ & length, number of variables & \code{n\_samples}, \code{n\_variables} \\
+$\Cs$, $N$ & collection, number of series & list of arrays \\
+$\tau_1<\dots<\tau_{c-1}$ & change points (first sample of a new segment) & \code{change\_points} \\
+$c$, $[\tau_{k-1},\tau_k)$ & number of segments, segment $k$ ($\tau_0=0$, $\tau_c=T$) & \code{n\_segments}, \code{segments} \\
+$\ell(a,b)$, $\beta$ & cost of segment $[a,b)$, penalty per change point & \code{cost.error(a, b)}, \code{penalty} \\
+$p$ & number of principal components & \code{n\_components} \\
+$\mU_p$, $\mL_p$ & loadings and eigenvalues of a PCA model & \code{components\_}, \code{explained\_variance\_} \\
+$\Tsq_t$, $Q_t$ & Hotelling statistic, reconstruction error of $\vx_t$ & \code{t2\_statistic}, \code{q\_statistic} \\
+$\spca$ & Krzanowski similarity of two PCA models & \code{krzanowski\_similarity} \\
+$L$, $\lambda$ & lags of dynamic PCA, forgetting factor & \code{lags}, \code{forgetting} \\
+$\mC$, $\pi$, $D(i,j)$ & local cost matrix, warping path, accumulated cost & \code{cost\_matrix}, \code{path}, \code{accumulated} \\
+$w$, $\gamma$ & warping window, soft-minimum temperature & \code{window}, \code{gamma} \\
+$\mD$, $\mU$ & distance matrix, fuzzy memberships & \code{pairwise\_distances}, \code{memberships\_} \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Segmentations}\label{sec:found:segmentation}
+
+A segmentation $\Ss$ of a series of length $T$ into $c$ segments is defined by the change points $0=\tau_0<\tau_1<\dots<\tau_{c-1}<\tau_c=T$; segment $k$ holds the samples $\vx_t$, $\tau_{k-1}\le t<\tau_k$. Change points are thus the first samples of new segments, and the boundaries $0$ and $T$ are never listed. Most segmentation methods solve, exactly or approximately, the problem
+\begin{equation}\label{eq:found:objective}
+  \min_{c,\;\tau_1<\dots<\tau_{c-1}} \;\sum_{k=1}^{c} \ell(\tau_{k-1},\tau_k) \;+\; \beta\,(c-1),
+\end{equation}
+where the cost $\ell(a,b)$ measures the inhomogeneity of the segment $[a,b)$ and the penalty $\beta$ prevents the trivial solution of one segment per sample \cite{truong2020review}. With a fixed number of segments the penalty is dropped. Three ingredients define a method: the \emph{cost}, which decides what kind of change is detected (levels, variances, correlations, dynamics, model parameters); the \emph{search}, which decides how the minimum is found (exactly by dynamic programming, or greedily by merging or splitting); and the \emph{selection} of $c$ or $\beta$ (\cref{fig:found:segmentation}). \Cref{ch:cost} discusses all three; \cref{ch:latent} contributes costs based on latent-variable models; \cref{ch:modern} adds methods that do not fit the form \eqref{eq:found:objective}, such as Bayesian on-line detection and state models.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[fcblue!10] (0,0) rectangle (3.2,1.6); \fill[fcverm!10] (3.2,0) rectangle (5.4,1.6); \fill[fcgreen!10] (5.4,0) rectangle (9,1.6);
+  \draw[fcink, thick] plot[smooth, tension=0.5] coordinates {(0,0.5) (0.5,0.62) (1,0.45) (1.5,0.58) (2,0.5) (2.6,0.6) (3.2,0.52) (3.6,1.2) (4,1.05) (4.5,1.25) (5,1.12) (5.4,1.18) (5.8,0.85) (6.4,0.62) (7,0.5) (7.6,0.32) (8.3,0.22) (9,0.12)};
+  \foreach \x/\l in {0/{$\tau_0=0$}, 3.2/{$\tau_1$}, 5.4/{$\tau_2$}, 9/{$\tau_3=T$}} {\draw[fcgray, thick] (\x,-0.08) -- (\x,1.7); \node[font=\footnotesize, below] at (\x,-0.08) {\l};}
+  \node[font=\footnotesize, text=fcblue] at (1.6,1.35) {$\ell(\tau_0,\tau_1)$};
+  \node[font=\footnotesize, text=fcverm!85!black] at (4.3,1.42) {$\ell(\tau_1,\tau_2)$};
+  \node[font=\footnotesize, text=fcgreen!70!black] at (7.2,1.35) {$\ell(\tau_2,\tau_3)$};
+  \node[block, minimum width=24mm] (cost) at (1.4,-1.6) {cost $\ell(a,b)$\\[-1pt]\scriptsize what is homogeneous?};
+  \node[block, minimum width=24mm] (search) at (4.5,-1.6) {search\\[-1pt]\scriptsize exact or greedy?};
+  \node[block, minimum width=24mm] (sel) at (7.6,-1.6) {selection of $c$ or $\beta$\\[-1pt]\scriptsize how many segments?};
+  \draw[arrow] (cost) -- (search); \draw[arrow] (search) -- (sel);
+\end{tikzpicture}
+\caption[A segmentation and the three ingredients of a segmentation method]{A segmentation into $c=3$ segments by the change points $\tau_1,\tau_2$, and the three ingredients that define a segmentation method: the segment cost, the search strategy and the rule that selects the number of segments.}
+\label{fig:found:segmentation}
+\end{figure}
+
+\paragraph{Segmentation objects.} Every segmenter of the package returns an instance of the \code{Segmentation} class. It holds the change points, the length of the series, and optionally state labels of the segments (when segments recur as states), fuzzy memberships of the samples, scores of the change points, the total cost and metadata. Its methods convert between representations: \code{segments} and \code{lengths}, \code{to\_labels} (the segment or state index of every sample) and \code{from\_labels}, \code{to\_frame} (a table of the segments), \code{to\_dict} and \code{from\_dict} for files, and \code{to\_ruptures}/\code{from\_ruptures} for the breakpoint convention of \code{ruptures}.
+
+\section{Warping paths}\label{sec:found:warping}
+
+Two series $\mX\in\R^{T_x\times n}$ and $\mY\in\R^{T_y\times n}$ are compared under time distortions by aligning their samples. A \emph{warping path} is a sequence of index pairs $\pi=((i_1,j_1),\dots,(i_K,j_K))$ with $(i_1,j_1)=(1,1)$, $(i_K,j_K)=(T_x,T_y)$ (boundary condition) and steps $(i_{k+1}-i_k,\,j_{k+1}-j_k)\in\{(1,0),(0,1),(1,1)\}$ (continuity and monotonicity). With the local cost matrix $\mC$, $c_{ij}=\lVert\vx_i-\vy_j\rVert^2$, dynamic time warping (DTW) finds the path of minimal total cost by the recursion
+\begin{equation}\label{eq:found:dtw}
+  D(i,j)=c_{ij}+\min\{D(i-1,j),\;D(i,j-1),\;D(i-1,j-1)\},
+\end{equation}
+with $D(0,0)=0$ and infinite values outside the matrix; the distance is $\DTW(\mX,\mY)=D(T_x,T_y)$, computed in $O(T_xT_y)$ time \cite{sakoe1978}. \Cref{fig:found:warping} shows the cost matrix, the path and the alignment it induces. A global constraint restricts the path to a band around the diagonal \cite{sakoe1978,itakura1975}; other step patterns, penalties, soft minima and costs between segments instead of samples give the family of elastic measures of \cref{ch:elastic,ch:cbdtw}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.42cm,y=0.42cm]
+  \foreach \i in {0,...,9}{\foreach \j in {0,...,9}{
+    \pgfmathsetmacro{\v}{min(90, 6+9*abs(\i-\j*0.9-0.3)+3*mod(\i*7+\j*3,4))}
+    \fill[fcbrand!\v!white] (\i,\j) rectangle ++(1,1);}}
+  \draw[fcgray!50] (0,0) grid (10,10);
+  \draw[fcverm, very thick, line join=round] (0.5,0.5) -- (1.5,1.5) -- (2.5,1.5) -- (3.5,2.5) -- (4.5,3.5) -- (4.5,4.5) -- (5.5,5.5) -- (6.5,5.5) -- (7.5,6.5) -- (7.5,7.5) -- (8.5,8.5) -- (9.5,9.5);
+  \draw[fcgreen!70!black, thick, dashed] (0,2.6) -- (7.4,10); \draw[fcgreen!70!black, thick, dashed] (2.6,0) -- (10,7.4);
+  \node[font=\footnotesize, below] at (5,0) {samples of $\mX$ ($i$)};
+  \node[font=\footnotesize, rotate=90, above] at (0,5) {samples of $\mY$ ($j$)};
+  \node[font=\scriptsize, text=fcverm!85!black, anchor=west] at (10.2,9.5) {warping path $\pi$};
+  \node[font=\scriptsize, text=fcgreen!60!black, anchor=west] at (10.2,7.4) {window $w$};
+  \node[font=\scriptsize, text=fcbrand, anchor=west] at (10.2,2) {cost $c_{ij}$};
+  \begin{scope}[xshift=7.2cm, yshift=0.6cm, x=1cm, y=1cm]
+    \draw[fcblue, thick] plot[smooth] coordinates {(0,2.6) (0.6,2.65) (1.0,3.25) (1.4,2.7) (2.2,2.65) (2.7,2.15) (3.1,2.65) (3.8,2.7)};
+    \draw[fcverm, thick] plot[smooth] coordinates {(0,0.6) (1.1,0.62) (1.5,1.25) (1.9,0.65) (2.5,0.6) (3.1,0.1) (3.4,0.6) (3.8,0.62)};
+    \foreach \a/\b/\ya/\yb in {0.2/0.3/2.62/0.6, 1.0/1.5/3.22/1.22, 1.4/1.9/2.72/0.67, 2.2/2.5/2.66/0.6, 2.7/3.1/2.17/0.13, 3.1/3.4/2.63/0.58}
+      {\draw[fcgray!80, densely dotted, thick] (\a,\ya) -- (\b,\yb);}
+    \node[font=\footnotesize, text=fcblue] at (4.15,2.7) {$\mX$}; \node[font=\footnotesize, text=fcverm] at (4.15,0.62) {$\mY$};
+  \end{scope}
+\end{tikzpicture}
+\caption[Dynamic time warping]{Dynamic time warping. Left: the local cost matrix (darker = larger cost), the optimal warping path and a Sakoe--Chiba window of half-width $w$. Right: the alignment of the samples induced by the path; the peaks and the dips are matched although they occur at different times.}
+\label{fig:found:warping}
+\end{figure}
+
+\section{PCA models and their statistics}\label{sec:found:pca}
+
+PCA describes the correlation structure of a set of samples. For standardized samples $\vx_t$ with covariance matrix $\mSigma=\mU\mL\mU\T$, the first $p$ eigenvectors $\mU_p$ span the subspace of the largest variance. The projection $\vy_t=\mU_p\T\vx_t$ gives the scores and $\hat\vx_t=\mU_p\vy_t$ the reconstruction. Two statistics measure how well a sample fits the model:
+\begin{equation}\label{eq:found:t2q}
+  \Tsq_t=\vy_t\T\mL_p^{-1}\vy_t,\qquad Q_t=\lVert\vx_t-\hat\vx_t\rVert^2=\vx_t\T(\mathbf{I}-\mU_p\mU_p\T)\vx_t .
+\end{equation}
+The Hotelling statistic $\Tsq_t$ is the Mahalanobis distance of the sample inside the model subspace; the $Q$ statistic, or squared prediction error, is its distance from the subspace (\cref{fig:found:pca}). In multivariate statistical process control, $\Tsq$ detects unusual operation within the normal correlation structure, $Q$ a broken correlation structure \cite{jackson1991,kourti2005}. The control limit of $\Tsq$ follows from an $F$ distribution and that of $Q$ from the approximation of Jackson and Mudholkar \cite{jackson1979}; \code{PCAModel.control\_limits} computes both. \Cref{fig:found:pcastats} shows the statistics of a model fitted on the first regime of a series whose correlation structure changes in the middle: $Q$ exceeds its limit for most samples after the change.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm, line cap=round]
+  \fill[fcbrand!8, rotate=25] (0,0) ellipse (2.6 and 0.55);
+  \draw[fcbrand, thick, -{Latex[length=2mm]}, rotate=25] (-2.9,0) -- (2.9,0) node[right, font=\footnotesize, text=fcbrand] {$\mU_p$};
+  \foreach \x/\y in {-1.8/-0.9,-1.2/-0.35,-0.7/-0.45,-0.3/0.05,0.3/0.05,0.8/0.45,1.4/0.5,1.9/0.95,-1.5/-0.8,0.2/0.25,1.1/0.4}{\fill[fcgray] (\x,\y) circle (1.4pt);}
+  \coordinate (s) at (1.3,1.55); \fill[fcverm] (s) circle (2.2pt);
+  \coordinate (h) at ($(0,0)!(s)!(25:1)$); \fill[fcverm!60] (h) circle (1.6pt);
+  \draw[fcverm, thick] (s) -- (h) node[midway, right, font=\footnotesize] {$\sqrt{Q_t}$};
+  \draw[fcblue, thick, decorate, decoration={brace, amplitude=4pt, mirror}] (0,0) -- (h) node[midway, below right=1pt, font=\footnotesize, text=fcblue] {$\Tsq_t$ (scaled by $\mL_p$)};
+  \node[font=\footnotesize, text=fcverm!85!black, anchor=south] at (s) {$\vx_t$};
+\end{tikzpicture}
+\caption[The $\Tsq$ and $Q$ statistics of a PCA model]{The two statistics of a PCA model. $\Tsq_t$ measures the position of the projection of $\vx_t$ inside the model subspace (scaled by the variances of the components), $Q_t$ the squared distance from the subspace. A change of the correlation structure shows up mainly in $Q$.}
+\label{fig:found:pca}
+\end{figure}
+
+\pysnippet{examples/01_basics/plot_03_pca_models.py}{model}
+
+\exfig{01_basics/plot_03_pca_models_1}[$\Tsq$ and $Q$ statistics of a reference model]{The $\Tsq$ and $Q$ statistics of a PCA model fitted on the first 300 samples, with their 99\,\% control limits. The correlation structure changes at sample 300; $Q$ exceeds its limit for most of the later samples, while $\Tsq$ hardly reacts. Produced by \code{examples/01\_basics/plot\_03\_pca\_models.py}.}{found:pcastats}
+
+\paragraph{Comparing PCA models.} Two models with loadings $\mU_p$ and $\mV_p$ are compared by the Krzanowski similarity factor \cite{krzanowski1979}
+\begin{equation}\label{eq:found:krz}
+  \spca(\mU_p,\mV_p)=\frac1p\tr\!\left(\mU_p\T\mV_p\mV_p\T\mU_p\right)=\frac1p\sum_{i=1}^p\sum_{j=1}^p\cos^2\theta_{ij},
+\end{equation}
+where $\theta_{ij}$ are the angles between the loading vectors; $\spca=1$ for identical subspaces and $0$ for orthogonal ones. Variants weight the angles by the eigenvalues (the $\lambda$-similarity of Johannesmeyer, Singhal and Seborg \cite{singhal2002matching,johannesmeyer2002}), use the eigenvalue-weighted Eros measure of Yang and Shahabi \cite{yang2004eros}, or turn the principal angles into the Grassmann and chordal distances. The package implements all of them (\code{krzanowski\_similarity}, \code{lambda\_similarity}, \code{eros\_similarity}, \code{grassmann\_distance}, \code{chordal\_distance}); the dissimilarity $1-\spca$ is the local cost of correlation-based warping (\cref{ch:cbdtw}).
+
+\pysnippet{examples/01_basics/plot_03_pca_models.py}{similarity}
+
+\begin{summarybox}{PCA models}
+A PCA model with $p$ components describes the correlation structure of a set of samples by a subspace. The Hotelling statistic $\Tsq_t$ measures variation inside the subspace, the $Q$ statistic the squared distance from it; their control limits come from the $F$ distribution and the Jackson--Mudholkar approximation. Two models are compared by the Krzanowski similarity, the mean squared cosine of the angles between their loadings. In \code{mvtsa}: \code{PCAModel}, \code{PPCAModel}, \code{RecursivePCA}, \code{krzanowski\_similarity} and relatives.
+\end{summarybox}
+
+\section{Preprocessing}\label{sec:found:preprocessing}
+
+Most methods of the book assume that the variables are comparable in scale. \code{zscore}, \code{robust\_scale} and \code{minmax} standardize a series, \code{Standardizer} learns the statistics on one series and applies them to others (which matters on line). \code{resample} and \code{resample\_collection} bring series to a common length for lock-step measures; \code{fill\_missing} interpolates gaps; \code{moving\_average}, \code{smooth} and \code{kalman\_smoother} reduce noise -- the Kalman smoother was the key to segmenting noisy process transitions in \cite{feil2005kalman}. \code{derivative} and \code{keogh\_derivative} produce the derivatives used by derivative DTW, and \code{detrend} removes trends.
+
+\paragraph{Lag matrices.} Dynamic relations among variables become static relations among lagged variables. The lag matrix with $L$ lags,
+\begin{equation}\label{eq:found:lag}
+  \mX_L=\begin{bmatrix}\vx_{L+1}\T & \vx_{L}\T & \cdots & \vx_{1}\T\\ \vdots & \vdots & & \vdots\\ \vx_{T}\T & \vx_{T-1}\T & \cdots & \vx_{T-L}\T\end{bmatrix}\in\R^{(T-L)\times n(L+1)},
+\end{equation}
+is the input of dynamic PCA \cite{ku1995dpca} (\code{dynamize}); \code{delay\_embedding} builds the analogous embedding of a univariate series, with the delay and the dimension chosen by the mutual information \cite{fraser1986ami} and the false nearest neighbours \cite{kennel1992fnn} (\code{ami\_lag}, \code{false\_nearest\_neighbors}).
+
+\section{Conventions of the API}\label{sec:found:api}
+
+All estimators follow the same rules. Parameters are constructor arguments; \code{fit} learns and returns the estimator; learned attributes end with an underscore. Segmenters have \code{fit(X)}, which sets \code{segmentation\_}, and the shortcut \code{segment(X)}, which returns it; the registry \code{SEGMENTERS} and the function \code{segment(X, method, **params)} make every segmenter available by name. Costs are objects with \code{fit(X)} and \code{error(a, b)}; a cost can be passed to any search by name (\code{"l2"}, \code{"normal"}, \code{"pca"}, \dots) or as an instance. Distances are functions \code{f(x, y, **params)} collected in the registry \code{DISTANCES}; \code{pairwise\_distances} computes the distance matrix of a collection with any registered measure or with a fitted segment-level model such as \code{CBDTW}. Clusterers have \code{fit} and \code{fit\_predict} and set \code{labels\_}. Every object supports \code{get\_params}, \code{set\_params} and the configuration functions \code{to\_config} and \code{from\_config} of \cref{ch:mlops}. Random behaviour is controlled by \code{random\_state}.

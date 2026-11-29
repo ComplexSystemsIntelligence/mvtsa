@@ -1,0 +1,74 @@
+\chapter{Method index and migration}\label{app:methods}
+
+This appendix lists the methods of the book with their classes or functions in \code{mvtsa} and their origins, and explains how to move from the group's earlier MATLAB implementations to the package. \emph{Group} marks methods developed at the University of Pannonia, \emph{new} methods introduced in this book; the others implement methods of the literature.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule Method & API & Origin \\\midrule\endfirsthead
+\toprule Method & API & Origin \\\midrule\endhead
+\bottomrule\endfoot
+\multicolumn{3}{@{}l}{\fcsemi Segmentation} \\[2pt]
+PCA segmentation, $\Tsq$ and $Q$ costs (group) & \code{PCASegmenter}, \code{CostPCA} & \cite{abonyi2003ida,abonyi2005mgg,banko2015phd} \\
+Modified Gath--Geva fuzzy segmentation (group) & \code{GGSegmenter} & \cite{abonyi2005mgg} \\
+Kalman filtering and segmentation (group) & \code{kalman\_smoother} + any segmenter & \cite{feil2005kalman} \\
+Dynamic-PCA segmentation (group) & \code{DPCASegmenter}, \code{select\_dpca\_lag} & \cite{banko2011dpca,ku1995dpca} \\
+Recursive-PCA on-line segmentation (group) & \code{RecursivePCA}\-\code{Segmenter}, \code{RecursivePCA} & \cite{dobos2012ces,li2000rpca,fortescue1981} \\
+Fisher-information segmentation (group) & \code{FisherSegmenter} & \cite{dobos2009ishr,dobos2010acta,dobos2011escape,dobos2013ces} \\
+Model-based energy segmentation (group) & \code{CostRegression} & \cite{abonyi2013energy} \\
+Krzanowski neighbour merging & \code{KrzanowskiSegmenter} & \cite{krzanowski1979,dobos2013ces} \\
+Costs L2, L1, Gaussian, linear, AR, kernel & \code{get\_cost}, \code{COSTS} & \cite{truong2020review,harchaoui2007kernel,arlot2019kernel} \\
+Bottom-up, top-down, sliding window, SWAB & \code{BottomUp}, \code{TopDown}, \code{SlidingWindow}, \code{SWAB} & \cite{keogh2001swab,himberg2001,scott1974} \\
+Optimal partitioning, PELT, penalty path & \code{OptimalPartition}, \code{PELT}, \code{penalty\_path} & \cite{auger1989,killick2012pelt,haynes2017crops} \\
+Merge tree, segmentogram, persistence (new) & \code{MergeTree}, \code{plot\_segmentogram} & this book \\
+Relative reduction rate, permutation test & \code{select\_n\_segments} & \cite{banko2015phd,vasko2002} \\
+Bayesian on-line change point detection & \code{BOCPD} & \cite{adams2007bocpd} \\
+Sticky Gaussian HMM & \code{GaussianHMMSegmenter} & \cite{rabiner1989hmm,fox2011sticky} \\
+Sparse Gaussian states & \code{SparseGaussian}\-\code{StateSegmenter} & \cite{hallac2017ticc} \\
+Segment-then-cluster states (new) & \code{StateSegmenter} & after \cite{singhal2005clustering} \\
+ClaSP, FLUSS (centred) & \code{ClaSPSegmenter}, \code{FLUSSSegmenter} & \cite{ermshaus2023clasp,gharghabi2017fluss} \\
+Predictive homogeneity (new) & \code{PredictiveSegmenter} & after \cite{lopezpaz2017c2st} \\
+Consensus segmentation (new) & \code{ConsensusSegmenter} & this book \\
+CUSUM, buffered streaming & \code{CUSUMDetector}, \code{StreamSegmenter} & \cite{page1954cusum} \\[4pt]
+\multicolumn{3}{@{}l}{\fcsemi Warping and similarity} \\[2pt]
+Correlation-based DTW, SEGPCA (group) & \code{CBDTW}, \code{segpca\_distance} & \cite{banko2007cbdtw,banko2012cbdtw} \\
+Dynamic-PCA CBDTW (group) & \code{CBDTW(lags=...)} & \cite{banko2015phd} \\
+MPLA, SPLA, MDPLA, tightness of warping (group) & \code{PLADistance}, \code{tightness\_of\_warping} & \cite{banko2015mdpla} \\
+Episode alignment (group) & \code{triangular\_episodes}, \code{align\_episodes} & \cite{balasko2007med,balasko2007aak,cheung1990} \\
+Riemannian and mixed segment distances, episode DTW (new) & \code{LOCAL\_DISTANCES}, \code{MixedSegmentDistance}, \code{episode\_dtw} & this book, with \cite{arsigny2007logeuclid,pennec2006,bhatia2019bw} \\
+DTW, windows, step patterns, lower bounds & \code{dtw}, \code{window\_mask}, \code{lb\_keogh}, \code{lb\_kim} & \cite{sakoe1978,itakura1975,keogh2005lb,kim2001lb} \\
+DDTW, WDTW, ADTW, shapeDTW, FastDTW & \code{ddtw}, \code{wdtw}, \code{adtw}, \code{shape\_dtw}, \code{fast\_dtw} & \cite{keogh2001ddtw,jeong2011wdtw,herrmann2023adtw,zhao2018shapedtw,salvador2007fastdtw} \\
+Dependent and independent multivariate DTW & \code{dtw}, \code{dtw\_independent} & \cite{shokoohi2017dtwd,shifaz2023elastic} \\
+LCSS, EDR, ERP, TWED, MSM & \code{lcss}, \code{edr}, \code{erp}, \code{twed}, \code{msm} & \cite{vlachos2002lcss,chen2005edr,chen2004erp,marteau2009twed,stefan2013msm} \\
+Soft-DTW, divergence, GAK, SBD & \code{soft\_dtw}, \code{soft\_dtw\_divergence}, \code{gak}, \code{sbd} & \cite{cuturi2017softdtw,blondel2021divergence,cuturi2011gak,paparrizos2015kshape} \\
+DBA, soft-DTW barycenter, elastic ensemble & \code{dba}, \code{soft\_dtw\_barycenter}, \code{ElasticEnsemble} & \cite{petitjean2011dba,cuturi2017softdtw,lines2015ee} \\[4pt]
+\multicolumn{3}{@{}l}{\fcsemi Clustering, representation, visualization} \\[2pt]
+Fuzzy Sammon mapping (group) & \code{fuzzy\_sammon} & \cite{feil2007fuzzsam} \\
+Neighbourhood-preservation trajectory clustering (group) & \code{TrajectoryClustering} & \cite{tarcsay2025traj} \\
+Six-sigma visibility graphs (group) & \code{six\_sigma\_visibility\_graph} & \cite{ferenczi2026sixsigma} \\
+Decision-tree description of regimes (group) & \code{explain\_states} & \cite{varga2007regimes} \\
+k-Shape, DBA $k$-means, $k$-medoids, fuzzy $c$-medoids & \code{KShape}, \code{TimeSeriesKMeans}, \code{KMedoids}, \code{FuzzyCMedoids} & \cite{paparrizos2015kshape,petitjean2011dba,kaufman1990,krishnapuram2001fcmdd} \\
+Spectral, density-based, consensus clustering & \code{SpectralClustering}, \code{DensityClustering}, \code{ConsensusClustering} & \cite{ng2002spectral,ester1996dbscan,campello2013hdbscan,fred2005eac} \\
+PAA, APCA, PLA, PIP, SAX, ABBA, SFA & \code{paa}, \code{apca}, \code{pla}, \code{pip}, \code{sax}, \code{abba}, \code{sfa} & \cite{keogh2001paa,yi2000paa,keogh2001apca,chung2001pip,lin2007sax,elsworth2020abba,schafer2012sfa} \\
+Features, path signatures & \code{extract\_features}, \code{signature\_features} & after \cite{lubba2019catch22,chen1958paths,lyons2014rough} \\
+Visibility, recurrence, ordinal networks; images & \code{visibility\_graph}, \code{recurrence\_network}, \code{ordinal\_partition\_network}, \code{gramian\_angular\_field} & \cite{lacasa2008vg,luque2009hvg,marwan2009rn,small2013opn,wang2015gaf} \\
+Matrix profile, $k$-NN profile & \code{matrix\_profile}, \code{knn\_profile} & \cite{yeh2016mp,zhu2016stomp} \\
+\end{longtable}}
+
+\section*{Migration from the MATLAB toolboxes}
+\addcontentsline{toc}{section}{Migration from the MATLAB toolboxes}
+
+Two MATLAB implementations of the group's methods are available on the MathWorks File Exchange: \emph{Correlation based dynamic time warping of multivariate time series} (CBDTW) and \emph{Fuzzy clustering based time-series segmentation} (the modified Gath--Geva algorithm). \Cref{tab:apps:migration} maps their main steps to the package. Three differences matter in practice. First, \code{mvtsa} standardizes explicitly and records the statistics in the fitted object, so that queries are segmented ``according to the database''. Second, change points are the first samples of new segments (0-based), and the boundaries $0$ and $T$ are not listed. Third, the number of principal components can be a fraction of explained variance, resolved once on the whole series and then kept fixed for every segment, which keeps segment models comparable.
+
+\begin{table}[H]\centering\small
+\caption{From the MATLAB toolboxes to \code{mvtsa}.}\label{tab:apps:migration}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}\toprule
+MATLAB step & \code{mvtsa} \\\midrule
+bottom-up PCA segmentation of a series ($\Tsq$ or $Q$ cost) & \code{PCASegmenter(n\_segments, n\_components, statistic="Q")} or \code{BottomUp("pca", ...)} \\
+segment PCA models and the $1-\spca$ cost matrix & \code{segment\_models}, \code{segment\_local\_cost} \\
+DTW of the segment sequences (CBDTW) & \code{CBDTW(...)}\allowbreak\code{.fit(collection)}\allowbreak\code{.pairwise()} \\
+SEGPCA baseline & \code{CBDTW(..., warping=False)}, \code{segpca\_distance} \\
+precision--recall evaluation of retrieval & \code{precision\_recall\_curve\_knn}, \code{plot\_precision\_recall} \\
+modified Gath--Geva fuzzy segmentation with compatible merging & \code{GGSegmenter(n\_segments, n\_components, merge=True)} \\
+fuzzy memberships and segment models & \code{memberships\_}, \code{models\_}, \code{centers\_t\_}, \code{sigmas\_t\_} \\\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,39 @@
+% Title page and imprint (verso). Version and date come from main.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at ([xshift=-22mm,yshift=-24mm]current page.north east) {\fclogo[0.5]};
+\end{tikzpicture}
+\vspace*{38mm}
+\noindent{\color{fcverm}\rule{1.6cm}{2.2pt}}\par\vspace{14pt}
+\noindent{\fcblack\fontsize{28}{33}\selectfont\color{fcink}Segmentation, Warping\\and Clustering of\\Multivariate Time Series\\in Python\par}
+\vspace{14pt}
+\noindent{\fcmedium\fontsize{16}{20}\selectfont\color{fcbrand}The {\usefont{T1}{IBMPlexMono-TLF}{m}{n}mvtsa} toolbox\par}
+\vspace{36mm}
+\noindent{\fcsemi\fontsize{15}{19}\selectfont\color{fcink}J\'anos Abonyi\par}
+\vspace{4pt}
+\noindent{\fclightface\fontsize{11}{14}\selectfont\color{fcgray}University of Pannonia, Veszpr\'em\par}
+\vfill
+\noindent{\fcmedium\small\color{fcgray}Version \fcversion\enspace\textperiodcentered\enspace\fcdate\par}
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+{\small\raggedright
+\vspace*{\fill}
+\noindent\textbf{Segmentation, Warping and Clustering of Multivariate Time Series in Python. The \texttt{mvtsa} toolbox}\\
+J\'anos Abonyi\\
+Version \fcversion, \fcdate
+
+\bigskip
+\noindent\textcopyright~2026 J\'anos Abonyi. This book is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}): it may be copied, redistributed, and adapted for any purpose, provided the source is credited. The \texttt{mvtsa} software described in the book is released under the MIT License.
+
+\bigskip
+\noindent Software: \url{https://github.com/ComplexSystemsIntelligence/mvtsa}\\
+Documentation: \url{https://complexsystemsintelligence.github.io/mvtsa}\\
+Installation: \texttt{pip install mvtsa}
+
+\bigskip
+\noindent The bundled BasicMotions, JapaneseVowels and GunPoint collections come from the UEA \& UCR time series classification archives; all other data are generated or simulated by the package. The research summarized in this book was supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project.
+
+\bigskip
+\noindent Typeset with \LaTeX\ in Libertinus Serif, Raleway, and IBM Plex Mono. Every figure that shows a computed result was produced by an example script of the package. The cover shows twenty-four warped copies of one signal computed with \texttt{mvtsa}: every copy is cut into linear segments coloured by their trend, and the faint lines between neighbouring copies are their dynamic time warping alignments.
+\par}

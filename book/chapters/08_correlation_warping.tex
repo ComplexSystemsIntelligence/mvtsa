@@ -1,0 +1,98 @@
+\chapter{Correlation-based and segment-level warping}\label{ch:cbdtw}
+
+\begin{roadmap}
+Sample-level DTW compares multivariate series sample by sample with the Euclidean distance, so it sees levels and ignores how the variables move together. This chapter warps \emph{sequences of segments} instead. Correlation-based DTW segments every series into pieces of homogeneous correlation structure and aligns the segment sequences with a PCA similarity as local cost; dynamic PCA makes it aware of process dynamics; Riemannian and mixed local distances extend it to segment models that differ in level, scale or trend. For univariate series, the MPLA, SPLA and MDPLA measures warp piecewise linear approximations, and episode alignment compares qualitative trends. Warping a few dozen segments instead of hundreds of samples is also fast.
+\end{roadmap}
+
+\section{Correlation-based dynamic time warping}\label{sec:cbdtw:cbdtw}
+
+Bank\'o and Abonyi combined the two lines of the group's work, PCA segmentation and DTW, into correlation-based dynamic time warping (CBDTW) \cite{banko2007cbdtw,banko2010segmented,banko2012cbdtw}. The idea is that in many industrial data sets the correlation of the variables carries the real information, so two series should be compared by the \emph{sequence of their correlation structures}. PCA similarity factors compare whole series by one correlation structure each \cite{krzanowski1979,singhal2005clustering,yang2004eros} and cannot follow changes of the structure within a series; DTW follows the changes but ignores the structure. CBDTW does both (\cref{fig:cbdtw:concept}, \cref{alg:cbdtw:cbdtw}): every series of a database is segmented bottom-up with the PCA cost of \cref{sec:latent:pca}; a PCA model is fitted to every segment; and DTW aligns the segment sequences of two series with the local cost $1-\spca$ between their segment models. A query is segmented ``according to the database'', with the same settings and scaling. Without warping, comparing segment $k$ with segment $k$ gives the SEGPCA baseline \cite{banko2012cbdtw} (\code{segpca\_distance}, \code{CBDTW(warping=False)}).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm, line cap=round]
+  \node[font=\footnotesize, anchor=east] at (-0.15,2.65) {$\mX$};
+  \node[font=\footnotesize, anchor=east] at (-0.15,0.45) {$\mY$};
+  % X segments
+  \foreach \a/\b/\c in {0/1.6/fcblue, 1.6/3.6/fcverm, 3.6/5.2/fcgreen, 5.2/7.0/fcorange}{\fill[\c!14] (\a,2.2) rectangle (\b,3.1); \draw[\c, thick] (\a,2.2) rectangle (\b,3.1);}
+  \foreach \a/\b/\c in {0/2.2/fcblue, 2.2/3.7/fcverm, 3.7/6.1/fcgreen, 6.1/7.0/fcorange}{\fill[\c!14] (\a,0) rectangle (\b,0.9); \draw[\c, thick] (\a,0) rectangle (\b,0.9);}
+  \foreach \x/\y in {0.8/2.65, 2.6/2.65, 4.4/2.65, 6.1/2.65, 1.1/0.45, 2.95/0.45, 4.9/0.45, 6.55/0.45}{
+    \draw[fcgray, thick, -{Latex[length=1.4mm]}] (\x-0.3,\y-0.2) -- (\x+0.3,\y+0.2); \draw[fcgray, -{Latex[length=1mm]}] (\x,\y) -- (\x-0.12,\y+0.18);}
+  \foreach \a/\b in {0.8/1.1, 2.6/2.95, 4.4/4.9, 6.1/6.55}{\draw[fcbrand, very thick, densely dashed] (\a,2.2) -- (\b,0.9);}
+  \node[font=\scriptsize, text=fcgray, anchor=west] at (7.15,2.65) {segment PCA models};
+  \node[font=\scriptsize, text=fcbrand, anchor=west] at (7.15,1.55) {DTW over segments,};
+  \node[font=\scriptsize, text=fcbrand, anchor=west] at (7.15,1.2) {local cost $1-\spca$};
+  \node[font=\scriptsize, text=fcgray, anchor=west] at (7.15,0.45) {segment PCA models};
+\end{tikzpicture}
+\caption[Correlation-based dynamic time warping]{Correlation-based dynamic time warping. Both series are segmented by their correlation structure (the arrows sketch the principal directions of the segment models); DTW then aligns the segment sequences with the dissimilarity $1-\spca$ of the segment models as local cost. Segments of different lengths are matched.}
+\label{fig:cbdtw:concept}
+\end{figure}
+
+\begin{algobox}{Correlation-based dynamic time warping (CBDTW)}{cbdtw:cbdtw}
+\KwIn{collection $\Cs$; number of segments $c$ (or a fraction of the length); components $p$; lags $L$; local distance $d$}
+\KwOut{segment models of every series; distances between series}
+standardize all series with the statistics of the whole collection\;
+\For{every series $\mX\in\Cs$}{segment $\mX$ bottom-up into $c$ segments with the PCA cost (on the lag matrix if $L>0$); fit a PCA model $(\vmu_k,\mU_k,\mL_k)$ to every segment\;}
+\For{a pair of series with segment models $A_1..A_{c_x}$ and $B_1..B_{c_y}$}{
+  local cost matrix $C_{kl}\gets d(A_k,B_l)$, by default $1-\spca(\mU_k,\mV_l)$\;
+  $\mathrm{CBDTW}\gets$ DTW of $C$ (symmetric type I steps, optional window over segment indices)\;}
+\end{algobox}
+
+The number of segments is a parameter of the method. Bank\'o selected it with the relative reduction rate of the cost curve (\cref{sec:cost:selection}) on a sample of the database \cite{banko2015phd}; the precision--recall analysis of retrieval (\cref{sec:eval:retrieval}) is the external check. On synthetic on-line signatures -- pen position, pressure and angles of several writers, warped and perturbed -- CBDTW retrieves the signatures of the same writer as reliably as DTW at a small fraction of the cost (\cref{fig:cbdtw:signatures}).
+
+\pysnippet{examples/06_correlation_warping/plot_01_cbdtw_signatures.py}{cbdtw}
+
+\exfig{06_correlation_warping/plot_01_cbdtw_signatures_1}[Segment-level alignment of two signatures]{Segment-level alignment of two signatures of the same writer by CBDTW: the coloured bands are the segments of the two series, the lines connect aligned segments. Produced by \code{examples/06\_correlation\_warping/plot\_01\_cbdtw\_signatures.py}.}{cbdtw:signatures}
+
+\paragraph{When the information is in the correlation.} The advantage of CBDTW is largest when classes differ in the \emph{order} of correlation structures rather than in levels or shapes. In the collection of \cref{fig:cbdtw:corrseq}, four classes share one pool of correlation structures of eight variables and differ only in their sequence, and strong noise covers the variables; sample-level DTW reaches a 1-NN accuracy of 0.80 and a mean average precision of 0.68, CBDTW 1.0 and 0.999.
+
+\pysnippet{examples/06_correlation_warping/plot_02_correlation_sequences.py}{compare}
+
+\exfig[0.72\textwidth]{06_correlation_warping/plot_02_correlation_sequences_2}[Precision--recall curves of correlation-based and sample-level warping]{Precision--recall curves of retrieval (Bank\'o's Algorithm 3.1, \cref{sec:eval:retrieval}) on a collection whose classes differ only in the order of their correlation structures. Produced by \code{examples/06\_correlation\_warping/plot\_02\_correlation\_sequences.py}.}{cbdtw:corrseq}
+
+\section{Process-dynamics-aware warping}\label{sec:cbdtw:dynamic}
+
+In the second thesis of his dissertation, Bank\'o extended CBDTW with dynamic PCA \cite{banko2015phd,banko2011dpca}: the segmentation cost and the segment models are computed on the lag matrix \eqref{eq:found:lag}, so that two series are compared by the sequence of their input--output \emph{dynamics} (\code{CBDTW(lags=L)}). In the collection of \cref{fig:cbdtw:dynamic}, the classes differ only in the order in which the time constant of a first-order system changes. The static correlation of input and output already reflects the time constant -- a slow system follows its input less closely -- so static CBDTW is a strong baseline (mAP 0.88); the dynamic segment models capture the input--output relation itself and separate the classes perfectly, while sample-level DTW reaches 0.59. The number of retained components matters: the dynamic relations live in the smallest directions of the lag-matrix covariance, so the best models keep all but the last one to three components.
+
+\pysnippet{examples/06_correlation_warping/plot_03_dynamic_cbdtw.py}{dynamic}
+
+\exfig[0.75\textwidth]{06_correlation_warping/plot_03_dynamic_cbdtw_1}[A series of the dynamic-sequence collection]{A series of the collection used in \cref{sec:cbdtw:dynamic}: input $u$ and output $y$ of a first-order system whose time constant changes twice. Produced by \code{examples/06\_correlation\_warping/plot\_03\_dynamic\_cbdtw.py}.}{cbdtw:dynamic}
+
+\section{Riemannian and mixed segment distances}\label{sec:cbdtw:riemann}
+
+The Krzanowski similarity compares the principal subspaces of two segments and nothing else. When segments also differ in level, scale or covariance shape, other local distances are better. A segment model is a Gaussian $(\vmu,\mSigma)$, and symmetric positive definite matrices form a Riemannian manifold with several natural distances (\code{LOCAL\_DISTANCES}): the log-Euclidean distance $\lVert\log\mSigma_1-\log\mSigma_2\rVert_F$ \cite{arsigny2007logeuclid}, the affine-invariant distance $\lVert\log(\mSigma_1^{-1/2}\mSigma_2\mSigma_1^{-1/2})\rVert_F$ \cite{pennec2006}, the Bures--Wasserstein distance $\bigl(\tr\mSigma_1+\tr\mSigma_2-2\tr(\mSigma_1^{1/2}\mSigma_2\mSigma_1^{1/2})^{1/2}\bigr)^{1/2}$ \cite{bhatia2019bw}, the 2-Wasserstein distance of the Gaussians \eqref{eq:modern:w2}, which adds the means, and the Jeffreys divergence (symmetric Kullback--Leibler). Principal angles give the Grassmann and chordal distances of subspaces, and the $\lambda$ and Eros similarities weight the angles by the eigenvalues \cite{singhal2002matching,yang2004eros}.
+
+On real speech data the difference is large. The JapaneseVowels collection \cite{kudo1999vowels} holds twelve LPC cepstrum coefficients of nine speakers; the utterances are short (7 to 29 frames), so a segment carries few samples. The correlation structure alone separates the speakers poorly (1-NN accuracy 0.74), while the Gaussian Wasserstein distance between whole-utterance models matches the independent multivariate DTW (0.97) at a fraction of its cost (\cref{fig:cbdtw:vowels}).
+
+\pysnippet{examples/06_correlation_warping/plot_04_japanese_vowels.py}{local}
+
+\exfig[0.8\textwidth]{06_correlation_warping/plot_04_japanese_vowels_1}[Local distances on JapaneseVowels]{Leave-one-out 1-NN accuracy of sample-level DTW (grey) and of CBDTW with different local distances (blue) on 180 utterances of JapaneseVowels. Produced by \code{examples/06\_correlation\_warping/plot\_04\_japanese\_vowels.py}.}{cbdtw:vowels}
+
+\paragraph{A mixed segment distance.} \code{MixedSegmentDistance} combines several aspects of two segment models in a weighted sum: the difference of their levels (in units of the collection standard deviation), of their slope angles, of their principal subspaces ($1-\spca$), of their scales ($\lvert\log(\tr\mSigma_a/\tr\mSigma_b)\rvert$) and of their durations. It generalizes the MDPLA measure of the next section to multivariate segment models. The weights are learned by leave-one-out accuracy on a simplex grid (\code{learn\_segment\_weights}); the segmentations are computed once, so the search is cheap. On the BasicMotions recordings \cite{bagnall2018uea}, the learned weighting puts most weight on the correlation structure and the scale and classifies every recording correctly.
+
+\pysnippet{examples/06_correlation_warping/plot_06_mixed_segments.py}{mixed}
+
+\section{Warping piecewise linear approximations}\label{sec:cbdtw:pla}
+
+For univariate series, Bank\'o and Abonyi defined segment-level dissimilarities of piecewise linear approximations \cite{banko2015mdpla}. Every series is approximated by $c$ linear segments (bottom-up PLA, \cref{sec:repr:piecewise}); a segment is described by its mean $\bar x$, scaled to $[-1,1]$ by the largest absolute segment mean of the collection, and by the angle of its slope $s$, $\arctan(s)$ scaled by $2/\pi$. The local dissimilarities of two segments are
+\begin{gather}\label{eq:cbdtw:mdpla}
+  d_{\mathrm{MPLA}}=\lvert\bar x_i-\bar y_j\rvert,\qquad
+  d_{\mathrm{SPLA}}=\tfrac{2}{\pi}\lvert\arctan s_i-\arctan s_j\rvert,\\
+  d_{\mathrm{MDPLA}}=w_M\,d_{\mathrm{MPLA}}+w_S\,d_{\mathrm{SPLA}},
+\end{gather}
+and DTW aligns the segment sequences with one of them (\code{PLADistance}). MPLA compares levels, SPLA trends, and the mixed MDPLA both. Bank\'o and Abonyi also introduced the \emph{tightness of warping} to measure how much a measure warps: the average length of the warping paths relative to the number of segments \cite{banko2015mdpla}. A measure that warps less produces more natural alignments, and mixing the level and the trend reduces warping. The right weighting depends on the data, which is why the package learns it (\cref{fig:cbdtw:pla}).
+
+\pysnippet{examples/06_correlation_warping/plot_05_pla_mdpla.py}{pla}
+
+\exfig[0.62\textwidth]{06_correlation_warping/plot_05_pla_mdpla_1}[Learning the weights of MDPLA]{Leave-one-out 1-NN accuracy of MDPLA on Cylinder--Bell--Funnel as a function of the weight of the mean ($w_S=1-w_M$). On these data the level carries most of the information. Produced by \code{examples/06\_correlation\_warping/plot\_05\_pla\_mdpla.py}.}{cbdtw:pla}
+
+\section{Aligning qualitative episodes}\label{sec:cbdtw:episodes}
+
+Balask\'o, Bank\'o and Abonyi compared process trends by their qualitative episodes (\cref{sec:repr:episodes}) \cite{balasko2007med,balasko2007aak}. The episode strings of two signals are aligned with the Needleman--Wunsch algorithm \cite{needleman1970} (or locally with Smith--Waterman \cite{smith1981}): the score of aligning two episodes comes from a substitution table of the seven primitives -- identical primitives score highest, similar ones (a concave and a convex increase) less, opposite ones are penalized -- and gaps cost a constant. The score is normalized so that a perfect alignment gives 10. Weighting the substitution scores by the size of the episodes -- one third for small, two thirds for medium episodes, by the terciles of their durations and magnitudes -- makes small wiggles count less (\code{align\_episodes}). Because the alignment works on a handful of symbols, it is fast and insensitive to the time scale: a slower and rescaled copy of a signal scores almost 10, a noisy one less, an inverted one much less (\cref{fig:cbdtw:episodes}). As an extension, \code{episode\_dtw} warps episode sequences with a local cost that combines the primitive dissimilarity with the log-ratio of the durations and the relative difference of the magnitudes.
+
+\pysnippet{examples/06_correlation_warping/plot_07_episodes.py}{align}
+
+\exfig{06_correlation_warping/plot_07_episodes_1}[Qualitative episodes of a noisy signal]{Qualitative episodes of the noisy copy of the reference signal used in \cref{sec:cbdtw:episodes}. Produced by \code{examples/06\_correlation\_warping/plot\_07\_episodes.py}.}{cbdtw:episodes}
+
+\begin{summarybox}{Correlation-based and segment-level warping}
+CBDTW segments every series by its correlation structure and warps the segment sequences with $1-\spca$ as local cost; without warping it is SEGPCA. Dynamic PCA makes it compare input--output dynamics; Riemannian distances (log-Euclidean, affine-invariant, Bures--Wasserstein, Gaussian $W_2$, Jeffreys) and a learned mixed distance compare richer segment models. MPLA, SPLA and MDPLA warp piecewise linear approximations by level, trend or both, and the tightness of warping measures how much a measure warps. Episode alignment compares qualitative trends with a substitution table and size weights. In \code{mvtsa}: \code{CBDTW}, \code{segpca\_distance}, \code{LOCAL\_DISTANCES}, \code{MixedSegmentDistance}, \code{learn\_segment\_weights}, \code{PLADistance}, \code{tightness\_of\_warping}, \code{align\_episodes}, \code{episode\_dtw}.
+\end{summarybox}

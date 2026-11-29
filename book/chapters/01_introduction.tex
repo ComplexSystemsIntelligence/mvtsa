@@ -1,0 +1,143 @@
+\chapter{Introduction}\label{ch:intro}
+
+\begin{roadmap}
+This chapter states the three questions the book is about -- where a multivariate time series changes, how similar two series are when their time axes do not agree, and which series belong together -- and explains why the answers have to look at how the variables move \emph{together}. It then traces the methods of the book back to their origins, introduces the structure of the \code{mvtsa} package, and walks through a first session.
+\end{roadmap}
+
+\section{Three questions about multivariate time series}\label{sec:intro:questions}
+
+A multivariate time series is a matrix $\mX\in\R^{T\times n}$ whose row $\vx_t$ holds the values of $n$ variables at time $t$. Process historians, sensor networks, wearable devices and pen tablets produce such matrices in large numbers. Whatever the domain, three tasks recur (\cref{fig:intro:questions}).
+
+\paragraph{Segmentation.} Where does the behaviour change? A segmentation cuts $\mX$ into contiguous pieces that are internally homogeneous: an operating regime, a product grade, an activity, a stroke of a signature. Segmentation compresses a long record into a short sequence of interpretable episodes, localizes faults and transitions, and selects the parts of a record that are worth modelling.
+
+\paragraph{Warping.} How similar are two series whose time axes do not agree? Two batches of the same recipe, two signatures of the same writer or two utterances of the same word follow the same pattern at different speeds. An elastic measure aligns them before comparing them; the alignment itself -- the warping path -- tells which phases correspond.
+
+\paragraph{Clustering.} Which series, segments or objects belong together? Grouping records reveals recurring operating modes, typical batch trajectories, classes of motion and groups of units that behave alike.
+
+The three tasks support each other. Segments are the natural units of comparison, so segmentation makes warping faster and more robust; warping distances are the input of clustering; clustering the segments of many series yields a vocabulary of recurring regimes, which in turn labels new data. The methods of this book therefore form one toolbox rather than three.
+
+\begin{figure}[htbp]\centering
+\adjustbox{max width=\textwidth}{\begin{tikzpicture}[x=1cm,y=1cm, line cap=round]
+  % (a) segmentation
+  \begin{scope}
+    \fill[fcblue!10] (0,0) rectangle (1.5,2.2); \fill[fcverm!10] (1.5,0) rectangle (2.7,2.2); \fill[fcgreen!10] (2.7,0) rectangle (4,2.2);
+    \draw[fcblue, thick] plot[smooth, tension=0.6] coordinates {(0,1.75) (0.4,1.85) (0.8,1.7) (1.2,1.8) (1.5,1.75) (1.8,1.95) (2.1,1.55) (2.4,1.9) (2.7,1.6) (3.1,1.7) (3.5,1.65) (4,1.72)};
+    \draw[fcverm, thick] plot[smooth, tension=0.6] coordinates {(0,1.05) (0.4,1.15) (0.8,1.0) (1.2,1.1) (1.5,1.05) (1.8,0.75) (2.1,1.25) (2.4,0.8) (2.7,1.1) (3.1,1.0) (3.5,1.15) (4,1.05)};
+    \draw[fcgreen!80!black, thick] plot[smooth, tension=0.6] coordinates {(0,0.4) (0.4,0.5) (0.8,0.35) (1.2,0.45) (1.5,0.4) (1.8,0.6) (2.1,0.25) (2.4,0.55) (2.7,0.45) (3.1,0.3) (3.5,0.5) (4,0.4)};
+    \draw[fcink, thick, dashed] (1.5,-0.05) -- (1.5,2.3); \draw[fcink, thick, dashed] (2.7,-0.05) -- (2.7,2.3);
+    \node[font=\small\fcsemi, anchor=south] at (2,2.35) {where does it change?};
+    \node[font=\footnotesize, text=fcgray] at (2,-0.35) {(a) segmentation};
+  \end{scope}
+  % (b) warping
+  \begin{scope}[xshift=4.8cm]
+    \draw[fcblue, thick] plot[smooth, tension=0.7] coordinates {(0,1.7) (0.6,1.75) (1.0,2.15) (1.4,1.7) (2.2,1.65) (2.7,1.3) (3.1,1.68) (4,1.7)};
+    \draw[fcverm, thick] plot[smooth, tension=0.7] coordinates {(0,0.5) (1.2,0.55) (1.6,0.95) (2.0,0.5) (2.6,0.48) (3.3,0.1) (3.6,0.48) (4,0.5)};
+    \foreach \a/\b/\ya/\yb in {0.3/0.4/1.72/0.52, 1.0/1.6/2.1/0.92, 1.4/2.0/1.72/0.52, 2.2/2.6/1.66/0.5, 2.7/3.3/1.32/0.14, 3.1/3.6/1.68/0.47, 3.7/3.85/1.7/0.5}
+      {\draw[fcgray!70, densely dotted] (\a,\ya) -- (\b,\yb);}
+    \node[font=\small\fcsemi, anchor=south] at (2,2.35) {how similar are they?};
+    \node[font=\footnotesize, text=fcgray] at (2,-0.35) {(b) warping};
+  \end{scope}
+  % (c) clustering
+  \begin{scope}[xshift=9.6cm]
+    \foreach \x/\y/\c in {0.2/1.7/fcblue, 0.9/1.95/fcblue, 0.5/1.25/fcblue, 2.3/1.85/fcverm, 3.0/1.6/fcverm, 2.6/1.2/fcverm, 1.2/0.4/fcgreen, 1.9/0.25/fcgreen, 1.55/0.75/fcgreen}{
+      \draw[\c, thick] (\x,\y) .. controls (\x+0.15,\y+0.25) and (\x+0.3,\y-0.25) .. (\x+0.5,\y);}
+    \draw[fcblue, rounded corners=6pt, thick, dashed] (0.05,1.0) rectangle (1.55,2.25);
+    \draw[fcverm, rounded corners=6pt, thick, dashed] (2.15,0.95) rectangle (3.65,2.15);
+    \draw[fcgreen!80!black, rounded corners=6pt, thick, dashed] (1.05,0.0) rectangle (2.55,1.0);
+    \node[font=\small\fcsemi, anchor=south] at (1.8,2.35) {what belongs together?};
+    \node[font=\footnotesize, text=fcgray] at (1.8,-0.35) {(c) clustering};
+  \end{scope}
+\end{tikzpicture}}
+\caption[The three questions of the book]{The three questions of the book. (a) A segmentation cuts a series into homogeneous pieces; here the correlation of the three variables changes in the middle segment while their levels stay the same. (b) An elastic measure aligns two series that follow the same pattern at different speeds before comparing them. (c) Clustering groups series (or segments) by a distance.}
+\label{fig:intro:questions}
+\end{figure}
+
+\section{Why the variables have to be analysed together}\label{sec:intro:multivariate}
+
+The most common way to segment, compare or cluster multivariate series is to treat the variables one by one, or to stack them into a long vector and use the Euclidean distance. Both ignore what is often the most informative property of process data: the \emph{correlation} of the variables. A heat exchanger whose fouling changes, a reactor that switches between product grades, a control loop whose tuning changes -- all of these alter how the variables move together, sometimes without moving any of their means or variances. Principal component analysis (PCA) is the classical tool to describe this structure: a PCA model of a segment is a low-dimensional subspace in which the samples live, and two segments differ if their subspaces differ \cite{krzanowski1979,jackson1991,kourti2005}.
+
+\Cref{fig:intro:first} shows the simplest example. Three variables share one latent factor whose loadings change three times; the levels and the variances stay the same. A segmentation by the means sees nothing but noise, while a segmentation by the reconstruction error of local PCA models finds the four regimes exactly. This observation is the starting point of the latent-variable methods of \cref{ch:latent} and of correlation-based warping in \cref{ch:cbdtw}. It does not make the other methods obsolete: when the information lies in levels, shapes or recurring patterns, the costs of \cref{ch:cost}, the subsequence methods of \cref{ch:modern} and the elastic measures of \cref{ch:elastic} are the better tools, and the package treats all of them alike.
+
+\section{Two decades of methods}\label{sec:intro:history}
+
+\Cref{fig:intro:timeline} places the methods developed by the group (right) among milestones of the literature (left). The first line of work, fuzzy and PCA-based segmentation of process data \cite{abonyi2003ida,abonyi2005mgg,feil2005kalman}, produced two branches: correlation-based warping and its extensions in the doctoral work of Zolt\'an Bank\'o \cite{banko2007cbdtw,banko2012cbdtw,banko2011dpca,banko2015mdpla,banko2015phd}, and on-line and information-driven segmentation in the work of L\'aszl\'o Dobos \cite{dobos2009ishr,dobos2010acta,dobos2012ces,dobos2013ces}. Qualitative episodes \cite{balasko2007med}, decision-tree descriptions of operating regimes \cite{varga2007regimes}, model-based segmentation for energy monitoring \cite{abonyi2013energy}, trajectory clustering \cite{tarcsay2025traj} and zone-labelled visibility graphs \cite{ferenczi2026sixsigma} complete the picture. Over the same period, the literature brought exact penalized segmentation \cite{killick2012pelt}, Bayesian on-line change point detection \cite{adams2007bocpd}, the matrix profile and self-supervised segmentation \cite{yeh2016mp,gharghabi2017fluss,ermshaus2023clasp}, differentiable alignment \cite{cuturi2017softdtw} and shape-based clustering \cite{paparrizos2015kshape}. Recent benchmarks agree that no segmenter dominates on all kinds of data \cite{vandenburg2020cpd,chavelli2026tsbseg}; a toolbox therefore has to offer several, and the means to choose among them.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=-0.36cm, every node/.style={font=\scriptsize}]
+  \draw[fcgray, thick, -{Latex[length=2mm]}] (0,-0.6) -- (0,24.0);
+  \foreach \yr in {2003,2006,...,2024}{ \pgfmathsetmacro{\yy}{\yr-2003} \draw[fcgray] (-0.08,\yy) -- (0.08,\yy); }
+  \foreach \yr/\txt in {2003/{fuzzy-clustering-based segmentation \cite{abonyi2003ida}},
+      2005/{Gath--Geva fuzzy segmentation \cite{abonyi2005mgg}; Kalman + segmentation \cite{feil2005kalman}},
+      2007/{CBDTW \cite{banko2007cbdtw}; episode alignment \cite{balasko2007med}; regime trees \cite{varga2007regimes}},
+      2009/{segmentation-based experiment design \cite{dobos2009ishr}},
+      2011/{dynamic-PCA segmentation \cite{banko2011dpca}},
+      2012/{CBDTW \cite{banko2012cbdtw}; recursive dynamic-PCA segmentation \cite{dobos2012ces}},
+      2013/{energy targeting \cite{abonyi2013energy}; Fisher-information segmentation \cite{dobos2013ces}},
+      2015/{MDPLA and tightness of warping \cite{banko2015mdpla}; theses of Bank\'o and Dobos},
+      2025/{neighbourhood-preservation trajectory clustering \cite{tarcsay2025traj}},
+      2026/{six-sigma visibility graphs \cite{ferenczi2026sixsigma}; \code{mvtsa}}}{
+    \pgfmathsetmacro{\yy}{\yr-2003}
+    \fill[fcbrand] (0,\yy) circle (2.2pt);
+    \node[anchor=west, text=fcbrand, inner sep=1pt] at (0.25,\yy) {\yr\enspace\txt};}
+  \foreach \yr/\txt in {2007/{BOCPD \cite{adams2007bocpd}}, 2011/{DBA \cite{petitjean2011dba}}, 2012/{PELT \cite{killick2012pelt}},
+      2015/{k-Shape \cite{paparrizos2015kshape}}, 2016/{matrix profile \cite{yeh2016mp}}, 2017/{soft-DTW, FLUSS, TICC},
+      2020/{CPD benchmark \cite{vandenburg2020cpd}}, 2023/{ClaSP \cite{ermshaus2023clasp}}, 2026/{TSB-SEG \cite{chavelli2026tsbseg}}}{
+    \pgfmathsetmacro{\yy}{\yr-2003}
+    \fill[fcverm] (0,\yy) circle (2.2pt);
+    \node[anchor=east, text=fcverm!85!black, inner sep=1pt] at (-0.25,\yy) {\txt\enspace\yr};}
+  \node[anchor=west, text=fcbrand, font=\footnotesize\fcsemi] at (0.25,-1.6) {University of Pannonia};
+  \node[anchor=east, text=fcverm!85!black, font=\footnotesize\fcsemi] at (-0.25,-1.6) {literature};
+\end{tikzpicture}
+\caption[Methods of the group and milestones of the literature]{Methods developed by the group (blue, right) and milestones of the literature (vermilion, left). All are implemented in \code{mvtsa}; \cref{app:methods} lists them with their references.}
+\label{fig:intro:timeline}
+\end{figure}
+
+\section{The package}\label{sec:intro:package}
+
+\code{mvtsa} is organized by task (\cref{fig:intro:package}). The core objects are deliberately few: a series is a NumPy array of shape $(T,n)$, a collection is a list of such arrays of possibly different lengths, and every segmenter returns a \code{Segmentation} -- the change points, optionally state labels, memberships and scores, with conversions to labels, tables and the formats of other libraries. Segmenters, warping models and clusterers follow the conventions of scikit-learn \cite{pedregosa2011sklearn}: parameters are set in the constructor, \code{fit} learns, fitted attributes end with an underscore, and \code{get\_params}/\code{set\_params} make every object configurable. A segmentation cost can be combined with any search strategy, a distance registry makes every elastic measure available to every clusterer, and every object can be written to a configuration file and rebuilt from it. The compute-heavy dynamic programs run as compiled kernels when Numba \cite{lam2015numba} is installed and fall back to identical pure-Python code otherwise.
+
+\begin{figure}[htbp]\centering
+\adjustbox{max width=\textwidth}{\begin{tikzpicture}[node distance=4mm and 5mm, every node/.style={font=\footnotesize}]
+  \node[data, minimum width=24mm] (data) {\code{datasets}\\[-1pt]\scriptsize generators, simulators,\\[-2pt]\scriptsize UEA/UCR};
+  \node[block, right=of data, minimum width=24mm] (pre) {\code{preprocessing}\\[-1pt]\scriptsize scaling, lags,\\[-2pt]\scriptsize smoothing};
+  \node[block, right=of pre, minimum width=26mm] (rep) {\code{representation}\\[-1pt]\scriptsize PCA, PLA, SAX,\\[-2pt]\scriptsize episodes, graphs};
+  \node[block, below=8mm of pre, minimum width=24mm, fill=fcblue!10] (seg) {\code{segmentation}};
+  \node[block, right=of seg, minimum width=24mm, fill=fcverm!10, draw=fcverm!80!black] (warp) {\code{warping}};
+  \node[block, right=of warp, minimum width=24mm, fill=fcgreen!10, draw=fcgreen!70!black] (clu) {\code{clustering}};
+  \node[block, left=of seg, minimum width=20mm] (dist) {\code{distances}};
+  \node[result, below=8mm of seg, minimum width=24mm] (ev) {\code{evaluation}};
+  \node[result, right=of ev, minimum width=24mm] (ex) {\code{explain},\\[-2pt]\code{simplify}};
+  \node[result, right=of ex, minimum width=24mm] (vz) {\code{viz}};
+  \node[block, below=7mm of ex, minimum width=60mm, fill=fcpaper] (ml) {\code{mlops}: configurations, pipelines, registry,\\[-1pt]tracking, contracts, drift monitoring, model cards, \code{io}, CLI};
+  \draw[arrow] (data) -- (pre); \draw[arrow] (pre) -- (rep);
+  \draw[arrow] (pre) -- (seg); \draw[arrow] (rep) -- (warp); \draw[arrow] (rep.south east) -- (clu.north);
+  \draw[arrow] (seg) -- (warp); \draw[arrow] (warp) -- (clu); \draw[arrow] (dist) -- (seg);
+  \draw[arrow] (dist.south) |- ++(0,-1.8) -| (clu.south);
+  \draw[arrow] (seg) -- (ev); \draw[arrow] (warp) -- (ex); \draw[arrow] (clu) -- (vz);
+  \draw[arrow] (ex) -- (ml);
+\end{tikzpicture}}
+\caption[Structure of the package]{Structure of the package. Data are preprocessed and represented; segmentation, warping and clustering use each other (segment models are the units of correlation-based warping, distances feed every clusterer); evaluation, explanation, simplification and visualization act on their results; the model-operations layer makes analyses reproducible and deployable.}
+\label{fig:intro:package}
+\end{figure}
+
+\section{A first session}\label{sec:intro:first}
+
+The example behind \cref{fig:intro:first} generates a series whose correlation structure switches three times, segments it with PCA models and evaluates the result against the known change points:
+
+\pysnippet{examples/01_basics/plot_01_first_steps.py}{first}
+
+\noindent The one-line function \code{segment} looks the method up in a registry; the same result comes from \code{PCASegmenter(n\_segments=4, n\_components=1).segment(X)}. \code{evaluate\_segmentation} returns the metrics of \cref{ch:eval}: the F1 score of the detected change points within a margin, the covering of the true segments, the Hausdorff distance of the boundaries and others. A segmentation by the means, in contrast, misses the changes:
+
+\pysnippet{examples/01_basics/plot_01_first_steps.py}{l2}
+
+\exfig{01_basics/plot_01_first_steps_1}[A first segmentation]{A first segmentation. Three variables share one latent factor whose loadings switch three times while the levels and variances stay the same. The PCA segmentation (blue lines, shaded segments) finds the true change points (orange marks at the top) exactly. Produced by \code{examples/01\_basics/plot\_01\_first\_steps.py}.}{intro:first}
+
+\noindent The figures of the book, like \cref{fig:intro:first}, come from such scripts; each ends with a short study of its main parameter, so that the reader sees not only that a method works but also when it stops working.
+
+\section{Related software}\label{sec:intro:software}
+
+Several Python libraries cover parts of the field. \code{ruptures} implements the cost-and-search framework of offline change point detection reviewed by Truong, Oudre and Vayatis \cite{truong2020review}; \code{tslearn} \cite{tavenard2020tslearn} and \code{aeon} \cite{middlehurst2024aeon} provide elastic distances, barycenters and clustering; \code{stumpy} \cite{law2019stumpy} computes matrix profiles. \code{mvtsa} differs in three ways: it implements the latent-variable segmentation and correlation-based warping methods that are not available elsewhere, it treats segmentation, warping and clustering as one connected toolbox with a shared segmentation object and distance registry, and it adds the evaluation, explanation and operation layers that turn an analysis into a maintained model. Segmentations convert to and from the formats of \code{ruptures}, and the optional \code{interop} extra installs these libraries for comparison.
+
+\begin{summarybox}{The book in one paragraph}
+Multivariate time series carry their information in how the variables move together. The book answers three questions about them -- where they change (segmentation), how similar they are under time distortions (warping) and which belong together (clustering) -- with methods developed at the University of Pannonia and the best methods of the literature, all implemented in \code{mvtsa} with a shared \code{Segmentation} object, interchangeable costs and searches, a distance registry, and layers for evaluation, explanation and model operations.
+\end{summarybox}

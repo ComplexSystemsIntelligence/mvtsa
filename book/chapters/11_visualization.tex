@@ -1,0 +1,43 @@
+\chapter{Visualization and explanation}\label{ch:viz}
+
+\begin{roadmap}
+A change point is useful only if the analyst understands what changed; a regime only if the operator can recognize it. This chapter collects the tools that make results readable: a one-page segmentation report, the contributions of the variables to every change, tables of segment statistics, decision-tree rules that describe the states, regime transition networks, zone-labelled visibility graphs that connect time series to statistical process control, and views of alignments and collections.
+\end{roadmap}
+
+\section{A segmentation report}\label{sec:viz:dashboard}
+
+\code{segmentation\_dashboard} puts on one page what an analyst wants to see about a segmentation: the segmented series with the true change points if known, the timeline of the states, the cost curve of the merge hierarchy with the relative reduction rate (or the segment lengths), and the contributions of the variables to every change (\cref{fig:viz:dashboard}). The other views of the package -- \code{plot\_segmentation} with a piecewise constant or linear fit, \code{plot\_fuzzy\_segmentation} with the memberships, \code{plot\_segmentogram}, \code{plot\_pca\_statistics}, \code{plot\_segment\_loadings}, \code{plot\_run\_length}, \code{plot\_profile}, \code{plot\_boundary\_agreement} -- appear throughout the book.
+
+\pysnippet{examples/09_visualization/plot_01_dashboard.py}{dashboard}
+
+\exfig{09_visualization/plot_01_dashboard_1}[A one-page segmentation report]{A one-page segmentation report of a process with three recurring regimes: segmented series and true change points (top), state timeline, cost curve with the relative reduction rate, and the contributions of the four variables to every change. Produced by \code{examples/09\_visualization/plot\_01\_dashboard.py}.}{viz:dashboard}
+
+\section{What changed?}\label{sec:viz:contributions}
+
+Contribution plots of multivariate statistical process control attribute an alarm to variables \cite{kourti2005}; \code{boundary\_contributions} does the same for every change point of a segmentation. For each boundary it compares the two adjacent segments (or windows around the boundary) by the standardized shift of every variable's mean, $\lvert\bar x_{\mathrm{right}}-\bar x_{\mathrm{left}}\rvert/s$, the change of its variance, $\lvert\log(s^2_{\mathrm{right}}/s^2_{\mathrm{left}})\rvert$, and the change of its correlations with the others (the row norm of the difference of the correlation matrices); \code{kind="all"} normalizes the three to unit sum and adds them. \code{describe\_segments} tabulates the statistics of every segment -- start, stop, means, standard deviations, slopes and the explained variance of the local PCA model -- so that segments can be compared side by side.
+
+\pysnippet{examples/09_visualization/plot_01_dashboard.py}{explain}
+
+\section{Rules for states and transition networks}\label{sec:viz:rules}
+
+Varga, Szeifert, R\'eti and Abonyi described the operating regimes of an industrial reactor by decision trees: a shallow tree trained to predict the regime from the process variables turns hidden knowledge into a readable rule base \cite{varga2007regimes}. \code{explain\_states} fits such a tree to the state labels of a segmentation and returns the rules, their training accuracy and the importances of the variables; two levels are usually enough to describe a handful of regimes in terms an operator can check (\cref{sec:apps:regimes}). \code{transition\_graph} builds the regime transition network: states are nodes with their number of visits and total and mean durations, observed transitions are edges with their counts and probabilities (\code{plot\_transition\_graph}).
+
+\section{Six-sigma visibility graphs}\label{sec:viz:vg}
+
+Visibility graphs turn a series into a network (\cref{sec:repr:networks}), but the meaning of their network measures is often unclear. Ferenczi, Kummer and Abonyi connect them to statistical process control \cite{ferenczi2026sixsigma}: the nodes of the horizontal visibility graph are labelled with the zones of a Shewhart chart -- C within one standard deviation of the centre line, B within two, A within three, and out-of-control beyond -- and with the violations of the Western Electric rules \cite{westernelectric1956} (one point beyond three sigma; two of three beyond two sigma on one side; four of five beyond one sigma on one side; eight in a row on one side). The edges carry the zone pairs they connect, so the zone-transition statistics of the graph summarize the behaviour of the process in SPC terms (\code{six\_sigma\_visibility\_graph}, \code{western\_electric\_rules}, \code{spc\_zones}). In \cref{fig:viz:vg} the global features of the graphs of an in-control and a drifting process are nearly identical -- the mean degree of a horizontal visibility graph of an uncorrelated series is close to four whatever its distribution \cite{luque2009hvg} -- while the zone labels, the edge statistics and the rule flags reveal the drift at once.
+
+\pysnippet{examples/09_visualization/plot_02_visibility_graphs.py}{vg}
+
+\exfig{09_visualization/plot_02_visibility_graphs_1}[Six-sigma visibility graphs]{Six-sigma visibility graphs of an in-control (top) and a drifting process (bottom): samples coloured by their control-chart zone, visibility arcs above them, zones shaded. Produced by \code{examples/09\_visualization/plot\_02\_visibility\_graphs.py}.}{viz:vg}
+
+\section{Alignments and collections}\label{sec:viz:warping}
+
+For warping, the views of the package show an alignment as connected samples (\code{plot\_alignment}), the cost matrix with the path and the window (\code{plot\_cost\_matrix}), the expected alignment of soft-DTW (\code{plot\_alignment\_uncertainty}), the warping functions of several pairs (\code{plot\_warping\_function}), segment-level alignments (\code{plot\_segment\_alignment}) and averages (\code{plot\_average}). For collections, they show distance matrices ordered by cluster, Sammon, MDS and t-SNE maps, dendrograms and cluster prototypes (\cref{fig:viz:gunpoint}).
+
+\pysnippet{examples/09_visualization/plot_04_warping_maps.py}{align}
+
+\exfig{09_visualization/plot_04_warping_maps_1}[An alignment and its uncertainty]{Two GunPoint series of the same class \cite{dau2019ucr}: the DTW alignment with a 10\,\% window (left) and the expected alignment of soft-DTW with $\gamma=0.05$ (right). Produced by \code{examples/09\_visualization/plot\_04\_warping\_maps.py}.}{viz:gunpoint}
+
+\begin{summarybox}{Visualization and explanation}
+A one-page report shows a segmentation, its states, its cost curve and the contributions of the variables to every change. Contributions split each change into shifts of means, variances and correlations; segment tables, decision-tree rules and transition networks describe segments and regimes in operators' terms. Six-sigma visibility graphs label the nodes of a visibility graph with control-chart zones and Western Electric rules. Alignment, cost-matrix, uncertainty and map views make warping and clustering transparent. In \code{mvtsa}: \code{segmentation\_dashboard}, \code{boundary\_contributions}, \code{describe\_segments}, \code{explain\_states}, \code{transition\_graph}, \code{six\_sigma\_visibility\_graph}, and the \code{plot\_*} functions of \code{mvtsa.viz}.
+\end{summarybox}

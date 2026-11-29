@@ -1,0 +1,73 @@
+\chapter{Representations}\label{ch:repr}
+
+\begin{roadmap}
+Segmentation, warping and clustering rarely work on the raw samples alone. This chapter collects the representations the later chapters build on: piecewise approximations that compress a series into segments, symbolic words, the qualitative episodes of trend analysis, feature vectors and path signatures that summarize a whole series, networks and images that expose its structure, and matrix profiles that index its repeating subsequences. Each representation answers a different question about a series, and each has a role in a later method.
+\end{roadmap}
+
+\section{Piecewise approximations}\label{sec:repr:piecewise}
+
+A piecewise approximation replaces a series by $c$ segments and one simple model per segment. The piecewise aggregate approximation (PAA) uses frames of equal length and their means \cite{keogh2001paa,yi2000paa}; the adaptive piecewise constant approximation (APCA) lets the segment lengths vary \cite{keogh2001apca}; the piecewise linear approximation (PLA) fits a line to every segment, which here is found by bottom-up segmentation with the linear cost of \cref{ch:cost}; perceptually important points (PIP) keep the samples that deviate most from the line between their already selected neighbours \cite{chung2001pip,fu2008pip}. PLA is the representation of the MPLA, SPLA and MDPLA measures of \cref{sec:cbdtw:pla}: every segment is described by its mean and by the angle of its slope \cite{banko2015mdpla}.
+
+\pysnippet{examples/01_basics/plot_02_representations.py}{pla}
+
+\exfig{01_basics/plot_02_representations_1}[Piecewise linear approximation]{Piecewise linear approximation of a noisy two-tone signal with twelve segments found by bottom-up segmentation. Produced by \code{examples/01\_basics/plot\_02\_representations.py}.}{repr:pla}
+
+\section{Symbolic representations}\label{sec:repr:symbolic}
+
+Symbolic representations turn a series into a word over a small alphabet, which makes string algorithms, hashing and indexing applicable. SAX z-normalizes the series, computes its PAA, and maps every frame mean to a letter by breakpoints that cut the standard normal distribution into equiprobable intervals \cite{lin2003sax,lin2007sax}; the MINDIST between two words lower-bounds the Euclidean distance of the series. ABBA compresses the series into linear pieces with a tolerance and clusters the pieces by their length and increment, so that the alphabet adapts to the data \cite{elsworth2020abba}. SFA quantizes the leading Fourier coefficients instead of frame means \cite{schafer2012sfa}. \code{sax}, \code{abba} and \code{sfa} implement the three.
+
+\pysnippet{examples/01_basics/plot_02_representations.py}{sax}
+
+\section{Qualitative episodes}\label{sec:repr:episodes}
+
+Process operators describe trends qualitatively: \emph{the temperature rose faster and faster, then levelled off}. Cheung and Stephanopoulos formalized such descriptions with seven triangular primitives defined by the signs of the first and second derivatives \cite{cheung1990}: A (increasing, concave), B (decreasing, concave), C (decreasing, convex), D (increasing, convex), E (linear increase), F (linear decrease) and G (steady) (\cref{fig:repr:episodes}). A signal is smoothed, its derivatives are estimated, and maximal runs of equal sign patterns become episodes, each with a duration and a magnitude. Balask\'o, Bank\'o and Abonyi compared process trends by aligning such episode strings \cite{balasko2007med,balasko2007aak}; \cref{sec:cbdtw:episodes} shows the alignment. \code{triangular\_episodes} extracts the episodes, \code{episode\_string} writes them as letters.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm, line cap=round]
+  \foreach \lab/\x/\c/\pth/\d in {
+     A/0/fcblue/{(0,0) .. controls (0.35,0.65) and (0.6,0.9) .. (1,0.95)}/{$+,-$},
+     B/1.55/fcverm/{(0,0.95) .. controls (0.4,0.9) and (0.65,0.65) .. (1,0)}/{$-,-$},
+     C/3.1/fcgreen!80!black/{(0,0.95) .. controls (0.35,0.3) and (0.6,0.05) .. (1,0)}/{$-,+$},
+     D/4.65/fcorange/{(0,0) .. controls (0.4,0.05) and (0.65,0.3) .. (1,0.95)}/{$+,+$},
+     E/6.2/fcpurple/{(0,0) -- (1,0.95)}/{$+,0$},
+     F/7.75/fcsky!80!black/{(0,0.95) -- (1,0)}/{$-,0$},
+     G/9.3/fcgray/{(0,0.45) -- (1,0.45)}/{$0,0$}}{
+    \begin{scope}[xshift=\x cm]
+      \draw[fcgray!40] (0,0) rectangle (1,0.95);
+      \draw[\c, very thick] \pth;
+      \node[font=\fcbold\normalsize, text=\c] at (0.5,1.3) {\lab};
+      \node[font=\scriptsize, text=fcgray] at (0.5,-0.3) {\d};
+    \end{scope}}
+  \node[font=\scriptsize, text=fcgray, anchor=east] at (-0.15,-0.3) {sign of $\dot x,\ddot x$:};
+\end{tikzpicture}
+\caption[The seven qualitative episode primitives]{The seven triangular primitives of qualitative trend analysis \cite{cheung1990}, defined by the signs of the first and second derivatives of the smoothed signal.}
+\label{fig:repr:episodes}
+\end{figure}
+
+\pysnippet{examples/01_basics/plot_02_representations.py}{episodes}
+
+\exfig{01_basics/plot_02_representations_3}[Qualitative episodes of a signal]{Qualitative episodes of the signal of \cref{fig:repr:pla}: the smoothed signal, the episodes coloured by primitive, and their triangles. The smoothing width decides how many wiggles survive (parameter study of the script). Produced by \code{examples/01\_basics/plot\_02\_representations.py}.}{repr:episodes}
+
+\section{Features and path signatures}\label{sec:repr:features}
+
+A feature vector summarizes a whole series: moments, autocorrelations, spectral and entropy measures, trend and crossing statistics. Feature-based methods are fast, robust to different lengths and interpretable; large feature libraries and their compact selections, such as hctsa and catch22, show how far this goes \cite{fulcher2017hctsa,lubba2019catch22}. \code{extract\_features} computes seventeen features per variable, in the spirit of catch22 -- moments, autocorrelation at the first lag and at its first zero crossing, the first minimum of the autocorrelation, permutation entropy \cite{bandt2002pe}, spectral centroid and entropy, trend, mean crossings, longest monotone run and others -- and the pairwise correlations of the variables; \code{feature\_matrix} stacks them for a collection.
+
+The \emph{signature} of a path is the sequence of its iterated integrals,
+\begin{equation}\label{eq:repr:signature}
+  S(\mX)^{i_1\dots i_k}=\int_{0<t_1<\dots<t_k<T}\mathrm{d}x^{i_1}_{t_1}\cdots\mathrm{d}x^{i_k}_{t_k},
+\end{equation}
+which characterizes the path up to reparametrization and is the natural feature map of multivariate streams in rough path theory \cite{chen1958paths,lyons2014rough}. The first level holds the increments, the second level the signed areas between pairs of variables -- a measure of which variable leads which. For piecewise linear paths the signature is computed exactly from Chen's identity, segment by segment; \code{signature\_features} returns the levels up to depth three, optionally with time as an extra channel and with the lead--lag transformation.
+
+\section{Networks and images}\label{sec:repr:networks}
+
+A series can be turned into a network whose structure reflects its dynamics. In the natural visibility graph two samples are linked if the straight line between them passes above all samples in between \cite{lacasa2008vg}; in the horizontal version the line must be horizontal \cite{luque2009hvg}. The degree distribution of the horizontal visibility graph of an uncorrelated series is known exactly, so departures from it measure correlation and nonlinearity. Labelling the nodes with the zones of a Shewhart control chart gives the six-sigma visibility graph of \cref{sec:viz:vg} \cite{ferenczi2026sixsigma}. The recurrence network links samples whose delay vectors are closer than $\varepsilon$ \cite{marwan2009rn}; its adjacency matrix is the recurrence plot \cite{eckmann1987rp}. The ordinal partition network has the ordinal patterns of the delay vectors as nodes and their transitions as edges \cite{small2013opn,mccullough2015opn}. Gramian angular and Markov transition fields encode a series as an image \cite{wang2015gaf}. \Cref{fig:repr:recurrence} shows a recurrence plot of a series that switches from a periodic to a random-walk regime.
+
+\exfig[0.62\textwidth]{09_visualization/plot_03_recurrence_images_1}[Recurrence plot]{Recurrence plot (10\,\% recurrence rate) of a series that is periodic in its first half and a random walk in its second half: diagonal lines mark the periodic regime, a blocky texture the drifting one. Produced by \code{examples/09\_visualization/plot\_03\_recurrence\_images.py}.}{repr:recurrence}
+
+\section{Matrix profiles}\label{sec:repr:mp}
+
+The matrix profile of a series stores, for every subsequence of length $w$, the distance to its nearest neighbour elsewhere in the series and the index of that neighbour \cite{yeh2016mp}; the STOMP algorithm computes it in $O(T^2)$ time by updating dot products along diagonals \cite{zhu2016stomp}. Low values mark motifs, high values discords, and the arcs between subsequences and their neighbours reveal the regime structure: few arcs cross a regime boundary. FLUSS turns this observation into a segmentation \cite{gharghabi2017fluss}, and ClaSP uses the $k$-nearest-neighbour profile \cite{ermshaus2023clasp}; both are discussed in \cref{sec:modern:profiles}. \code{matrix\_profile} and \code{knn\_profile} compute the z-normalized (shape) or plain Euclidean (level-sensitive) profiles; \code{auto\_window} estimates the subsequence width from the autocorrelation.
+
+\begin{summarybox}{Representations}
+Piecewise approximations (PAA, APCA, PLA, PIP) compress a series into segments; symbolic words (SAX, ABBA, SFA) make string methods applicable; qualitative episodes describe trends in the language of operators; features and path signatures summarize whole series; visibility, recurrence and ordinal networks and image encodings expose dynamics; matrix profiles index repeating subsequences. PLA and episodes are the representations of the segment-level warping methods of \cref{ch:cbdtw}, features and signatures of feature-based clustering, matrix profiles of profile-based segmentation.
+\end{summarybox}

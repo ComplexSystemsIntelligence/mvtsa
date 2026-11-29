@@ -1,0 +1,45 @@
+\chapter{Case studies}\label{ch:apps}
+
+\begin{roadmap}
+Three case studies combine the methods of the book on process data. The first analyses a campaign of grade changes of a polymerization reactor: where the steady grades and the transitions are, which grade the reactor is in, and which periods identify its kinetics. The second identifies the operating regions of a pH neutralization process by their local dynamics. The third turns the recurring regimes of a process into rules, a transition network and explanations of every switch. Together they show the typical workflow: segment, label, explain, and select data for modelling.
+\end{roadmap}
+
+\section{Grade transitions of a polymerization reactor}\label{sec:apps:polymer}
+
+The isothermal free-radical polymerization of methyl methacrylate in a continuous stirred tank \cite{doyle1995mma} is the case study of Dobos, Bank\'o and Abonyi \cite{dobos2009ishr,dobos2010acta}. The reactor has four states -- the monomer and initiator concentrations and the zeroth and first moments of the dead polymer chains -- one input, the initiator flow $F_I$, and one output, the number-average molecular weight $M_n=D_1/D_0$; the nominal flow $F_I=0.016783\,\mathrm{m^3/h}$ gives $M_n\approx25\,000\,\mathrm{kg/kmol}$. \code{simulate\_mma\_cstr} integrates the model with the parameters of \code{MMA\_PARAMETERS}. The campaign of \cref{fig:apps:grades} produces three grades in the order A, B, C, B, A, C, A, with ramped transitions and small moves of the operators.
+
+\paragraph{Grades and transitions.} A penalized bottom-up segmentation with the Gaussian cost followed by the clustering of the segment models into three states labels the record (\code{StateSegmenter}). The state sequence reads A, B, C, B, A, (B), C, (B), A: the two direct transitions between A and C pass through the molecular weight of grade B and are labelled B, which is correct from the point of view of the product and a reminder that a transition is not a grade. The transition network gives the hours spent in every grade.
+
+\pysnippet{examples/11_applications/plot_01_polymer_grades.py}{grades}
+
+\exfig{11_applications/plot_01_polymer_grades_1}[Grades of a polymerization campaign]{A campaign of grade changes of the MMA reactor: initiator flow and molecular weight with the segments coloured by grade (top) and the grade timeline (bottom). Produced by \code{examples/11\_applications/plot\_01\_polymer\_grades.py}.}{apps:grades}
+
+\paragraph{Informative periods.} Which parts of the record identify the propagation and initiator decomposition rate constants? The Fisher-information segmentation of \cref{sec:latent:fisher}, with sensitivities computed by finite differences of the simulator, ranks the transitions far above the steady grades (\cref{fig:apps:fisher}). An identification data set built from the transitions is short and informative; long steady operation adds little -- the conclusion of the segmentation-based experiment design of Dobos et al.
+
+\pysnippet{examples/11_applications/plot_01_polymer_grades.py}{information}
+
+\exfig{11_applications/plot_01_polymer_grades_2}[Information content of the campaign]{Windowed $\log\det\mF$ of the kinetic parameters $k_p,k_I$ along the campaign of \cref{fig:apps:grades}, with the grade boundaries. Produced by \code{examples/11\_applications/plot\_01\_polymer\_grades.py}.}{apps:fisher}
+
+\section{Operating regions of a pH process}\label{sec:apps:ph}
+
+The neutralization of a strong acid by a strong base in a stirred tank \cite{mcavoy1972ph} is the standard example of a process whose gain depends on the operating point: around neutrality a small change of the base flow moves the pH by several units, far from it hardly at all. \code{simulate\_ph\_cstr} solves the component balances and the charge balance. Segmenting the record by its local dynamics with dynamic PCA (\cref{sec:latent:dpca}, lag selected automatically) and fitting a first-order ARX model $y_{k+1}=a\,y_k+b\,u_k+c$ to every segment gives the local static gain $b/(1-a)$ and the pole $a$ of each operating region (\cref{fig:apps:ph}). The gains near pH 6.6 are an order of magnitude larger than at the extremes -- the information a gain-scheduled controller needs.
+
+\pysnippet{examples/11_applications/plot_02_ph_process.py}{ph}
+
+\exfig[0.62\textwidth]{11_applications/plot_02_ph_process_2}[Local gain of the pH process]{Absolute local static gain of the first-order models of the segments against the mean pH of the segment: the gain peaks around neutrality. Produced by \code{examples/11\_applications/plot\_02\_ph\_process.py}.}{apps:ph}
+
+\section{Explaining operating regimes}\label{sec:apps:regimes}
+
+The last case study starts from a record of four process variables that switches among three regimes. A sticky HMM labels the regimes; a two-level decision tree describes them by the variables with a training accuracy of 0.98 (\cref{sec:viz:rules}); the transition network shows that every regime can follow every other; and the boundary contributions tell which variables moved at each switch (\cref{fig:apps:regimes}). The rules are the part an operator keeps: they turn an unsupervised segmentation into a vocabulary of regimes that can be checked against experience and used in an operator support system, the purpose of the decision-tree analysis of Varga et al.\ \cite{varga2007regimes}.
+
+\pysnippet{examples/11_applications/plot_03_regime_explanation.py}{rules}
+
+\exfig{11_applications/plot_03_regime_explanation_1}[Regimes and their transition network]{Regimes of a process found by a sticky HMM (left) and their transition network (right; node size: time spent in the regime, edge width: transition probability). Produced by \code{examples/11\_applications/plot\_03\_regime\_explanation.py}.}{apps:regimes}
+
+\section{A workflow}\label{sec:apps:workflow}
+
+The case studies follow the same workflow, which is also a summary of the book. \emph{Look} at the data and choose what homogeneity means: levels, correlation structure, dynamics, relations, shapes. \emph{Segment} with a matching cost or model, inspect the merge hierarchy, and choose the number of segments with several rules and a stability check. \emph{Label} recurring segments as states and \emph{compare} series by warping their segment sequences or samples. \emph{Evaluate} against whatever ground truth exists, and compare methods statistically. \emph{Explain} the result by contributions, rules and transition networks. \emph{Operate} it: write the configuration, save and register the model, monitor drift, document the model. Each step has a section of this book and a function of the package.
+
+\begin{summarybox}{Case studies}
+In a polymer grade campaign, state segmentation labels grades and transitions and Fisher-information segmentation shows that the transitions identify the kinetics. In a pH process, dynamic-PCA segmentation and local ARX models reveal the operating-point dependence of the gain. In a regime record, a sticky HMM, decision-tree rules, a transition network and boundary contributions make the regimes understandable. The common workflow: look, segment, label and compare, evaluate, explain, operate.
+\end{summarybox}

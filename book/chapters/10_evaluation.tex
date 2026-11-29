@@ -1,0 +1,71 @@
+\chapter{Evaluation and validation}\label{ch:eval}
+
+\begin{roadmap}
+A segmentation, an alignment or a clustering is a hypothesis about the data. This chapter shows how to test it: with metrics that compare it with a ground truth when one exists, with retrieval curves for distance measures, with stability under perturbations when no truth is available, and with statistical tests when many methods are compared on many data sets. It closes with the systematic tuning of parameters. Every metric has blind spots, so the chapter also shows how the metrics react to typical mistakes.
+\end{roadmap}
+
+\section{Segmentation metrics}\label{sec:eval:segmentation}
+
+Let $\mathcal{T}$ be the true and $\mathcal{P}$ the predicted change points of a series of length $T$.
+
+\paragraph{Detection.} A predicted change point is a true positive if it lies within a margin $M$ of a true one that has not been matched yet; greedy matching in the order of the distances makes the matching one-to-one. Precision, recall and their harmonic mean, the F1 score, follow \cite{vandenburg2020cpd} (\code{change\_point\_scores}).
+
+\paragraph{Overlap.} The covering of the true segmentation $G$ by the predicted one $G'$,
+\begin{equation}\label{eq:eval:covering}
+  C(G,G')=\frac1T\sum_{A\in G}\lvert A\rvert\max_{A'\in G'}\frac{\lvert A\cap A'\rvert}{\lvert A\cup A'\rvert},
+\end{equation}
+weights the best Jaccard overlap of every true segment by its length \cite{arbelaez2011covering,vandenburg2020cpd} (\code{covering}). It needs no margin and degrades gracefully with small shifts.
+
+\paragraph{Boundary error.} The Hausdorff distance
+\begin{equation}\label{eq:eval:hausdorff}
+  H(\mathcal{T},\mathcal{P})=\max\Bigl\{\max_{t\in\mathcal{T}}\min_{p\in\mathcal{P}}\lvert t-p\rvert,\;\max_{p\in\mathcal{P}}\min_{t\in\mathcal{T}}\lvert t-p\rvert\Bigr\}
+\end{equation}
+is the worst boundary error; the annotation error $\lvert\,\lvert\mathcal{P}\rvert-\lvert\mathcal{T}\rvert\,\rvert$ compares the numbers of change points; the mean boundary error averages the distances of matched pairs.
+
+\paragraph{States.} When segments carry state labels, the adjusted Rand index and the adjusted mutual information of the per-sample labels measure how well the states are recovered, independently of the label names (\code{state\_scores}). \code{evaluate\_segmentation} returns all of these at once.
+
+\Cref{fig:eval:margin} and the table printed by the example show how the metrics react to typical mistakes. A shift of 15 samples is a complete failure for the F1 score with a margin of 10 but costs little covering; a missed and an extra change point cost similar F1 but very different Hausdorff distances; a flood of spurious change points keeps the recall at one while precision and covering collapse. No single number describes a segmentation; F1 with a sensible margin and the covering together are a good default, and recent work proposes interpretable measures that also classify the kind of error \cite{chavelli2025wari}.
+
+\pysnippet{examples/08_evaluation/plot_01_metrics.py}{metrics}
+
+\exfig[0.6\textwidth]{08_evaluation/plot_01_metrics_1}[F1 score and margin]{F1 score of change points shifted by 15 samples as a function of the margin: the score jumps from zero to one when the margin reaches the shift. Produced by \code{examples/08\_evaluation/plot\_01\_metrics.py}.}{eval:margin}
+
+\section{Clustering metrics}\label{sec:eval:clustering}
+
+With true labels, a clustering is scored by the adjusted Rand index, the adjusted and normalized mutual information, the purity and the accuracy after the best matching of clusters to classes (\code{clustering\_scores}). Without labels, internal indices compare the compactness and the separation of the clusters on the distance matrix: the silhouette and the Dunn index (\code{silhouette}, \code{dunn\_index}); for fuzzy partitions the partition coefficient and the partition entropy measure how crisp the memberships are (\code{partition\_coefficient}, \code{partition\_entropy}).
+
+\section{Retrieval}\label{sec:eval:retrieval}
+
+A distance measure is evaluated by how well it retrieves objects of the same class. The leave-one-out 1-NN accuracy is the standard number (\code{knn\_accuracy}). Bank\'o used a finer view \cite{banko2015phd}: for every query the other objects are ranked by distance, and when the $r$-th object of the query's class is reached after $k$ retrieved objects, the precision at recall level $r$ is $r/k$; averaging over the queries gives a precision--recall curve (\code{precision\_recall\_curve\_knn}, \cref{fig:cbdtw:corrseq}). The mean average precision summarizes the curve in one number (\code{mean\_average\_precision}); it rewards measures that rank \emph{all} objects of a class high, not only the nearest one.
+
+\section{Stability}\label{sec:eval:stability}
+
+Without ground truth, a segmentation can still be validated by its stability. The series is perturbed many times -- Gaussian noise of a relative level is added and a random block of a given fraction of the series is segmented -- and the change points of every run are mapped back to global time. The boundary frequency, the agreement profile \eqref{eq:modern:agreement} over the runs, measures how often a change point is found near every sample; the frequency at a change point of the clean segmentation is its \emph{support}, and the mean support is the stability (\code{segmentation\_stability}). The same idea, with resampled objects instead of perturbed series, validates clusterings \cite{benhur2002stability} (\code{clustering\_stability}).
+
+Stability is informative but not a substitute for a selection rule. With too few segments the boundaries wander between runs; once all true changes are found the support saturates. The extra change points of an over-segmentation can be stable too, if they sit at consistent features of the data -- in \cref{fig:eval:stability} right next to the true changes.
+
+\pysnippet{examples/08_evaluation/plot_02_stability.py}{stability}
+
+\exfig{08_evaluation/plot_02_stability_1}[Stability of a segmentation]{Boundary frequency over twenty perturbed runs for five (top) and nine segments (bottom), with the support of every change point of the clean segmentation. Produced by \code{examples/08\_evaluation/plot\_02\_stability.py}.}{eval:stability}
+
+\section{Comparing methods}\label{sec:eval:comparison}
+
+A claim that one method is better than another needs many data sets and a statistical test. The \code{Benchmark} class runs every method on every data set, records the metrics and the run times, and keeps going when a method fails. The Friedman test checks whether the average ranks of $k$ methods on $N$ data sets differ at all; if they do, the Nemenyi test declares two methods different when their average ranks differ by more than the critical difference
+\begin{equation}\label{eq:eval:cd}
+  \mathrm{CD}=q_\alpha\sqrt{\frac{k(k+1)}{6N}},
+\end{equation}
+where $q_\alpha$ is the studentized range statistic divided by $\sqrt2$ \cite{demsar2006} (\code{friedman\_nemenyi}). The critical-difference diagram draws the ranks with bars joining methods that do not differ significantly (\cref{fig:eval:cd}). Because post-hoc tests on mean ranks depend on the other methods of the comparison \cite{benavoli2016}, pairwise Wilcoxon signed-rank tests with Holm's correction are provided as well (\code{wilcoxon\_holm}). Ten data sets are too few to separate eight methods: the example finds the Friedman test highly significant, but only the largest rank differences exceed the critical difference.
+
+\pysnippet{examples/08_evaluation/plot_03_benchmark.py}{cd}
+
+\exfig{08_evaluation/plot_03_benchmark_1}[Critical difference diagram]{Critical difference diagram of eight segmenters on ten series (covering). Methods joined by a bar do not differ significantly by the Nemenyi test. Produced by \code{examples/08\_evaluation/plot\_03\_benchmark.py}.}{eval:cd}
+
+\section{Tuning}\label{sec:eval:tuning}
+
+Parameters are tuned against labelled series by a grid search on a segmentation metric averaged over the series (\code{grid\_search\_segmenter}), or without labels by maximizing stability (\code{criterion="stability"}). A one-parameter sensitivity study shows how robust a method is: \code{sensitivity} runs a factory over a range of values and records the number of segments, the change points, the run time and an optional score. The example scripts of the package end with such studies, and the parameters of the book's figures come from them.
+
+\pysnippet{examples/08_evaluation/plot_04_tuning.py}{grid}
+
+\begin{summarybox}{Evaluation and validation}
+Change points are scored by F1 within a margin, by the covering of the true segments, by the Hausdorff distance and by the annotation error; states and clusterings by ARI and AMI; distance measures by 1-NN accuracy, precision--recall curves and mean average precision. Stability under noise and block resampling validates segmentations without ground truth. Methods are compared over many data sets with the Friedman test, the Nemenyi critical difference and Wilcoxon--Holm tests; parameters are tuned by grid search or stability. In \code{mvtsa}: \code{evaluate\_segmentation}, \code{clustering\_scores}, \code{knn\_accuracy}, \code{precision\_recall\_curve\_knn}, \code{mean\_average\_precision}, \code{segmentation\_stability}, \code{Benchmark}, \code{friedman\_nemenyi}, \code{wilcoxon\_holm}, \code{grid\_search\_segmenter}, \code{sensitivity}.
+\end{summarybox}

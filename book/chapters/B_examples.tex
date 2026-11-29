@@ -1,0 +1,152 @@
+\chapter{The example gallery}\label{app:examples}
+\begin{roadmap}
+Every method of the toolbox has at least one runnable example script. The scripts generate or load their own data, explain the method in their comments, and end with a study of the main parameters. The same scripts produce the gallery of the online documentation, the Jupyter notebooks, and every computed figure and code listing of this book. The tables below list them by folder of \code{examples/}, with the first figure of the book that each script produced.
+\end{roadmap}
+
+\section[First steps: series]{First steps: series, segmentations, representations, PCA models}
+Folder \code{examples/01\_basics/}. The methods are described in \cref{ch:intro}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_first\_steps.py} & First steps: segment, look, evaluate & \ref{fig:intro:first} \\[2pt]
+\code{plot\_02\_representations.py} & Representations: PAA, PLA, SAX, episodes & \ref{fig:repr:pla} \\[2pt]
+\code{plot\_03\_pca\_models.py} & PCA models: T$^2$, Q and similarity factors & \ref{fig:found:pcastats} \\[2pt]
+\end{longtable}}
+
+\section[Cost-based segmentation: costs]{Cost-based segmentation: costs, searches, number of segments}
+Folder \code{examples/02\_cost\_segmentation/}. The methods are described in \cref{ch:cost}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_costs\_and\_search.py} & Costs and search strategies & \ref{fig:cost:search} \\[2pt]
+\code{plot\_02\_segmentogram.py} & The merge hierarchy: segmentogram and persistence & \ref{fig:cost:segmentogram} \\[2pt]
+\code{plot\_03\_number\_of\_segments.py} & How many segments? & --- \\[2pt]
+\end{longtable}}
+
+\section[Latent-variable segmentation: PCA]{Latent-variable segmentation: PCA, dynamic PCA, recursive PCA, fuzzy and Fisher segmentation}
+Folder \code{examples/03\_latent\_segmentation/}. The methods are described in \cref{ch:latent}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_pca\_t2\_q.py} & PCA segmentation with the T$^2$ and Q statistics & \ref{fig:latent:loadings} \\[2pt]
+\code{plot\_02\_dynamic\_pca.py} & Dynamic PCA segmentation & \ref{fig:latent:dpca} \\[2pt]
+\code{plot\_03\_recursive\_pca.py} & On-line segmentation with recursive PCA & \ref{fig:latent:rpca} \\[2pt]
+\code{plot\_04\_fuzzy\_segmentation.py} & Fuzzy segmentation with the modified Gath--Geva algorithm & \ref{fig:latent:gg} \\[2pt]
+\code{plot\_05\_fisher\_mma.py} & Informative segments for parameter estimation (MMA polymerization) & \ref{fig:latent:fisher} \\[2pt]
+\code{plot\_06\_energy\_regression.py} & Operating ranges of an energy indicator & \ref{fig:latent:energy} \\[2pt]
+\end{longtable}}
+
+\section[Probabilistic]{Probabilistic, profile-based and state segmentation}
+Folder \code{examples/04\_modern\_segmentation/}. The methods are described in \cref{ch:modern}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_bocpd.py} & Bayesian on-line change point detection & \ref{fig:modern:bocpd} \\[2pt]
+\code{plot\_02\_states.py} & Recurring operating states & \ref{fig:modern:states} \\[2pt]
+\code{plot\_03\_clasp\_fluss.py} & Shape changes: ClaSP and FLUSS & \ref{fig:modern:clasp} \\[2pt]
+\code{plot\_04\_predictive.py} & Predictive homogeneity with any scikit-learn model & \ref{fig:modern:predictive} \\[2pt]
+\code{plot\_05\_consensus.py} & Consensus of segmentations & \ref{fig:modern:consensus} \\[2pt]
+\code{plot\_06\_streaming.py} & Segmentation of a data stream & --- \\[2pt]
+\end{longtable}}
+
+\section[Elastic similarity: DTW]{Elastic similarity: DTW and its relatives}
+Folder \code{examples/05\_warping/}. The methods are described in \cref{ch:elastic}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_dtw\_basics.py} & Dynamic time warping and global constraints & \ref{fig:elastic:alignment} \\[2pt]
+\code{plot\_02\_dtw\_variants.py} & A family of elastic measures on Cylinder--Bell--Funnel & \ref{fig:elastic:variants} \\[2pt]
+\code{plot\_03\_soft\_dtw.py} & Soft-DTW: a differentiable alignment and its uncertainty & \ref{fig:elastic:soft} \\[2pt]
+\code{plot\_04\_diagnostics\_learning.py} & Diagnosing and tuning warping & --- \\[2pt]
+\end{longtable}}
+
+\section[Correlation-based]{Correlation-based and segment-level warping}
+Folder \code{examples/06\_correlation\_warping/}. The methods are described in \cref{ch:cbdtw}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_cbdtw\_signatures.py} & Correlation-based dynamic time warping & \ref{fig:cbdtw:signatures} \\[2pt]
+\code{plot\_02\_correlation\_sequences.py} & When the information is in the correlation structure & \ref{fig:cbdtw:corrseq} \\[2pt]
+\code{plot\_03\_dynamic\_cbdtw.py} & Process-dynamics-aware warping: DPCA-CBDTW & \ref{fig:cbdtw:dynamic} \\[2pt]
+\code{plot\_04\_japanese\_vowels.py} & Real data: Japanese vowels and Riemannian local distances & \ref{fig:cbdtw:vowels} \\[2pt]
+\code{plot\_05\_pla\_mdpla.py} & Piecewise linear warping: MPLA, SPLA and MDPLA & \ref{fig:cbdtw:pla} \\[2pt]
+\code{plot\_06\_mixed\_segments.py} & A multivariate mixed segment distance & --- \\[2pt]
+\code{plot\_07\_episodes.py} & Comparing qualitative trends: episode alignment & \ref{fig:cbdtw:episodes} \\[2pt]
+\end{longtable}}
+
+\section[Clustering series]{Clustering series, segments and trajectories}
+Folder \code{examples/07\_clustering/}. The methods are described in \cref{ch:cluster}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_partitional.py} & Partitional clustering: k-means, k-Shape, k-medoids & \ref{fig:cluster:partitional} \\[2pt]
+\code{plot\_02\_hierarchical\_maps.py} & Hierarchical clustering and distance maps & \ref{fig:cluster:sammon} \\[2pt]
+\code{plot\_03\_basic\_motions.py} & Clustering multivariate recordings: BasicMotions & \ref{fig:cluster:motions} \\[2pt]
+\code{plot\_04\_segment\_clustering.py} & Clustering segments: recurring patterns across series & \ref{fig:cluster:segments} \\[2pt]
+\code{plot\_05\_trajectories.py} & Objects that move together: trajectory clustering & --- \\[2pt]
+\end{longtable}}
+
+\section[Evaluation, validation and benchmarking]{Evaluation, validation and benchmarking}
+Folder \code{examples/08\_evaluation/}. The methods are described in \cref{ch:eval}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_metrics.py} & Measuring segmentation quality & \ref{fig:eval:margin} \\[2pt]
+\code{plot\_02\_stability.py} & Is the segmentation stable? & \ref{fig:eval:stability} \\[2pt]
+\code{plot\_03\_benchmark.py} & Benchmarking segmenters with statistical tests & \ref{fig:eval:cd} \\[2pt]
+\code{plot\_04\_tuning.py} & Tuning segmenter parameters & --- \\[2pt]
+\end{longtable}}
+
+\section[Visualization and explanation]{Visualization and explanation}
+Folder \code{examples/09\_visualization/}. The methods are described in \cref{ch:viz}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_dashboard.py} & A one-page segmentation report & \ref{fig:viz:dashboard} \\[2pt]
+\code{plot\_02\_visibility\_graphs.py} & Six-sigma visibility graphs & \ref{fig:viz:vg} \\[2pt]
+\code{plot\_03\_recurrence\_images.py} & Series as images and networks & \ref{fig:repr:recurrence} \\[2pt]
+\code{plot\_04\_warping\_maps.py} & Looking inside alignments and collections & \ref{fig:viz:gunpoint} \\[2pt]
+\end{longtable}}
+
+\section[Model operations]{Model operations}
+Folder \code{examples/10\_mlops/}. The methods are described in \cref{ch:mlops}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_pipeline\_registry.py} & From analysis to a deployable model & --- \\[2pt]
+\code{plot\_02\_drift\_monitoring.py} & Monitoring a deployed model for drift & \ref{fig:mlops:drift} \\[2pt]
+\code{plot\_03\_tracking\_cards.py} & Experiment tracking and model cards & --- \\[2pt]
+\end{longtable}}
+
+\section[Case studies]{Case studies}
+Folder \code{examples/11\_applications/}. The methods are described in \cref{ch:apps}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_polymer\_grades.py} & Grade transitions of a polymerization reactor & \ref{fig:apps:grades} \\[2pt]
+\code{plot\_02\_ph\_process.py} & Operating regions of a pH neutralization process & \ref{fig:apps:ph} \\[2pt]
+\code{plot\_03\_regime\_explanation.py} & Explaining operating regimes & \ref{fig:apps:regimes} \\[2pt]
+\end{longtable}}
+

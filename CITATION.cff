@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: "If you use mvtsa, please cite it as below, together with the original publications of the methods you use."
+type: software
+title: "mvtsa: segmentation, warping and clustering of multivariate time series in Python"
+version: "1.0"
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/ComplexSystemsIntelligence/mvtsa"
+url: "https://complexsystemsintelligence.github.io/mvtsa"
+authors:
+  - family-names: Abonyi
+    given-names: János
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+    orcid: "https://orcid.org/0000-0001-8593-1493"
+keywords:
+  - multivariate time series
+  - time series segmentation
+  - change point detection
+  - dynamic time warping
+  - time series clustering
+  - principal component analysis
+  - process data
+references:
+  - type: article
+    title: "Modified Gath-Geva clustering for fuzzy segmentation of multivariate time-series"
+    authors:
+      - family-names: Abonyi
+        given-names: János
+      - family-names: Feil
+        given-names: Balázs
+      - family-names: Németh
+        given-names: Sándor
+      - family-names: Árva
+        given-names: Péter
+    journal: "Fuzzy Sets and Systems"
+    volume: 149
+    issue: 1
+    start: 39
+    end: 56
+    year: 2005
+  - type: article
+    title: "Correlation based dynamic time warping of multivariate time series"
+    authors:
+      - family-names: Bankó
+        given-names: Zoltán
+      - family-names: Abonyi
+        given-names: János
+    journal: "Expert Systems with Applications"
+    volume: 39
+    issue: 17
+    start: 12814
+    end: 12823
+    year: 2012
+    doi: 10.1016/j.eswa.2012.05.012
+  - type: article
+    title: "On-line detection of homogeneous operation ranges by dynamic principal component analysis based time-series segmentation"
+    authors:
+      - family-names: Dobos
+        given-names: László
+      - family-names: Abonyi
+        given-names: János
+    journal: "Chemical Engineering Science"
+    volume: 75
+    start: 96
+    end: 105
+    year: 2012

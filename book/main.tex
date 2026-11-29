@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper,twoside,openright]{book}
+\input{preamble}
+\newcommand{\fcversion}{1.0}
+\newcommand{\fcdate}{November 2026}
+\addbibresource{references.bib}
+\hypersetup{pdftitle={Segmentation, Warping and Clustering of Multivariate Time Series in Python},pdfauthor={J\'anos Abonyi},pdfsubject={The mvtsa toolbox},pdfkeywords={multivariate time series, segmentation, change point detection, dynamic time warping, correlation-based dynamic time warping, time series clustering, principal component analysis, process data, Python}}
+\begin{document}
+\pagenumbering{alph}
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\cleardoublepage
+\frontmatter
+\input{titlepage}
+\cleardoublepage
+\input{chapters/00_preface}
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\mainmatter
+\input{chapters/01_introduction}
+\input{chapters/02_foundations}
+\input{chapters/03_representations}
+\input{chapters/04_cost_segmentation}
+\input{chapters/05_latent_segmentation}
+\input{chapters/06_modern_segmentation}
+\input{chapters/07_elastic}
+\input{chapters/08_correlation_warping}
+\input{chapters/09_clustering}
+\input{chapters/10_evaluation}
+\input{chapters/11_visualization}
+\input{chapters/12_mlops}
+\input{chapters/13_applications}
+\appendix
+\input{chapters/A_api}
+\input{chapters/B_examples}
+\input{chapters/C_methods}
+\backmatter
+\printbibliography[heading=bibintoc]
+% the back cover goes on a left-hand (even) page
+\clearpage
+\ifodd\value{page}\null\thispagestyle{empty}\newpage\fi
+\includepdf[pages=2,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\end{document}
