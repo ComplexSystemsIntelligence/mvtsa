@@ -251,3 +251,18 @@ def test_merge_persistence_scale():
     top = sorted(pers, key=pers.get, reverse=True)[:3]
     assert sorted(top) == sorted(cps.tolist())
     assert set(tree.persistence(scale="rank")) == set(pers)
+
+
+def test_pca_cost_default_keeps_a_residual():
+    """A variance fraction that resolves to every component must not make the
+    Q cost vanish: the default bottom-up PCA segmentation finds the changes."""
+    import mvtsa as mv
+    from mvtsa import segmentation as sg
+    from mvtsa.segmentation.costs import CostPCA
+
+    X, cps, _ = mv.datasets.make_correlation_switching(n_segments=4, length=150, random_state=0)
+    cost = CostPCA().fit(X)
+    assert cost.p_ == X.shape[1] - 1
+    found = sg.BottomUp("pca", n_segments=4).segment(X).change_points
+    assert np.all(np.abs(np.asarray(found) - np.asarray(cps)) <= 10)
+

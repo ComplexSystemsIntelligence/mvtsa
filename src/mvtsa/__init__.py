@@ -25,7 +25,7 @@ Subpackages: :mod:`mvtsa.segmentation`, :mod:`mvtsa.warping`,
 :mod:`mvtsa.io`.
 """
 
-__version__ = "1.0"
+__version__ = "1.0.1"
 
 from . import (  # noqa: E402
     clustering,

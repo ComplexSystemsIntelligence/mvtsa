@@ -38,11 +38,12 @@ print(pd.DataFrame(rows)[["cost", "f1", "covering", "hausdorff"]])
 # [/snippet:costs]
 
 # %%
-# The Gaussian and kernel costs see every kind of change. The L2 and linear
-# costs only see the changes of the mean, and the PCA cost -- whose
+# The Gaussian and kernel costs see every kind of change; the L2 and linear
+# costs only see the changes of the mean. The PCA cost -- whose
 # reconstruction error is computed around the segment mean with the
-# segment's own principal subspace -- only the changes of the correlation
-# structure, which here are too weak to be found on their own.
+# segment's own principal subspace -- reacts to the changes of the
+# correlation structure, and finds every boundary here because each of them
+# changes the correlations as well.
 
 # %%
 # Five search strategies, Gaussian cost

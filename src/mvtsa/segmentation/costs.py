@@ -259,7 +259,9 @@ class CostPCA(BaseCost):
     ----------
     n_components : int, float or str
         Retained components (fixed number, or a variance fraction resolved on
-        the whole series and then kept fixed for every segment).
+        the whole series and then kept fixed for every segment). For
+        ``statistic="Q"`` at most ``n - 1`` components are kept, since the Q
+        cost of the full model is zero.
     statistic : {"Q", "T2", "both"}
     lags : int
         Dynamic PCA (Bankó, Dobos and Abonyi, 2011): the costs are computed
@@ -295,10 +297,15 @@ class CostPCA(BaseCost):
         self._s1 = _cum(Z)
         self._s2 = _cum(np.einsum("ti,tj->tij", Z, Z))
         lam = np.clip(np.linalg.eigvalsh(np.cov(Z.T).reshape(n, n))[::-1], 0, None)
-        self.p_ = resolve_n_components(lam, self.n_components)
-        self.min_size = max(2, self.p_ + 1)
         if self.statistic not in ("Q", "T2", "both"):
             raise ValueError("statistic must be 'Q', 'T2' or 'both'")
+        self.p_ = resolve_n_components(lam, self.n_components)
+        if self.statistic == "Q" and n > 1 and self.p_ >= n:
+            # with every component retained the Q cost vanishes for every
+            # segment; a variance fraction of switching correlation structures
+            # often resolves to all components, so the residual keeps one
+            self.p_ = n - 1
+        self.min_size = max(2, self.p_ + 1)
         return self
 
     def _rows(self, a, b):

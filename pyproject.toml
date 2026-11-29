@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mvtsa"
-version = "1.0"
+version = "1.0.1"
 description = "Multivariate time series analysis: segmentation (PCA, dynamic PCA, recursive PCA, fuzzy, Fisher-information, cost-based, Bayesian, HMM, self-supervised, consensus), elastic similarity and warping (DTW family, correlation-based DTW, MDPLA, soft-DTW, edit distances, episode alignment), clustering, representations, evaluation, visualization and MLOps tools."
 readme = "README.md"
 license = "MIT"

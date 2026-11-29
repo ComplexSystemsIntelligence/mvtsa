@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 (2026-11-29)
+
+* The PCA cost with the Q statistic keeps at most `n - 1` components: a
+  variance fraction (the default 0.95) that resolved to every component made
+  the cost vanish, so `BottomUp("pca")` and `PCASegmenter()` with default
+  settings returned arbitrary change points on series with switching
+  correlation structures.
+* Book: the display face is found with both generations of the raleway
+  package (TeX Live 2023 and 2025); a duplicate figure label is removed.
+
 ## 1.0 (2026-11-29)
 
 First public release.
