@@ -39,20 +39,20 @@ samples.
 <h3 class="sectionHead" id="dynamic-time-warping1"><span class="titlemark">7.1   </span> <a id="x9-590007.1"></a>Dynamic time warping</h3>
 <!-- l. 9 --><p class="noindent">The recursion (<a href="02-foundations.html#x4-19001r2">2.2<!-- tex4ht:ref: eq:found:dtw  --></a>) defines DTW [<a id="x9-59001"></a><a id="page.141"></a><a href="#X0-sakoe1978">40</a>]; three choices refine it. The <span class="ec-lmri-10x-x-109">step pattern </span>fixes
 the allowed steps and their weights: in the symmetric pattern of type I every step
-costs <!-- l. 9 --><math display="inline"><msub><mrow>c</mrow><mrow>ij</mrow></msub></math>,
+costs <!-- l. 9 --><math display="inline"><msub><mrow><mi>c</mi></mrow><mrow><mi>ij</mi></mrow></msub></math>,
 in the symmetric type II a diagonal step costs
-<!-- l. 9 --><math display="inline"><mrow>2<msub><mrow>c</mrow><mrow>ij</mrow></msub></mrow></math> so that all paths have
-the same total weight <!-- l. 9 --><math display="inline"><mrow><msub><mrow>T</mrow><mrow>x</mrow></msub> + <msub><mrow>T</mrow><mrow>y</mrow></msub></mrow></math>
+<!-- l. 9 --><math display="inline"><mrow><mn>2</mn><msub><mrow><mi>c</mi></mrow><mrow><mi>ij</mi></mrow></msub></mrow></math> so that all paths have
+the same total weight <!-- l. 9 --><math display="inline"><mrow><msub><mrow><mi>T</mi></mrow><mrow><mi>x</mi></mrow></msub><mo>+</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>y</mi></mrow></msub></mrow></math>
 and the distance can be normalized by it, and the asymmetric pattern lets only one of
 the series be stretched [<a id="x9-59002"></a><a href="#X0-rabiner1993">98</a>, <a id="x9-59003"></a><a href="#X0-giorgino2009dtw">99</a>]. A <span class="ec-lmri-10x-x-109">penalty </span>added to every non-diagonal step discourages
 pathological warping. A <span class="ec-lmri-10x-x-109">global constraint </span>restricts the path to the Sakoe–Chiba
-band <!-- l. 9 --><math display="inline">|i −j|≤w</math>
+band <!-- l. 9 --><math display="inline"><mo>|</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo>|</mo><mo>≤</mo><mi>w</mi></math>
 [<a href="#X0-sakoe1978">40</a>] or to the Itakura parallelogram [<a id="x9-59004"></a><a href="#X0-itakura1975">41</a>]; besides speed, a band of a few
 per cent of the length often improves nearest-neighbour accuracy
 [<a id="x9-59005"></a><a href="#X0-ratanamahatana2004window">100</a>, <a id="x9-59006"></a><a href="#X0-ratanamahatana2005myths">101</a>]. <span class="ec-lmtt-10x-x-109">dtw </span>returns the distance, <span class="ec-lmtt-10x-x-109">dtw_path </span>the full result with the
 path and the matrices; <span class="ec-lmtt-10x-x-109">window_mask </span>builds the constraints (integer
 half-width, fraction of the length, or <span class="ec-lmtt-10x-x-109">("itakura", s) </span>with maximal slope
-<!-- l. 9 --><math display="inline">s</math>).
+<!-- l. 9 --><math display="inline"><mi>s</mi></math>).
 </p>
 <!-- l. 11 --><pre class="lstinputlisting" id="listing-25"><span class="label"><a id="x9-59007r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= wp.dtw_path(x, y)</span> 
 </span><span class="label"><a id="x9-59008r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
@@ -72,7 +72,7 @@ signal;   every   third   pair   of   matched   samples   is   connected.   Prod
 cheaper than DTW and discard most candidates. LB_Kim compares the
 first, last, largest and smallest values [<a id="x9-60001"></a><a id="page.145"></a><a href="#X0-kim2001lb">102</a>]; LB_Keogh compares the
 query with the envelope of the candidate under a band of half-width
-<!-- l. 15 --><math display="inline">r</math> and
+<!-- l. 15 --><math display="inline"><mi>r</mi></math> and
 lower-bounds the constrained DTW [<a id="x9-60002"></a><a href="#X0-keogh2005lb">103</a>]. <span class="ec-lmtt-10x-x-109">subsequence_dtw </span>finds the best match
 of a short query anywhere in a long series by an open-begin, open-end recursion;
 <span class="ec-lmtt-10x-x-109">fast_dtw </span>approximates DTW in linear time by refining a coarse path
@@ -91,16 +91,16 @@ offsets [<a id="x9-62001"></a><a href="#X0-keogh2001ddtw">105</a>] (<span class=
 </p>
 <!-- l. 21 --><p class="noindent"><span class="paragraphHead" id="weighted-dtw"> <a id="x9-63000"></a><span class="ec-lmbx-10x-x-109">Weighted DTW</span></span>
    multiplies the local cost by a logistic function of the phase difference,
-<!-- l. 21 --><math display="inline"><mrow>w(|i −j|) = <msub><mrow>w</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub>∕(1 + <mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(−g(|i −j|−m∕2)))</mrow></math>, a
+<!-- l. 21 --><math display="inline"><mrow><mi>w</mi><mo>(</mo><mo>|</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo>|</mo><mo>)</mo><mo>=</mo><msub><mrow><mi>w</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>∕</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mo>−</mo><mi>g</mi><mo>(</mo><mo>|</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo>|</mo><mo>−</mo><mi>m</mi><mo>∕</mo><mn>2</mn><mo>)</mo><mo>)</mo><mo>)</mo></mrow></math>, a
 soft band [<a id="x9-63001"></a><a href="#X0-jeong2011wdtw">106</a>] (<span class="ec-lmtt-10x-x-109">wdtw</span>).
                                                                      
 
                                                                      
 </p>
 <!-- l. 21 --><p class="noindent"><span class="paragraphHead" id="amerced-dtw"> <a id="x9-64000"></a><span class="ec-lmbx-10x-x-109">Amerced DTW</span></span>
-   adds a constant penalty <!-- l. 21 --><math display="inline">ω</math> to
-every non-diagonal step; small <!-- l. 21 --><math display="inline">ω</math>
-gives DTW, large <!-- l. 21 --><math display="inline">ω</math>
+   adds a constant penalty <!-- l. 21 --><math display="inline"><mi>ω</mi></math> to
+every non-diagonal step; small <!-- l. 21 --><math display="inline"><mi>ω</mi></math>
+gives DTW, large <!-- l. 21 --><math display="inline"><mi>ω</mi></math>
 the Euclidean distance, and the penalty is easier to tune than a window [<a id="x9-64001"></a><a id="page.146"></a><a href="#X0-herrmann2023adtw">107</a>]
 (<span class="ec-lmtt-10x-x-109">adtw</span>).
 </p>
@@ -119,23 +119,23 @@ neither dominates [<a id="x9-66001"></a><a href="#X0-shokoohi2017dtwd">109</a>],
 <h3 class="sectionHead" id="edittype-measures"><span class="titlemark">7.3   </span> <a id="x9-670007.3"></a>Edit-type measures</h3>
 <!-- l. 25 --><p class="noindent">Edit distances count the cost of transforming one series
 into the other. LCSS matches samples within a tolerance
-<!-- l. 25 --><math display="inline">𝜀</math> and a time
-window <!-- l. 25 --><math display="inline">δ</math>
+<!-- l. 25 --><math display="inline"><mi>𝜀</mi></math> and a time
+window <!-- l. 25 --><math display="inline"><mi>δ</mi></math>
 and counts the length of the longest common subsequence, ignoring
 outliers [<a id="x9-67001"></a><a href="#X0-vlachos2002lcss">111</a>]; EDR counts the edits needed under the same
 tolerance [<a id="x9-67002"></a><a href="#X0-chen2005edr">112</a>]. ERP charges gaps against a constant reference value
-<!-- l. 25 --><math display="inline">g</math> and
+<!-- l. 25 --><math display="inline"><mi>g</mi></math> and
 is a metric [<a id="x9-67003"></a><a href="#X0-chen2004erp">113</a>]. TWED combines edit operations with a stiffness parameter
-<!-- l. 25 --><math display="inline">ν</math> that penalizes time
-differences and a constant <!-- l. 25 --><math display="inline">λ</math>
+<!-- l. 25 --><math display="inline"><mi>ν</mi></math> that penalizes time
+differences and a constant <!-- l. 25 --><math display="inline"><mi>λ</mi></math>
 for deletions, also a metric [<a id="x9-67004"></a><a href="#X0-marteau2009twed">114</a>]. MSM transforms one series
                                                                      
 
                                                                      
 into the other by move, split and merge operations with a cost
-<!-- l. 25 --><math display="inline">c</math>
+<!-- l. 25 --><math display="inline"><mi>c</mi></math>
 for splits and merges [<a id="x9-67005"></a><a href="#X0-stefan2013msm">115</a>]. All are dynamic programs with the same
-<!-- l. 25 --><math display="inline"><mrow>O(<msub><mrow>T</mrow><mrow>x</mrow></msub><msub><mrow>T</mrow><mrow>y</mrow></msub>)</mrow></math>
+<!-- l. 25 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>x</mi></mrow></msub><msub><mrow><mi>T</mi></mrow><mrow><mi>y</mi></mrow></msub><mo>)</mo></mrow></math>
 structure as DTW and run in the same compiled kernels. Figure <a href="#elastic-measures-on-cylinderbellfunnel">7.2</a> compares
 the measures on the Cylinder–Bell–Funnel problem [<a id="x9-67006"></a><a href="#X0-saito1994cbf">116</a>], the classic test of
 elastic similarity: the three classes differ in shape, but the onsets and lengths of
@@ -184,26 +184,20 @@ derivative   DTW   suffers   from   the   noise   of   the   derivatives.   Prod
 <!-- l. 33 --><p class="noindent">DTW is not differentiable: its minimum switches between paths. Soft-DTW
 replaces the minimum of the recursion by the soft minimum </p><table class="equation"><tr><td>
 <!-- l. 34 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x9-68001r1"></mstyle><!-- endlabel --><msup><mrow>min<!-- nolimits --></mrow><mrow>γ</mrow></msup>(<msub><mrow>a</mrow><mrow>
-1</mrow></msub>,…,<msub><mrow>a</mrow><mrow>k</mrow></msub>) = −γ<mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><munderover accent="false" accentunder="false"><mrow>∑
-  </mrow><mrow>i=1</mrow><mrow>k</mrow></munderover><msup><mrow>e</mrow><mrow>−<msub><mrow>a</mrow><mrow>i</mrow></msub>∕γ</mrow></msup>,
-</mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
-<!-- l. 36 --><p class="noindent">which tends to the minimum as <!-- l. 37 --><math display="inline">γ →0</math>
-[<a id="x9-68002"></a><a id="page.150"></a><a href="#X0-cuturi2017softdtw">29</a>]. The resulting value <!-- l. 37 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow>γ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>)</mrow></math>
+<mstyle class="label" id="x9-68001r1"></mstyle><!-- endlabel --><msup><mrow><mi>min</mi><!-- nolimits --></mrow><mrow><mi>γ</mi></mrow></msup><mo>(</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>a</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo><mo>=</mo><mo>−</mo><mi>γ</mi><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></munderover><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><msub><mrow><mi>a</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>∕</mo><mi>γ</mi></mrow></msup><mo>,</mo></mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
+<!-- l. 36 --><p class="noindent">which tends to the minimum as <!-- l. 37 --><math display="inline"><mi>γ</mi><mo>→</mo><mn>0</mn></math>
+[<a id="x9-68002"></a><a id="page.150"></a><a href="#X0-cuturi2017softdtw">29</a>]. The resulting value <!-- l. 37 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow><mi>γ</mi></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle><mo>)</mo></mrow></math>
 is differentiable, and its gradient with respect to the cost matrix is the <span class="ec-lmri-10x-x-109">expected
-alignment </span><!-- l. 37 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐄</mtext></mstyle> = ∂<mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow>γ</mrow></msub>∕∂<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></mrow></math>:
+alignment </span><!-- l. 37 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐄</mtext></mstyle><mo>=</mo><mo>∂</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow><mi>γ</mi></mrow></msub><mo>∕</mo><mo>∂</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></mrow></math>:
 the probability, under a Gibbs distribution over all paths, that
-<!-- l. 37 --><math display="inline">(i,j)</math> are
+<!-- l. 37 --><math display="inline"><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo></math> are
 aligned. A backward recursion computes it at the cost of the forward pass. The
 expected alignment shows how certain an alignment is: a sharp ridge where the
 series match unambiguously, a diffuse band where they do not (fig. <a href="#expected-alignments-of-softdtw">7.3</a>). Because
-<!-- l. 37 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow>γ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>) &lt; 0</mrow></math>,
+<!-- l. 37 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow><mi>γ</mi></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>)</mo><mo>&lt;</mo><mn>0</mn></mrow></math>,
 soft-DTW is not a proper dissimilarity; the soft-DTW divergence </p><table class="equation"><tr><td>
 <!-- l. 38 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x9-68003r2"></mstyle><!-- endlabel --><msub><mrow>D</mrow><mrow>γ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>) =<msub><mrow> <mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow>γ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>) −<mstyle displaystyle="false"><mfrac><mrow>1
-</mrow><mrow>2</mrow></mfrac></mstyle><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow>γ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>) −<mstyle displaystyle="false"><mfrac><mrow>1
-</mrow><mrow>2</mrow></mfrac></mstyle><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow>γ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>)
-</mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
+<mstyle class="label" id="x9-68003r2"></mstyle><!-- endlabel --><msub><mrow><mi>D</mi></mrow><mrow><mi>γ</mi></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle><mo>)</mo><mo>=</mo><msub><mrow> <mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow><mi>γ</mi></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle><mo>)</mo><mo>−</mo><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow><mi>γ</mi></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>)</mo><mo>−</mo><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow><mi>γ</mi></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle><mo>)</mo></mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
 <!-- l. 40 --><p class="noindent">is non-negative and zero only for identical series [<a id="x9-68004"></a><a id="page.151"></a><a href="#X0-blondel2021divergence">117</a>]. The global alignment
 kernel sums the exponentiated similarities of all paths and is positive definite,
 which makes it usable in kernel methods such as spectral clustering [<a id="x9-68005"></a><a href="#X0-cuturi2007ga">118</a>, <a id="x9-68006"></a><a href="#X0-cuturi2011gak">119</a>]
@@ -222,9 +216,9 @@ cross-correlation over all shifts, computed with the fast Fourier transform [<a 
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.3. </span></span><span class="content"><span class="ec-lmr-10">Expected alignments of soft-DTW for three temperatures, with the
 hard                            DTW                            path.                            At</span>
-<!-- l. 45 --><math display="inline">γ = 0.01</math>
+<!-- l. 45 --><math display="inline"><mi>γ</mi><mo>=</mo><mn>0.01</mn></math>
 <span class="ec-lmr-10">the       expectation       concentrates       on       the       DTW       path;       at</span>
-<!-- l. 45 --><math display="inline">γ = 1</math>
+<!-- l. 45 --><math display="inline"><mi>γ</mi><mo>=</mo><mn>1</mn></math>
 <span class="ec-lmr-10">it       spreads       over       many       plausible       paths.       Produced       by
 </span><span class="ec-lmtt-10">examples/05_warping/plot_03_soft_dtw.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-68015r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/05_warping/plot_03_soft_dtw.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_warping/plot_03_soft_dtw.html" target="_blank" rel="noopener">Example <code>plot_03_soft_dtw.py</code> in the gallery</a></p></figure>
@@ -236,7 +230,7 @@ mean of the samples aligned to it [<a id="x9-69001"></a><a id="page.154"></a><a 
 barycenter minimizes the sum of soft-DTW values to the series by
 gradient descent [<a id="x9-69002"></a><a href="#X0-cuturi2017softdtw">29</a>]. The medoid – the member with the smallest
 total distance – is the robust alternative. Averages are the centres of
-<!-- l. 49 --><math display="inline">k</math>-means
+<!-- l. 49 --><math display="inline"><mi>k</mi></math>-means
 clustering under DTW (chapter <a href="09-clustering.html#clustering1">9</a>).
 </p>
 <p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web11x.svg"/><a id="x9-69003r1"></a><a id="x9-69004r4"></a><a id="x9-69005r1"></a><a id="x9-69006r2"></a><a id="x9-69007r3"></a><a id="x9-69008r4"></a><a id="x9-69009r5"></a>
@@ -253,7 +247,7 @@ by </span><span class="ec-lmtt-10">examples/05_warping/plot_03_soft_dtw.py</span
 by its length relative to the series, the share of non-diagonal steps,
 the longest horizontal and vertical runs and the area between the
 path and the diagonal (<span class="ec-lmtt-10x-x-109">path_statistics</span>); the warping function
-<!-- l. 64 --><math display="inline">ϕ(i)</math>, the average
+<!-- l. 64 --><math display="inline"><mi>ϕ</mi><mo>(</mo><mi>i</mi><mo>)</mo></math>, the average
 aligned index of <!-- l. 64 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle></math>
 for every index of <!-- l. 64 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></math>,
 shows the distortion directly. The tightness of warping (ToW) of Bankó

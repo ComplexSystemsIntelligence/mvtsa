@@ -36,7 +36,7 @@ trajectories.
 </p>
 </div>
 <h3 class="sectionHead"><span class="titlemark">9.1   </span> <a id="x11-800009.1"></a>Partitional clustering</h3>
-<!--l. 9--><p class="noindent"><!--l. 9--><math display="inline">k</math>-means
+<!--l. 9--><p class="noindent"><!--l. 9--><math display="inline"><mi>k</mi></math>-means
 alternates between assigning every series to the nearest centre and recomputing
 the centres. For time series the two steps need an elastic distance and a
 matching average: the arithmetic mean with the Euclidean distance,
@@ -50,11 +50,11 @@ k-Shape with a statistically significant difference [<a id="x11-80004"></a><a hr
 extended the comparison to 84 methods including deep learning and
 foundation models [<a id="x11-80005"></a><a href="#X0-paparrizos2025clustering">129</a>]; k-Shape is thus the natural baseline. When
 the centre is a member of the collection, any distance can be used:
-<!--l. 9--><math display="inline">k</math>-medoids
+<!--l. 9--><math display="inline"><mi>k</mi></math>-medoids
 by partitioning around medoids [<a id="x11-80006"></a><a href="#X0-kaufman1990">130</a>] (<span class="ec-lmtt-10x-x-109">KMedoids</span>) and the relational fuzzy
-<!--l. 9--><math display="inline">c</math>-medoids
+<!--l. 9--><math display="inline"><mi>c</mi></math>-medoids
 [<a id="x11-80007"></a><a href="#X0-krishnapuram2001fcmdd">131</a>] (<span class="ec-lmtt-10x-x-109">FuzzyCMedoids</span>), whose memberships
-<!--l. 9--><math display="inline"><msub><mrow>u</mrow><mrow>ik</mrow></msub> ∝<msubsup><mrow>d</mrow><mrow>ik</mrow><mrow>−2∕(m−1)</mrow></msubsup></math>
+<!--l. 9--><math display="inline"><msub><mrow><mi>u</mi></mrow><mrow><mi>ik</mi></mrow></msub><mo>∝</mo><msubsup><mrow><mi>d</mi></mrow><mrow><mi>ik</mi></mrow><mrow><mo>−</mo><mn>2</mn><mo>∕</mo><mo>(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></msubsup></math>
 quantify the ambiguity of every assignment and feed the fuzzy Sammon mapping
                                                                      
 
@@ -86,19 +86,19 @@ of section <a href="#x11-820009.3">9.3</a>.
 <!--l. 13--><p class="noindent"><img alt="Figure9.1" class="exfig" src="figures/07_clustering/plot_01_partitional_1.png"/> <a id="x11-80030r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure</span><span class="ec-lmbx-10"> 9.1</span><span class="ec-lmbx-10">.   </span></span><span class="content"><span class="ec-lmr-10">Clusters   of   the   synthetic   control   charts   [</span><a href="#X0-alcock1999sc"><span class="ec-lmr-10">132</span></a><span class="ec-lmr-10">]   found   by</span>
-<!--l. 13--><math display="inline">k</math><span class="ec-lmr-10">-means</span>
+<!--l. 13--><math display="inline"><mi>k</mi></math><span class="ec-lmr-10">-means</span>
 <span class="ec-lmr-10">with      DBA      centres:      members      (grey),      mean      and      standard</span>
 <span class="ec-lmr-10">deviation     band,     and     the     DBA     centre     (dashed).     Produced     by</span>
 <span class="ec-lmtt-10">examples/07_clustering/plot_01_partitional.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!--tex4ht:label?: x11-80030r1 -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/07_clustering/plot_01_partitional.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_clustering/plot_01_partitional.html" target="_blank" rel="noopener">Example <code>plot_01_partitional.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead"><span class="titlemark">9.2   </span> <a id="x11-810009.2"></a>Relational clustering</h3>
 <!--l. 17--><p class="noindent">Relational methods take a distance matrix
-<!--l. 17--><math display="inline"><mstyle mathvariant="bold">D</mstyle></math>.
+<!--l. 17--><math display="inline"><mstyle mathvariant="bold"><mi>D</mi></mstyle></math>.
 Agglomerative hierarchical clustering merges the closest clusters under single,
 complete, average or Ward linkage and returns a dendrogram that can be cut
 at any level (<span class="ec-lmtt-10x-x-109">HierarchicalClustering</span>). Spectral clustering embeds
 the objects by the leading eigenvectors of a normalized affinity matrix,
-<!--l. 17--><math display="inline"><mi class="loglike">exp</mi><mo>⁡<!--FUNCTION APPLICATION--></mo><!--nolimits-->(−<msubsup><mrow>d</mrow><mrow>ij</mrow><mrow>2</mrow></msubsup>∕2<msup><mrow>σ</mrow><mrow>2</mrow></msup>)</math> or a
+<!--l. 17--><math display="inline"><mi class="loglike">exp</mi><mo>⁡<!--FUNCTION APPLICATION--></mo><!--nolimits--><mo>(</mo><mo>−</mo><msubsup><mrow><mi>d</mi></mrow><mrow><mi>ij</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>∕</mo><mn>2</mn><msup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></math> or a
 kernel such as GAK, and clusters the embedding [<a id="x11-81001"></a><a id="page.191"></a><a href="#X0-ng2002spectral">133</a>] (<span class="ec-lmtt-10x-x-109">SpectralClustering</span>).
 DBSCAN and HDBSCAN find dense groups and leave outliers unassigned
 [<a id="x11-81002"></a><a href="#X0-ester1996dbscan">134</a>, <a id="x11-81003"></a><a href="#X0-campello2013hdbscan">135</a>] (<span class="ec-lmtt-10x-x-109">DensityClustering</span>). Consensus clustering accumulates the
@@ -110,7 +110,7 @@ tends to isolate a few outlying series in clusters of their own and leave one hu
 cluster when the number of clusters is fixed; Ward’s criterion and medoid-based
 methods give balanced partitions (fig. <a href="#x11-81037r2">9.2</a>). On BasicMotions, recordings
 of four activities with a wrist-worn accelerometer and gyroscope [<a id="x11-81005"></a><a href="#X0-bagnall2018uea">125</a>],
-<!--l. 19--><math display="inline">k</math>-medoids
+<!--l. 19--><math display="inline"><mi>k</mi></math>-medoids
 on CBDTW distances with the Gaussian Wasserstein local cost reaches an
 adjusted Rand index of 0.88, ahead of every other combination of the
 example.
@@ -149,7 +149,7 @@ example.
 <!--l. 23--><p class="noindent"><img alt="Figure9.2" class="exfig" src="figures/07_clustering/plot_03_basic_motions_1.png"/> <a id="x11-81037r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure</span><span class="ec-lmbx-10"> 9.2</span><span class="ec-lmbx-10">.       </span></span><span class="content"><span class="ec-lmr-10">Sammon       map       of       the       CBDTW       (Gaussian</span>
-<!--l. 23--><math display="inline"><msub><mrow>W</mrow><mrow>2</mrow></msub></math><span class="ec-lmr-10">)</span>
+<!--l. 23--><math display="inline"><msub><mrow><mi>W</mi></mrow><mrow><mn>2</mn></mrow></msub></math><span class="ec-lmr-10">)</span>
 <span class="ec-lmr-10">distances of the forty BasicMotions recordings, coloured by activity. Produced by</span>
 <span class="ec-lmtt-10">examples/07_clustering/plot_03_basic_motions.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!--tex4ht:label?: x11-81037r2 -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/07_clustering/plot_03_basic_motions.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_clustering/plot_03_basic_motions.html" target="_blank" rel="noopener">Example <code>plot_03_basic_motions.py</code> in the gallery</a></p></figure>
@@ -161,8 +161,8 @@ the alternatives of <span class="ec-lmtt-10x-x-109">plot_embedding</span>. For a
 Sammon mapping of Feil, Balaskó and Abonyi maps the objects relative
 to the cluster prototypes, preserving the distances to the prototypes
 weighted by the memberships [<a id="x11-82002"></a><a href="#X0-feil2007fuzzsam">18</a>] (<span class="ec-lmtt-10x-x-109">fuzzy_sammon</span>). It needs only
-<!--l. 27--><math display="inline">Nc</math> distances
-instead of <!--l. 27--><math display="inline"><msup><mrow>N</mrow><mrow>2</mrow></msup>∕2</math>,
+<!--l. 27--><math display="inline"><mi>Nc</mi></math> distances
+instead of <!--l. 27--><math display="inline"><msup><mrow><mi>N</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>∕</mo><mn>2</mn></math>,
 so it scales to large collections, and it shows the clusters with the prototypes
 at their centres (fig. <a href="#x11-82007r3">9.3</a>). Ordering a distance matrix by the clusters
 (<span class="ec-lmtt-10x-x-109">plot_distance_matrix</span>) and the dendrogram complete the views.
@@ -229,7 +229,7 @@ common phase space, two questions arise: which objects follow similar paths,
 and which stay neighbours over time. Tarcsay, Abonyi and Németh
 answer the second with the neighbourhood preservation of the objects:
 the share of time steps at which two objects are among each other’s
-<!--l. 43--><math display="inline">k</math>
+<!--l. 43--><math display="inline"><mi>k</mi></math>
 nearest neighbours [<a id="x11-86001"></a><a id="page.200"></a><a href="#X0-tarcsay2025traj">19</a>]. DBSCAN on one minus this similarity yields groups of
 co-moving objects, and repeating the analysis in consecutive windows shows how
 the groups evolve (<span class="ec-lmtt-10x-x-109">TrajectoryClustering</span>; <span class="ec-lmtt-10x-x-109">method="trajectory" </span>clusters by
@@ -247,8 +247,8 @@ the mean distance of whole trajectories instead).
 </p><!--l. 48--><p class="indent">   Partitional methods need a centre: the mean, the DBA or soft-DTW
 barycenter, the k-Shape centroid, or a medoid; k-Shape is the strongest simple
 baseline. Relational methods – hierarchical, spectral, density-based, consensus,
-<!--l. 48--><math display="inline">k</math>-medoids and
-fuzzy <!--l. 48--><math display="inline">c</math>-medoids
+<!--l. 48--><math display="inline"><mi>k</mi></math>-medoids and
+fuzzy <!--l. 48--><math display="inline"><mi>c</mi></math>-medoids
 – work with any distance matrix; Ward’s criterion and medoids give balanced
 partitions where average linkage isolates outliers. Sammon and fuzzy
 Sammon maps show distance matrices and fuzzy clusterings. Features

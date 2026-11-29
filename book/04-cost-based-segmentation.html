@@ -38,35 +38,33 @@ cost.
 </p>
 </div>
 <h3 class="sectionHead" id="segment-costs"><span class="titlemark">4.1   </span> <a id="x6-330004.1"></a>Segment costs</h3>
-<!-- l. 9 --><p class="noindent">A cost <!-- l. 9 --><math display="inline">ℓ(a,b)</math>
+<!-- l. 9 --><p class="noindent">A cost <!-- l. 9 --><math display="inline"><mi>ℓ</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>
 measures how badly one model fits the samples of the segment
-<!-- l. 9 --><math display="inline">[a,b)</math>.
+<!-- l. 9 --><math display="inline"><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>.
 Table <a href="#segment-costs-xab-and-sigma-ab-are-the-mean-and-covariance-of-the-segment-i-its-eigenvalues-in-decreasing-order-k-a-kernel">4.1</a> lists the costs of the package. Every cost precomputes what it can on
 the whole series in <span class="ec-lmtt-10x-x-109">fit</span>, so that <span class="ec-lmtt-10x-x-109">error(a, b) </span>is cheap: the L2 and linear costs
 need only cumulative sums of the samples and of their products with time,
 the Gaussian and PCA costs cumulative sums of the outer products
-<!-- l. 9 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup></mrow></math>, from
+<!-- l. 9 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup></mrow></math>, from
 which the covariance of any segment, and hence its eigenvalues, follows in
-<!-- l. 9 --><math display="inline"><mrow>O(<msup><mrow>n</mrow><mrow>2</mrow></msup>)</mrow></math> plus
+<!-- l. 9 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math> plus
 an eigendecomposition.
 </p>
 <div class="table">
 <!-- l. 11 --><p class="indent"> </p><figure class="float" id="x6-33001r1"><span id="segment-costs-xab-and-sigma-ab-are-the-mean-and-covariance-of-the-segment-i-its-eigenvalues-in-decreasing-order-k-a-kernel"></span>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 4.1.                                   </span></span><span class="content"><span class="ec-lmr-10">Segment                                  costs.</span>
-<!-- l. 12 --><math display="inline"><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">¯</mo></mover></mrow><mrow>ab</mrow></msub></math>
+<!-- l. 12 --><math display="inline"><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mi>ab</mi></mrow></msub></math>
 <span class="ec-lmr-10">and</span>
-<!-- l. 12 --><math display="inline"><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow>ab</mrow></msub></math>
+<!-- l. 12 --><math display="inline"><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>ab</mi></mrow></msub></math>
 <span class="ec-lmr-10">are        the        mean        and        covariance        of        the        segment,</span>
-<!-- l. 12 --><math display="inline"><msub><mrow>λ</mrow><mrow>i</mrow></msub></math>
+<!-- l. 12 --><math display="inline"><msub><mrow><mi>λ</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 <span class="ec-lmr-10">its                 eigenvalues                 in                 decreasing                 order,</span>
-<!-- l. 12 --><math display="inline">k</math>
+<!-- l. 12 --><math display="inline"><mi>k</mi></math>
 <span class="ec-lmr-10">a kernel.</span> </span></figcaption><!-- tex4ht:label?: x6-33001r1  -->
-<table class="tabular" id="TBL-7"><colgroup id="TBL-7-1g"><col id="TBL-7-1"/><col id="TBL-7-2"/><col id="TBL-7-3"/></colgroup><tr id="TBL-7-1-"><td class="td01" id="TBL-7-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Cost              </span></td><td class="td11" id="TBL-7-1-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><!-- l. 23 --><math display="inline">ℓ(a,b)</math> </p></td><td class="td10" id="TBL-7-1-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">detects                         </span></td>
-</tr><tr id="TBL-7-2-"><td class="td01" id="TBL-7-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"l2"         </span></td><td class="td11" id="TBL-7-2-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><!-- l. 23 --><math display="inline"><mrow><msubsup><mrow>∑
-  <!-- nolimits --></mrow><mrow>t=a</mrow><mrow>b−1</mrow></msubsup>∥<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub> −<msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">¯</mo></mover></mrow><mrow>ab</mrow></msub><msup><mrow>∥</mrow><mrow>2</mrow></msup></mrow></math> </p></td><td class="td10" id="TBL-7-2-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">level                            </span></td>
-</tr><tr id="TBL-7-3-"><td class="td01" id="TBL-7-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"l1"         </span></td><td class="td11" id="TBL-7-3-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><!-- l. 23 --><math display="inline"><mrow><msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>t</mrow></msub>∥<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub> −<msub><mrow>med<!-- nolimits --></mrow><mrow>ab</mrow></msub><msub><mrow>∥</mrow><mrow>1</mrow></msub></mrow></math> </p></td><td class="td10" id="TBL-7-3-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">level, robustly                </span></td>
-</tr><tr id="TBL-7-4-"><td class="td01" id="TBL-7-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"normal"     </span></td><td class="td11" id="TBL-7-4-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><!-- l. 23 --><math display="inline"><mrow>(b −a)<mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->det<msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow>ab</mrow></msub></mrow></math> </p></td><td class="td10" id="TBL-7-4-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">level, variance, correlation</span></td>
+<table class="tabular" id="TBL-7"><colgroup id="TBL-7-1g"><col id="TBL-7-1"/><col id="TBL-7-2"/><col id="TBL-7-3"/></colgroup><tr id="TBL-7-1-"><td class="td01" id="TBL-7-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Cost              </span></td><td class="td11" id="TBL-7-1-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><!-- l. 23 --><math display="inline"><mi>ℓ</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> </p></td><td class="td10" id="TBL-7-1-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">detects                         </span></td>
+</tr><tr id="TBL-7-2-"><td class="td01" id="TBL-7-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"l2"         </span></td><td class="td11" id="TBL-7-2-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><!-- l. 23 --><math display="inline"><mrow><msubsup><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>t</mi><mo>=</mo><mi>a</mi></mrow><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mo>∥</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>−</mo><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mi>ab</mi></mrow></msub><msup><mrow><mo>∥</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math> </p></td><td class="td10" id="TBL-7-2-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">level                            </span></td>
+</tr><tr id="TBL-7-3-"><td class="td01" id="TBL-7-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"l1"         </span></td><td class="td11" id="TBL-7-3-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><!-- l. 23 --><math display="inline"><mrow><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>t</mi></mrow></msub><mo>∥</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>−</mo><msub><mrow><mi>med</mi><!-- nolimits --></mrow><mrow><mi>ab</mi></mrow></msub><msub><mrow><mo>∥</mo></mrow><mrow><mn>1</mn></mrow></msub></mrow></math> </p></td><td class="td10" id="TBL-7-3-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">level, robustly                </span></td>
+</tr><tr id="TBL-7-4-"><td class="td01" id="TBL-7-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"normal"     </span></td><td class="td11" id="TBL-7-4-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><!-- l. 23 --><math display="inline"><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mi>det</mi><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>ab</mi></mrow></msub></mrow></math> </p></td><td class="td10" id="TBL-7-4-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">level, variance, correlation</span></td>
 </tr><tr id="TBL-7-5-"><td class="td01" id="TBL-7-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"linear"     </span></td><td class="td11" id="TBL-7-5-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><span class="ec-lmr-10">residual
   sum
   of
@@ -75,7 +73,7 @@ an eigendecomposition.
   a
   line
   in</span>
-<!-- l. 23 --><math display="inline">t</math>
+<!-- l. 23 --><math display="inline"><mi>t</mi></math>
 <span class="ec-lmr-10">per
   variable</span> </p></td><td class="td10" id="TBL-7-5-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">trend                           </span></td>
 </tr><tr id="TBL-7-6-"><td class="td01" id="TBL-7-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"ar"         </span></td><td class="td11" id="TBL-7-6-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><span class="ec-lmr-10">residual
@@ -84,20 +82,16 @@ an eigendecomposition.
   squares
   of
   an
-  AR(</span><!-- l. 23 --><math display="inline">q</math><span class="ec-lmr-10">)
+  AR(</span><!-- l. 23 --><math display="inline"><mi>q</mi></math><span class="ec-lmr-10">)
   model
   per
   variable</span> </p></td><td class="td10" id="TBL-7-6-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">dynamics (univariate)      </span></td>
-</tr><tr id="TBL-7-7-"><td class="td01" id="TBL-7-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"kernel"     </span></td><td class="td11" id="TBL-7-7-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><!-- l. 23 --><math display="inline"><mrow><msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>t</mrow></msub>k(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub>,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub>)− <mfrac><mrow>1</mrow>
-<mrow>b−a</mrow></mfrac><msub><mrow> ∑
-<!-- nolimits --></mrow><mrow>s,t</mrow></msub>k(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>s</mrow></msub>,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub>)</mrow></math> </p> </td><td class="td10" id="TBL-7-7-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">distribution                   </span></td>
-</tr><tr id="TBL-7-8-"><td class="td01" id="TBL-7-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"pca"        </span></td><td class="td11" id="TBL-7-8-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><!-- l. 23 --><math display="inline"><mrow>(b −a)<msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>i&gt;p</mrow></msub><msub><mrow>λ</mrow><mrow>i</mrow></msub></mrow></math>
-<span class="ec-lmr-10">(</span><!-- l. 23 --><math display="inline">Q</math><span class="ec-lmr-10">),</span>
-<!-- l. 23 --><math display="inline"><mrow>(b −a)<msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>i≤p</mrow></msub><msub><mrow>λ</mrow><mrow>i</mrow></msub></mrow></math>
-<span class="ec-lmr-10">(</span><!-- l. 23 --><math display="inline">T2</math><span class="ec-lmr-10">)</span> </p> </td><td class="td10" id="TBL-7-8-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">correlation structure       </span></td>
+</tr><tr id="TBL-7-7-"><td class="td01" id="TBL-7-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"kernel"     </span></td><td class="td11" id="TBL-7-7-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><!-- l. 23 --><math display="inline"><mrow><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>t</mi></mrow></msub><mi>k</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>)</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>s</mi><mo>,</mo><mi>t</mi></mrow></msub><mi>k</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>s</mi></mrow></msub><mo>,</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>)</mo></mrow></math> </p> </td><td class="td10" id="TBL-7-7-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">distribution                   </span></td>
+</tr><tr id="TBL-7-8-"><td class="td01" id="TBL-7-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"pca"        </span></td><td class="td11" id="TBL-7-8-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><!-- l. 23 --><math display="inline"><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>i</mi><mo>&gt;</mo><mi>p</mi></mrow></msub><msub><mrow><mi>λ</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>
+<span class="ec-lmr-10">(</span><!-- l. 23 --><math display="inline"><mi>Q</mi></math><span class="ec-lmr-10">),</span>
+<!-- l. 23 --><math display="inline"><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>i</mi><mo>≤</mo><mi>p</mi></mrow></msub><msub><mrow><mi>λ</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>
+<span class="ec-lmr-10">(</span><!-- l. 23 --><math display="inline"><mi>T</mi><mn>2</mn></math><span class="ec-lmr-10">)</span> </p> </td><td class="td10" id="TBL-7-8-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">correlation structure       </span></td>
 </tr><tr id="TBL-7-9-"><td class="td01" id="TBL-7-9-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">"regression" </span></td><td class="td11" id="TBL-7-9-2" style="text-align:left;"> <!-- l. 23 --><p class="noindent"><span class="ec-lmr-10">residual
   of
   regressing
@@ -113,8 +107,8 @@ an eigendecomposition.
 <!-- l. 26 --><p class="indent">   The kernel cost with a Gaussian kernel compares segment distributions
 in a reproducing kernel Hilbert space [<a id="x6-33002"></a><a id="page.71"></a><a href="#X0-harchaoui2007kernel">72</a>, <a id="x6-33003"></a><a href="#X0-arlot2019kernel">73</a>]; for long series it
 can use random Fourier features. The PCA cost, which sums the
-<!-- l. 26 --><math display="inline">Q</math> or the
-(unscaled) <!-- l. 26 --><math display="inline">T2</math>
+<!-- l. 26 --><math display="inline"><mi>Q</mi></math> or the
+(unscaled) <!-- l. 26 --><math display="inline"><mi>T</mi><mn>2</mn></math>
 statistics of the samples under the local PCA model of the segment, is the
 subject of chapter <a href="05-latent-variable-segmentation.html#latentvariable-segmentation">5</a>; its two parts add up to the L2 cost. The regression cost is
 the model-based cost of the energy-targeting segmentation of Abonyi, Kulcsár,
@@ -138,24 +132,24 @@ well.
 <!-- l. 32 --><p class="noindent"><span class="paragraphHead" id="exact-search"> <a id="x6-35000"></a><span class="ec-lmbx-10x-x-109">Exact search.</span></span>
    For a fixed number of segments, (<a href="02-foundations.html#x4-17001r1">2.1<!-- tex4ht:ref: eq:found:objective  --></a>) is solved exactly by
 the dynamic program of segment neighbourhoods [<a id="x6-35001"></a><a href="#X0-auger1989">74</a>]: with
-<!-- l. 32 --><math display="inline"><mrow><msub><mrow>F</mrow><mrow>k</mrow></msub>(t)</mrow></math> the minimal
-cost of <!-- l. 32 --><math display="inline">[0,t)</math> in
-<!-- l. 32 --><math display="inline">k</math> segments,
-<!-- l. 32 --><math display="inline"><mrow><msub><mrow>F</mrow><mrow>k</mrow></msub>(t) =<munder class="msub"><mrow> min </mrow><mrow>s&lt;t</mrow></munder>{<msub><mrow>F</mrow><mrow>k−1</mrow></msub>(s) + ℓ(s,t)}</mrow></math>, which costs
-<!-- l. 32 --><math display="inline"><mrow>O(c<msup><mrow>T</mrow><mrow>2</mrow></msup>)</mrow></math> evaluations
+<!-- l. 32 --><math display="inline"><mrow><msub><mrow><mi>F</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo></mrow></math> the minimal
+cost of <!-- l. 32 --><math display="inline"><mo>[</mo><mn>0</mn><mo>,</mo><mi>t</mi><mo>)</mo></math> in
+<!-- l. 32 --><math display="inline"><mi>k</mi></math> segments,
+<!-- l. 32 --><math display="inline"><mrow><msub><mrow><mi>F</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><munder class="msub"><mrow><mi>min</mi></mrow><mrow><mi>s</mi><mo>&lt;</mo><mi>t</mi></mrow></munder><mo>{</mo><msub><mrow><mi>F</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>+</mo><mi>ℓ</mi><mo>(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo>)</mo><mo>}</mo></mrow></math>, which costs
+<!-- l. 32 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><mi>c</mi><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math> evaluations
                                                                      
 
                                                                      
-of <!-- l. 32 --><math display="inline">ℓ</math>
+of <!-- l. 32 --><math display="inline"><mi>ℓ</mi></math>
 (<span class="ec-lmtt-10x-x-109">OptimalPartition</span>). With a penalty instead of a fixed
-<!-- l. 32 --><math display="inline">c</math>, optimal partitioning
-computes <!-- l. 32 --><math display="inline"><mrow>F(t) =<munder class="msub"><mrow> min </mrow><mrow>s&lt;t</mrow></munder>{F(s) + ℓ(s,t) + β}</mrow></math>; PELT prunes
-every candidate <!-- l. 32 --><math display="inline">s</math> that can
-never become optimal again, <!-- l. 32 --><math display="inline">F(s) + ℓ(s,t) &gt; F(t)</math>,
+<!-- l. 32 --><math display="inline"><mi>c</mi></math>, optimal partitioning
+computes <!-- l. 32 --><math display="inline"><mrow><mi>F</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><munder class="msub"><mrow><mi>min</mi></mrow><mrow><mi>s</mi><mo>&lt;</mo><mi>t</mi></mrow></munder><mo>{</mo><mi>F</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>+</mo><mi>ℓ</mi><mo>(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo>)</mo><mo>+</mo><mi>β</mi><mo>}</mo></mrow></math>; PELT prunes
+every candidate <!-- l. 32 --><math display="inline"><mi>s</mi></math> that can
+never become optimal again, <!-- l. 32 --><math display="inline"><mi>F</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>+</mo><mi>ℓ</mi><mo>(</mo><mi>s</mi><mo>,</mo><mi>t</mi><mo>)</mo><mo>&gt;</mo><mi>F</mi><mo>(</mo><mi>t</mi><mo>)</mo></math>,
 and runs in linear expected time when the number of change points grows with
-<!-- l. 32 --><math display="inline">T</math> [<a id="x6-35002"></a><a href="#X0-killick2012pelt">24</a>]
+<!-- l. 32 --><math display="inline"><mi>T</mi></math> [<a id="x6-35002"></a><a href="#X0-killick2012pelt">24</a>]
 (<span class="ec-lmtt-10x-x-109">PELT</span>). The default penalty is of BIC type, the number of segment parameters
-times <!-- l. 32 --><math display="inline"><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->T</mrow></math>
+times <!-- l. 32 --><math display="inline"><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mi>T</mi></mrow></math>
 (scaled by a robust noise variance for least-squares costs); <span class="ec-lmtt-10x-x-109">penalty_path </span>traces
 the number of change points over a range of penalties, in the spirit of CROPS
 [<a id="x6-35003"></a><a href="#X0-haynes2017crops">75</a>].
@@ -202,9 +196,9 @@ heap of merge costs, and it works with <span class="ec-lmri-10x-x-109">any </spa
 cumulative-sum shortcut and dissimilarities between adjacent segments that are
 not costs at all (section <a href="06-probabilistic-profile-based-and-state.html#predictive-homogeneity">6.4</a>). Its initial segment length matters: segments must
 hold enough samples for the model of the cost – for a PCA model of
-<!-- l. 53 --><math display="inline">n</math> variables with
-<!-- l. 53 --><math display="inline">L</math> lags, at least
-a few times <!-- l. 53 --><math display="inline">n(L + 1)</math>.
+<!-- l. 53 --><math display="inline"><mi>n</mi></math> variables with
+<!-- l. 53 --><math display="inline"><mi>L</mi></math> lags, at least
+a few times <!-- l. 53 --><math display="inline"><mi>n</mi><mo>(</mo><mi>L</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>.
    
 </p>
 <h3 class="sectionHead" id="the-merge-hierarchy"><span class="titlemark">4.3   </span> <a id="x6-370004.3"></a>The merge hierarchy</h3>
@@ -213,9 +207,9 @@ from the finest to the coarsest, each obtained from the previous one by removing
 one change point. The package keeps this hierarchy as a <span class="ec-lmtt-10x-x-109">MergeTree</span>: the initial
 change points, the change point removed by every merge, the merge criteria and
 the total cost after every merge. <span class="ec-lmtt-10x-x-109">cut(c) </span>returns the change points of the level
-with <!-- l. 57 --><math display="inline">c</math>
+with <!-- l. 57 --><math display="inline"><mi>c</mi></math>
 segments, <span class="ec-lmtt-10x-x-109">cost_curve </span>the total cost as a function of
-<!-- l. 57 --><math display="inline">c</math>,
+<!-- l. 57 --><math display="inline"><mi>c</mi></math>,
 <span class="ec-lmtt-10x-x-109">levels </span>all segmentations. Two new tools make the hierarchy readable
 (fig. <a href="#segmentogram-and-merge-persistence">4.2</a>).
    
@@ -260,26 +254,26 @@ survive  to  the  top;  the  others  vanish  within  a  few  merges.  Produced  
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/02_cost_segmentation/plot_02_segmentogram.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_cost_segmentation/plot_02_segmentogram.html" target="_blank" rel="noopener">Example <code>plot_02_segmentogram.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="how-many-segments"><span class="titlemark">4.4   </span> <a id="x6-400004.4"></a>How many segments?</h3>
 <!-- l. 69 --><p class="noindent">The total cost decreases monotonically with the number of segments, so it cannot
-choose <!-- l. 69 --><math display="inline">c</math>
+choose <!-- l. 69 --><math display="inline"><mi>c</mi></math>
 by itself. The package offers five rules (<span class="ec-lmtt-10x-x-109">select_n_segments</span>): </p>
 <ul class="itemize1">
 <li class="itemize"><span class="ec-lmri-10x-x-109">knee</span>: the point of the normalized cost curve farthest from the chord
      between its end points;
      </li>
-<li class="itemize"><span class="ec-lmri-10x-x-109">relative reduction rate</span>: Bankó’s <!-- l. 72 --><math display="inline"><mrow>RR(c) =(<msub><mrow>ℓ</mrow><mrow>c−1</mrow></msub> −<msub><mrow>ℓ</mrow><mrow>c</mrow></msub>)∕<msub><mrow>ℓ</mrow><mrow>c−1</mrow></msub></mrow></math>,
+<li class="itemize"><span class="ec-lmri-10x-x-109">relative reduction rate</span>: Bankó’s <!-- l. 72 --><math display="inline"><mrow><mi>RR</mi><mo>(</mo><mi>c</mi><mo>)</mo><mo>=</mo><mo>(</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>c</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>)</mo><mo>∕</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>c</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math>,
      the relative decrease of the total cost when a segment is added [<a id="x6-40001"></a><a id="page.80"></a><a href="#X0-banko2015phd">8</a>]; the
-     number of segments is the last <!-- l. 72 --><math display="inline">c</math>
+     number of segments is the last <!-- l. 72 --><math display="inline"><mi>c</mi></math>
      before the reduction falls below a threshold (fig. <a href="#cost-curve-and-relative-reduction-rate">4.3</a>);
      </li>
-<li class="itemize"><span class="ec-lmri-10x-x-109">BIC</span>: <!-- l. 73 --><math display="inline"><mrow>T<mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(<msub><mrow>ℓ</mrow><mrow>c</mrow></msub>∕T) + k<mspace class="thinspace" width="0.17em"></mspace>c<mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->T</mrow></math>
-     for Gaussian errors with <!-- l. 73 --><math display="inline">k</math>
+<li class="itemize"><span class="ec-lmri-10x-x-109">BIC</span>: <!-- l. 73 --><math display="inline"><mrow><mi>T</mi><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>∕</mo><mi>T</mi><mo>)</mo><mo>+</mo><mi>k</mi><mspace class="thinspace" width="0.17em"></mspace><mi>c</mi><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mi>T</mi></mrow></math>
+     for Gaussian errors with <!-- l. 73 --><math display="inline"><mi>k</mi></math>
      parameters per segment;
      </li>
-<li class="itemize"><span class="ec-lmri-10x-x-109">permutation test</span>: the cost reduction from <!-- l. 74 --><math display="inline">c −1</math>
-     to <!-- l. 74 --><math display="inline">c</math>
+<li class="itemize"><span class="ec-lmri-10x-x-109">permutation test</span>: the cost reduction from <!-- l. 74 --><math display="inline"><mi>c</mi><mo>−</mo><mn>1</mn></math>
+     to <!-- l. 74 --><math display="inline"><mi>c</mi></math>
      segments is compared with the reductions after permuting the samples
      inside  the  segments  of  the  coarser  level,  which  keeps  the  coarse
-     structure and destroys the finer one; <!-- l. 74 --><math display="inline">c</math>
+     structure and destroys the finer one; <!-- l. 74 --><math display="inline"><mi>c</mi></math>
      grows while the reduction is significant [<a id="x6-40002"></a><a href="#X0-vasko2002">79</a>];
      </li>
 <li class="itemize"><span class="ec-lmri-10x-x-109">persistence</span>:  the  largest  gap  of  the  logarithmic  merge  persistences
@@ -308,9 +302,9 @@ check.
 <!-- l. 81 --><p class="noindent" id="cost-curve-and-relative-reduction-rate"><img alt="Figure 4.3" class="exfig" src="figures/02_cost_segmentation/plot_02_segmentogram_2.png"/> <a id="x6-40017r3"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.3.      </span></span><span class="content"><span class="ec-lmr-10">Total      cost      (line)      and      relative      reduction      rate</span>
-<!-- l. 81 --><math display="inline">RR(c)</math>
+<!-- l. 81 --><math display="inline"><mi>RR</mi><mo>(</mo><mi>c</mi><mo>)</mo></math>
 <span class="ec-lmr-10">(bars)   of   the   hierarchy   of   fig. </span><a href="#segmentogram-and-merge-persistence"><span class="ec-lmr-10">4.2</span></a><span class="ec-lmr-10">.   The   reduction   rate   collapses   after</span>
-<!-- l. 81 --><math display="inline">c = 5</math><span class="ec-lmr-10">,
+<!-- l. 81 --><math display="inline"><mi>c</mi><mo>=</mo><mn>5</mn></math><span class="ec-lmr-10">,
 the          true          number          of          segments.          Produced          by
 </span><span class="ec-lmtt-10">examples/02_cost_segmentation/plot_02_segmentogram.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x6-40017r3  -->
 </figure>

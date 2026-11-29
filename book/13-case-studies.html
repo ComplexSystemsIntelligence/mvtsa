@@ -40,11 +40,11 @@ select data for modelling.
 stirred tank [<a id="x15-111001"></a><a id="page.241"></a><a href="#X0-doyle1995mma">90</a>] is the case study of Dobos, Bankó and Abonyi [<a id="x15-111002"></a><a href="#X0-dobos2009ishr">11</a>, <a id="x15-111003"></a><a href="#X0-dobos2010acta">12</a>]. The
 reactor has four states – the monomer and initiator concentrations and the
 zeroth and first moments of the dead polymer chains – one input, the initiator
-flow <!--l. 9--><math display="inline"><msub><mrow>F</mrow><mrow>I</mrow></msub></math>,
+flow <!--l. 9--><math display="inline"><msub><mrow><mi>F</mi></mrow><mrow><mi>I</mi></mrow></msub></math>,
 and one output, the number-average molecular weight
-<!--l. 9--><math display="inline"><msub><mrow>M</mrow><mrow>n</mrow></msub> = <msub><mrow>D</mrow><mrow>1</mrow></msub>∕<msub><mrow>D</mrow><mrow>0</mrow></msub></math>; the nominal
-flow <!--l. 9--><math display="inline"><msub><mrow>F</mrow><mrow>I</mrow></msub> = 0.016783<mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><msup><mrow>m</mrow><mrow>3</mrow></msup>∕h</mstyle></math>
-gives <!--l. 9--><math display="inline"><msub><mrow>M</mrow><mrow>n</mrow></msub> ≈25<mspace class="thinspace" width="0.17em"></mspace>000<mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal">kg∕kmol</mstyle></math>.
+<!--l. 9--><math display="inline"><msub><mrow><mi>M</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>=</mo><msub><mrow><mi>D</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>∕</mo><msub><mrow><mi>D</mi></mrow><mrow><mn>0</mn></mrow></msub></math>; the nominal
+flow <!--l. 9--><math display="inline"><msub><mrow><mi>F</mi></mrow><mrow><mi>I</mi></mrow></msub><mo>=</mo><mn>0.016783</mn><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><msup><mrow><mi>m</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>∕</mo><mi>h</mi></mstyle></math>
+gives <!--l. 9--><math display="inline"><msub><mrow><mi>M</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>≈</mo><mn>25</mn><mspace class="thinspace" width="0.17em"></mspace><mn>000</mn><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo>∕</mo><mi>kmol</mi></mstyle></math>.
 <span class="ec-lmtt-10x-x-109">simulate_mma_cstr </span>integrates the model with the parameters of
 <span class="ec-lmtt-10x-x-109">MMA_PARAMETERS</span>. The campaign of fig. <a href="#x15-112012r1">13.1</a> produces three grades in the order
 A, B, C, B, A, C, A, with ramped transitions and small moves of the
@@ -111,9 +111,9 @@ al.
 <!--l. 21--><p class="noindent"><img alt="Figure13.2" class="exfig" src="figures/11_applications/plot_01_polymer_grades_2.png"/> <a id="x15-113019r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure</span><span class="ec-lmbx-10"> 13.2</span><span class="ec-lmbx-10">.                                                                  </span></span><span class="content"><span class="ec-lmr-10">Windowed</span>
-<!--l. 21--><math display="inline"><mi class="loglike">log</mi><mo>⁡<!--FUNCTION APPLICATION--></mo><!--nolimits-->det<mstyle mathvariant="bold">F</mstyle></math>
+<!--l. 21--><math display="inline"><mi class="loglike">log</mi><mo>⁡<!--FUNCTION APPLICATION--></mo><!--nolimits--><mi>det</mi><mstyle mathvariant="bold"><mi>F</mi></mstyle></math>
 <span class="ec-lmr-10">of                          the                          kinetic                          parameters</span>
-<!--l. 21--><math display="inline"><msub><mrow>k</mrow><mrow>p</mrow></msub>,<msub><mrow>k</mrow><mrow>I</mrow></msub></math>
+<!--l. 21--><math display="inline"><msub><mrow><mi>k</mi></mrow><mrow><mi>p</mi></mrow></msub><mo>,</mo><msub><mrow><mi>k</mi></mrow><mrow><mi>I</mi></mrow></msub></math>
 <span class="ec-lmr-10">along  the  campaign  of  fig.</span><span class="ec-lmr-10"> </span><a href="#x15-112012r1"><span class="ec-lmr-10">13.1</span></a><span class="ec-lmr-10">,  with  the  grade  boundaries.  Produced  by</span>
 <span class="ec-lmtt-10">examples/11_applications/plot_01_polymer_grades.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!--tex4ht:label?: x15-113019r2 -->
 </figure>
@@ -124,9 +124,9 @@ neutrality a small change of the base flow moves the pH by several units, far fr
 it hardly at all. <span class="ec-lmtt-10x-x-109">simulate_ph_cstr </span>solves the component balances and the
 charge balance. Segmenting the record by its local dynamics with dynamic PCA
 (section <a href="05-latent-variable-segmentation.html#x7-430005.2">5.2</a>, lag selected automatically) and fitting a first-order ARX model
-<!--l. 25--><math display="inline"><msub><mrow>y</mrow><mrow>k+1</mrow></msub> = a<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>y</mrow><mrow>k</mrow></msub> + b<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>u</mrow><mrow>k</mrow></msub> + c</math> to every segment gives
-the local static gain <!--l. 25--><math display="inline">b∕(1 −a)</math>
-and the pole <!--l. 25--><math display="inline">a</math>
+<!--l. 25--><math display="inline"><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>a</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>+</mo><mi>b</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>u</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>+</mo><mi>c</mi></math> to every segment gives
+the local static gain <!--l. 25--><math display="inline"><mi>b</mi><mo>∕</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo></math>
+and the pole <!--l. 25--><math display="inline"><mi>a</mi></math>
 of each operating region (fig. <a href="#x15-114020r3">13.3</a>). The gains near pH 6.6 are an order of
 magnitude larger than at the extremes – the information a gain-scheduled
 controller needs.

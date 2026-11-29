@@ -30,26 +30,26 @@ builds on. A <span class="ec-lmri-10x-x-109">segmentation </span>is a partition 
 segments, found by minimizing a sum of segment costs; a <span class="ec-lmri-10x-x-109">warping path </span>is a
 monotone alignment of two time axes, found by dynamic programming; a <span class="ec-lmri-10x-x-109">PCA
 model </span>describes the correlation structure of a set of samples and measures, by the
-<!-- l. 4 --><math display="inline">T2</math> and
-<!-- l. 4 --><math display="inline">Q</math>
+<!-- l. 4 --><math display="inline"><mi>T</mi><mn>2</mn></math> and
+<!-- l. 4 --><math display="inline"><mi>Q</mi></math>
 statistics, how well a sample fits it. The chapter closes with the preprocessing
 steps and the conventions of the API.
 </p>
 </div>
 <h3 class="sectionHead" id="series-collections-and-notation"><span class="titlemark">2.1   </span> <a id="x4-160002.1"></a>Series, collections and notation</h3>
 <!-- l. 9 --><p class="noindent">A multivariate time series is a matrix
-<!-- l. 9 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle> = <msup><mrow>[<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>1</mrow></msub>,…,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>T </mrow></msub>]</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup> ∈<msup><mrow>ℝ</mrow><mrow>T×n</mrow></msup></mrow></math>; row
-<!-- l. 9 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub></math> is the sample at
-time <!-- l. 9 --><math display="inline">t</math>, column
-<!-- l. 9 --><math display="inline">j</math> the trajectory
-of variable <!-- l. 9 --><math display="inline">j</math>.
+<!-- l. 9 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>=</mo><msup><mrow><mo>[</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>T</mi></mrow></msub><mo>]</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><mi>T</mi><mo>×</mo><mi>n</mi></mrow></msup></mrow></math>; row
+<!-- l. 9 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math> is the sample at
+time <!-- l. 9 --><math display="inline"><mi>t</mi></math>, column
+<!-- l. 9 --><math display="inline"><mi>j</mi></math> the trajectory
+of variable <!-- l. 9 --><math display="inline"><mi>j</mi></math>.
 In the package a series is a NumPy array of shape
-<!-- l. 9 --><math display="inline">(T,n)</math>;
+<!-- l. 9 --><math display="inline"><mo>(</mo><mi>T</mi><mo>,</mo><mi>n</mi><mo>)</mo></math>;
 a one-dimensional array is a univariate series and is treated as
-<!-- l. 9 --><math display="inline">(T,1)</math>. A
-<span class="ec-lmri-10x-x-109">collection </span><!-- l. 9 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle> = {<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow>(1)</mrow></msup>,…,<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow>(N)</mrow></msup>}</mrow></math>
+<!-- l. 9 --><math display="inline"><mo>(</mo><mi>T</mi><mo>,</mo><mn>1</mn><mo>)</mo></math>. A
+<span class="ec-lmri-10x-x-109">collection </span><!-- l. 9 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle><mo>=</mo><mo>{</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>,</mo><mo>…</mo><mo>,</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mo>(</mo><mi>N</mi><mo>)</mo></mrow></msup><mo>}</mo></mrow></math>
 is a list of series with the same variables and possibly different lengths
-<!-- l. 9 --><math display="inline"><msub><mrow>T</mrow><mrow>i</mrow></msub></math>.
+<!-- l. 9 --><math display="inline"><msub><mrow><mi>T</mi></mrow><mrow><mi>i</mi></mrow></msub></math>.
 Table <a href="#notation-of-the-book-and-the-package">2.1</a> summarizes the notation, which is the same in the docstrings, the
 documentation and this book.
 </p>
@@ -57,20 +57,20 @@ documentation and this book.
 <!-- l. 11 --><p class="indent"> </p><figure class="float" id="x4-16001r1"><span id="notation-of-the-book-and-the-package"></span>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.1. </span></span><span class="content"><span class="ec-lmr-10">Notation of the book and the package.</span> </span></figcaption><!-- tex4ht:label?: x4-16001r1  -->
 <table class="tabular" id="TBL-3"><colgroup id="TBL-3-1g"><col id="TBL-3-1"/><col id="TBL-3-2"/><col id="TBL-3-3"/></colgroup><tr id="TBL-3-1-"><td class="td01" id="TBL-3-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Symbol                                                                                                                                                                                                                                                                                                                               </span></td><td class="td11" id="TBL-3-1-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">Meaning</span> </p> </td><td class="td10" id="TBL-3-1-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Code                                          </span></td>
-</tr><tr id="TBL-3-2-"><td class="td01" id="TBL-3-2-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle> ∈<msup><mrow>ℝ</mrow><mrow>T×n</mrow></msup></mrow></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub></math> </td><td class="td11" id="TBL-3-2-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">series,
+</tr><tr id="TBL-3-2-"><td class="td01" id="TBL-3-2-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><mi>T</mi><mo>×</mo><mi>n</mi></mrow></msup></mrow></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math> </td><td class="td11" id="TBL-3-2-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">series,
   sample
   at
   time</span>
-<!-- l. 29 --><math display="inline">t</math> </p></td><td class="td10" id="TBL-3-2-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">X</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">X[t]                         </span></td>
-</tr><tr id="TBL-3-3-"><td class="td01" id="TBL-3-3-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline">T</math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline">n</math> </td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">length,
+<!-- l. 29 --><math display="inline"><mi>t</mi></math> </p></td><td class="td10" id="TBL-3-2-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">X</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">X[t]                         </span></td>
+</tr><tr id="TBL-3-3-"><td class="td01" id="TBL-3-3-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mi>T</mi></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><mi>n</mi></math> </td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">length,
   number
   of
   variables</span> </p> </td><td class="td10" id="TBL-3-3-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">n_samples</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">n_variables          </span></td>
-</tr><tr id="TBL-3-4-"><td class="td01" id="TBL-3-4-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline">N</math> </td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">collection,
+</tr><tr id="TBL-3-4-"><td class="td01" id="TBL-3-4-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><mi>N</mi></math> </td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">collection,
   number
   of
   series</span> </p> </td><td class="td10" id="TBL-3-4-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">list of arrays                                 </span></td>
-</tr><tr id="TBL-3-5-"><td class="td01" id="TBL-3-5-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mrow><msub><mrow>τ</mrow><mrow>1</mrow></msub> &lt; ⋯ &lt; <msub><mrow>τ</mrow><mrow>c−1</mrow></msub></mrow></math> </td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">change
+</tr><tr id="TBL-3-5-"><td class="td01" id="TBL-3-5-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mrow><msub><mrow><mi>τ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>&lt;</mo><mo>⋯</mo><mo>&lt;</mo><msub><mrow><mi>τ</mi></mrow><mrow><mi>c</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math> </td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">change
   points
   (first
   sample
@@ -78,58 +78,58 @@ documentation and this book.
   a
   new
   segment)</span> </p> </td><td class="td10" id="TBL-3-5-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">change_points                  </span></td>
-</tr><tr id="TBL-3-6-"><td class="td01" id="TBL-3-6-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline">c</math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><mrow>[<msub><mrow>τ</mrow><mrow>k−1</mrow></msub>,<msub><mrow>τ</mrow><mrow>k</mrow></msub>)</mrow></math> </td><td class="td11" id="TBL-3-6-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">number
+</tr><tr id="TBL-3-6-"><td class="td01" id="TBL-3-6-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mi>c</mi></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><mrow><mo>[</mo><msub><mrow><mi>τ</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>τ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow></math> </td><td class="td11" id="TBL-3-6-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">number
   of
   segments,
   segment</span>
-<!-- l. 29 --><math display="inline">k</math>
-<span class="ec-lmr-10">(</span><!-- l. 29 --><math display="inline"><mrow><msub><mrow>τ</mrow><mrow>0</mrow></msub> = 0</mrow></math><span class="ec-lmr-10">,</span>
-<!-- l. 29 --><math display="inline"><mrow><msub><mrow>τ</mrow><mrow>c</mrow></msub> = T</mrow></math><span class="ec-lmr-10">)</span> </p> </td><td class="td10" id="TBL-3-6-3" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">n_segments</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">segments            </span></td>
-</tr><tr id="TBL-3-7-"><td class="td01" id="TBL-3-7-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline">ℓ(a,b)</math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline">β</math> </td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">cost
+<!-- l. 29 --><math display="inline"><mi>k</mi></math>
+<span class="ec-lmr-10">(</span><!-- l. 29 --><math display="inline"><mrow><msub><mrow><mi>τ</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 29 --><math display="inline"><mrow><msub><mrow><mi>τ</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>=</mo><mi>T</mi></mrow></math><span class="ec-lmr-10">)</span> </p> </td><td class="td10" id="TBL-3-6-3" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">n_segments</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">segments            </span></td>
+</tr><tr id="TBL-3-7-"><td class="td01" id="TBL-3-7-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mi>ℓ</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><mi>β</mi></math> </td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">cost
   of
   segment</span>
-<!-- l. 29 --><math display="inline">[a,b)</math><span class="ec-lmr-10">,
+<!-- l. 29 --><math display="inline"><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math><span class="ec-lmr-10">,
   penalty
   per
   change
   point</span> </p> </td><td class="td10" id="TBL-3-7-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">cost.error(a, b)</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">penalty       </span></td>
-</tr><tr id="TBL-3-8-"><td class="td01" id="TBL-3-8-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline">p</math> </td><td class="td11" id="TBL-3-8-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">number
+</tr><tr id="TBL-3-8-"><td class="td01" id="TBL-3-8-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mi>p</mi></math> </td><td class="td11" id="TBL-3-8-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">number
   of
   principal
   components</span> </p> </td><td class="td10" id="TBL-3-8-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">n_components                   </span></td>
-</tr><tr id="TBL-3-9-"><td class="td01" id="TBL-3-9-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow>p</mrow></msub></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Λ</mi></mstyle></mstyle></mrow><mrow>p</mrow></msub></math> </td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">loadings
+</tr><tr id="TBL-3-9-"><td class="td01" id="TBL-3-9-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow><mi>p</mi></mrow></msub></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Λ</mi></mstyle></mstyle></mrow><mrow><mi>p</mi></mrow></msub></math> </td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">loadings
   and
   eigenvalues
   of
   a
   PCA
   model</span> </p> </td><td class="td10" id="TBL-3-9-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">components_</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">explained_variance_</span></td>
-</tr><tr id="TBL-3-10-"><td class="td01" id="TBL-3-10-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mrow>T<msub><mrow>2</mrow><mrow>t</mrow></msub></mrow></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><msub><mrow>Q</mrow><mrow>t</mrow></msub></math> </td><td class="td11" id="TBL-3-10-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">Hotelling
+</tr><tr id="TBL-3-10-"><td class="td01" id="TBL-3-10-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mrow><mi>T</mi><msub><mrow><mn>2</mn></mrow><mrow><mi>t</mi></mrow></msub></mrow></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><msub><mrow><mi>Q</mi></mrow><mrow><mi>t</mi></mrow></msub></math> </td><td class="td11" id="TBL-3-10-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">Hotelling
   statistic,
   reconstruction
   error
   of</span>
-<!-- l. 29 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub></math> </p></td><td class="td10" id="TBL-3-10-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">t2_statistic</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">q_statistic       </span></td>
-</tr><tr id="TBL-3-11-"><td class="td01" id="TBL-3-11-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mrow>s<mstyle mathvariant="normal"><mtext mathvariant="normal">PCA</mtext></mstyle></mrow></math> </td><td class="td11" id="TBL-3-11-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">Krzanowski
+<!-- l. 29 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math> </p></td><td class="td10" id="TBL-3-10-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">t2_statistic</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">q_statistic       </span></td>
+</tr><tr id="TBL-3-11-"><td class="td01" id="TBL-3-11-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mrow><mi>s</mi><mstyle mathvariant="normal"><mtext mathvariant="normal">PCA</mtext></mstyle></mrow></math> </td><td class="td11" id="TBL-3-11-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">Krzanowski
   similarity
   of
   two
   PCA
   models</span> </p> </td><td class="td10" id="TBL-3-11-3" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">krzanowski_similarity          </span></td>
-</tr><tr id="TBL-3-12-"><td class="td01" id="TBL-3-12-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline">L</math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline">λ</math> </td><td class="td11" id="TBL-3-12-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">lags
+</tr><tr id="TBL-3-12-"><td class="td01" id="TBL-3-12-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mi>L</mi></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><mi>λ</mi></math> </td><td class="td11" id="TBL-3-12-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">lags
   of
   dynamic
   PCA,
   forgetting
   factor</span> </p> </td><td class="td10" id="TBL-3-12-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">lags</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">forgetting                </span></td>
-</tr><tr id="TBL-3-13-"><td class="td01" id="TBL-3-13-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline">π</math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline">D(i,j)</math> </td><td class="td11" id="TBL-3-13-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">local
+</tr><tr id="TBL-3-13-"><td class="td01" id="TBL-3-13-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><mi>π</mi></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><mi>D</mi><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo></math> </td><td class="td11" id="TBL-3-13-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">local
   cost
   matrix,
   warping
   path,
   accumulated
   cost</span> </p> </td><td class="td10" id="TBL-3-13-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">cost_matrix</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">path</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">accumulated   </span></td>
-</tr><tr id="TBL-3-14-"><td class="td01" id="TBL-3-14-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline">w</math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline">γ</math> </td><td class="td11" id="TBL-3-14-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">warping
+</tr><tr id="TBL-3-14-"><td class="td01" id="TBL-3-14-1" style="text-align:left; white-space:nowrap;"><!-- l. 29 --><math display="inline"><mi>w</mi></math><span class="ec-lmr-10">, </span><!-- l. 29 --><math display="inline"><mi>γ</mi></math> </td><td class="td11" id="TBL-3-14-2" style="text-align:left;"> <!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">warping
   window,
   soft-minimum
   temperature</span> </p> </td><td class="td10" id="TBL-3-14-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">window</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">gamma                   </span></td>
@@ -142,26 +142,23 @@ documentation and this book.
 </div>
 <h3 class="sectionHead" id="segmentations"><span class="titlemark">2.2   </span> <a id="x4-170002.2"></a>Segmentations</h3>
 <!-- l. 34 --><p class="noindent">A segmentation <!-- l. 34 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒮</mtext></mstyle></math> of a
-series of length <!-- l. 34 --><math display="inline">T</math> into
-<!-- l. 34 --><math display="inline">c</math> segments is defined
-by the change points <!-- l. 34 --><math display="inline"><mrow>0 = <msub><mrow>τ</mrow><mrow>0</mrow></msub> &lt; <msub><mrow>τ</mrow><mrow>1</mrow></msub> &lt; ⋯ &lt; <msub><mrow>τ</mrow><mrow>c−1</mrow></msub> &lt; <msub><mrow>τ</mrow><mrow>c</mrow></msub> = T</mrow></math>;
-segment <!-- l. 34 --><math display="inline">k</math> holds
-the samples <!-- l. 34 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub></math>,
-<!-- l. 34 --><math display="inline"><mrow><msub><mrow>τ</mrow><mrow>k−1</mrow></msub> ≤t &lt; <msub><mrow>τ</mrow><mrow>k</mrow></msub></mrow></math>.
+series of length <!-- l. 34 --><math display="inline"><mi>T</mi></math> into
+<!-- l. 34 --><math display="inline"><mi>c</mi></math> segments is defined
+by the change points <!-- l. 34 --><math display="inline"><mrow><mn>0</mn><mo>=</mo><msub><mrow><mi>τ</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>&lt;</mo><msub><mrow><mi>τ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>&lt;</mo><mo>⋯</mo><mo>&lt;</mo><msub><mrow><mi>τ</mi></mrow><mrow><mi>c</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>&lt;</mo><msub><mrow><mi>τ</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>=</mo><mi>T</mi></mrow></math>;
+segment <!-- l. 34 --><math display="inline"><mi>k</mi></math> holds
+the samples <!-- l. 34 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math>,
+<!-- l. 34 --><math display="inline"><mrow><msub><mrow><mi>τ</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≤</mo><mi>t</mi><mo>&lt;</mo><msub><mrow><mi>τ</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>.
 Change points are thus the first samples of new segments, and the boundaries
-<!-- l. 34 --><math display="inline">0</math> and
-<!-- l. 34 --><math display="inline">T</math> are
+<!-- l. 34 --><math display="inline"><mn>0</mn></math> and
+<!-- l. 34 --><math display="inline"><mi>T</mi></math> are
 never listed. Most segmentation methods solve, exactly or approximately, the
 problem </p><table class="equation"><tr><td>
 <!-- l. 35 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-17001r1"></mstyle><!-- endlabel --><munder class="msub"><mrow>min </mrow><mrow>c,<mspace class="thickpace" width="0.28em"></mspace><msub><mrow>τ</mrow><mrow>1</mrow></msub>&lt;⋯&lt;<msub><mrow>τ</mrow><mrow>c−1</mrow></msub></mrow></munder><mspace class="thickpace" width="0.28em"></mspace><munderover accent="false" accentunder="false"><mrow> ∑
-   </mrow><mrow>k=1</mrow><mrow>c</mrow></munderover>ℓ(<msub><mrow>τ</mrow><mrow>
-k−1</mrow></msub>,<msub><mrow>τ</mrow><mrow>k</mrow></msub>)<mspace class="thickpace" width="0.28em"></mspace> + <mspace class="thickpace" width="0.28em"></mspace>β<mspace class="thinspace" width="0.17em"></mspace>(c −1),
-</mrow></math></td><td class="eq-no">(2.1)</td></tr></table>
-<!-- l. 37 --><p class="noindent">where the cost <!-- l. 38 --><math display="inline">ℓ(a,b)</math>
+<mstyle class="label" id="x4-17001r1"></mstyle><!-- endlabel --><munder class="msub"><mrow><mi>min</mi></mrow><mrow><mi>c</mi><mo>,</mo><mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mi>τ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>&lt;</mo><mo>⋯</mo><mo>&lt;</mo><msub><mrow><mi>τ</mi></mrow><mrow><mi>c</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></munder><mspace class="thickpace" width="0.28em"></mspace><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>c</mi></mrow></munderover><mi>ℓ</mi><mo>(</mo><msub><mrow><mi>τ</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>τ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo><mspace class="thickpace" width="0.28em"></mspace><mo>+</mo><mspace class="thickpace" width="0.28em"></mspace><mi>β</mi><mspace class="thinspace" width="0.17em"></mspace><mo>(</mo><mi>c</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(2.1)</td></tr></table>
+<!-- l. 37 --><p class="noindent">where the cost <!-- l. 38 --><math display="inline"><mi>ℓ</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>
 measures the inhomogeneity of the segment
-<!-- l. 38 --><math display="inline">[a,b)</math> and the
-penalty <!-- l. 38 --><math display="inline">β</math>
+<!-- l. 38 --><math display="inline"><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> and the
+penalty <!-- l. 38 --><math display="inline"><mi>β</mi></math>
 prevents the trivial solution of one segment per sample [<a id="x4-17002"></a><a id="page.31"></a><a href="#X0-truong2020review">36</a>]. With a fixed number of
 segments the penalty is dropped. Three ingredients define a method: the <span class="ec-lmri-10x-x-109">cost</span>, which
 decides what kind of change is detected (levels, variances, correlations, dynamics,
@@ -170,8 +167,8 @@ by dynamic programming, or greedily by merging or splitting); and the <span clas
                                                                      
 
                                                                      
-of <!-- l. 38 --><math display="inline">c</math> or
-<!-- l. 38 --><math display="inline">β</math>
+of <!-- l. 38 --><math display="inline"><mi>c</mi></math> or
+<!-- l. 38 --><math display="inline"><mi>β</mi></math>
 (fig. <a href="#a-segmentation-and-the-three-ingredients-of-a-segmentation-method">2.1</a>). Chapter <a href="04-cost-based-segmentation.html#costbased-segmentation">4</a> discusses all three; chapter <a href="05-latent-variable-segmentation.html#latentvariable-segmentation">5</a> contributes costs based on
 latent-variable models; chapter <a href="06-probabilistic-profile-based-and-state.html#probabilistic-profilebased-and-state-segmentation">6</a> adds methods that do not fit the form (<a href="#x4-17001r1">2.1<!-- tex4ht:ref: eq:found:objective  --></a>),
 such as Bayesian on-line detection and state models.
@@ -180,8 +177,8 @@ such as Bayesian on-line detection and state models.
 <!-- l. 41 --><p class="noindent" id="a-segmentation-and-the-three-ingredients-of-a-segmentation-method"><img alt="Figure 2.1" src="main_web3x.svg"/>
 <a id="x4-17003r1"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1. </span></span><span class="content"><span class="ec-lmr-10">A segmentation into </span><!-- l. 53 --><math display="inline">c = 3</math>
-<span class="ec-lmr-10">segments by the change points </span><!-- l. 53 --><math display="inline"><mrow><msub><mrow>τ</mrow><mrow>1</mrow></msub>,<msub><mrow>τ</mrow><mrow>2</mrow></msub></mrow></math><span class="ec-lmr-10">,
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1. </span></span><span class="content"><span class="ec-lmr-10">A segmentation into </span><!-- l. 53 --><math display="inline"><mi>c</mi><mo>=</mo><mn>3</mn></math>
+<span class="ec-lmr-10">segments by the change points </span><!-- l. 53 --><math display="inline"><mrow><msub><mrow><mi>τ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>τ</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math><span class="ec-lmr-10">,
 and the three ingredients that define a segmentation method: the segment cost,
 the search strategy and the rule that selects the number of segments.</span>
 </span></figcaption><!-- tex4ht:label?: x4-17003r1  -->
@@ -198,25 +195,24 @@ Its methods convert between representations: <span class="ec-lmtt-10x-x-109">seg
    
 </p>
 <h3 class="sectionHead" id="warping-paths"><span class="titlemark">2.3   </span> <a id="x4-190002.3"></a>Warping paths</h3>
-<!-- l. 61 --><p class="noindent">Two series <!-- l. 61 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle> ∈<msup><mrow>ℝ</mrow><mrow><msub><mrow>T</mrow><mrow>x</mrow></msub>×n</mrow></msup></mrow></math>
-and <!-- l. 61 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle> ∈<msup><mrow>ℝ</mrow><mrow><msub><mrow>T</mrow><mrow>y</mrow></msub>×n</mrow></msup></mrow></math> are
+<!-- l. 61 --><p class="noindent">Two series <!-- l. 61 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><msub><mrow><mi>T</mi></mrow><mrow><mi>x</mi></mrow></msub><mo>×</mo><mi>n</mi></mrow></msup></mrow></math>
+and <!-- l. 61 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><msub><mrow><mi>T</mi></mrow><mrow><mi>y</mi></mrow></msub><mo>×</mo><mi>n</mi></mrow></msup></mrow></math> are
 compared under time distortions by aligning their samples. A <span class="ec-lmri-10x-x-109">warping path </span>is a sequence
-of index pairs <!-- l. 61 --><math display="inline"><mrow>π = ((<msub><mrow>i</mrow><mrow>1</mrow></msub>,<msub><mrow>j</mrow><mrow>1</mrow></msub>),…,(<msub><mrow>i</mrow><mrow>K</mrow></msub>,<msub><mrow>j</mrow><mrow>K</mrow></msub>))</mrow></math>
-with <!-- l. 61 --><math display="inline"><mrow>(<msub><mrow>i</mrow><mrow>1</mrow></msub>,<msub><mrow>j</mrow><mrow>1</mrow></msub>) = (1,1)</mrow></math>,
-<!-- l. 61 --><math display="inline"><mrow>(<msub><mrow>i</mrow><mrow>K</mrow></msub>,<msub><mrow>j</mrow><mrow>K</mrow></msub>) = (<msub><mrow>T</mrow><mrow>x</mrow></msub>,<msub><mrow>T</mrow><mrow>y</mrow></msub>)</mrow></math> (boundary
-condition) and steps <!-- l. 61 --><math display="inline"><mrow>(<msub><mrow>i</mrow><mrow>k+1</mrow></msub> −<msub><mrow>i</mrow><mrow>k</mrow></msub>,<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>j</mrow><mrow>k+1</mrow></msub> −<msub><mrow>j</mrow><mrow>k</mrow></msub>) ∈{(1,0),(0,1),(1,1)}</mrow></math>
+of index pairs <!-- l. 61 --><math display="inline"><mrow><mi>π</mi><mo>=</mo><mo>(</mo><mo>(</mo><msub><mrow><mi>i</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>j</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>)</mo><mo>,</mo><mo>…</mo><mo>,</mo><mo>(</mo><msub><mrow><mi>i</mi></mrow><mrow><mi>K</mi></mrow></msub><mo>,</mo><msub><mrow><mi>j</mi></mrow><mrow><mi>K</mi></mrow></msub><mo>)</mo><mo>)</mo></mrow></math>
+with <!-- l. 61 --><math display="inline"><mrow><mo>(</mo><msub><mrow><mi>i</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mi>j</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>)</mo><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo></mrow></math>,
+<!-- l. 61 --><math display="inline"><mrow><mo>(</mo><msub><mrow><mi>i</mi></mrow><mrow><mi>K</mi></mrow></msub><mo>,</mo><msub><mrow><mi>j</mi></mrow><mrow><mi>K</mi></mrow></msub><mo>)</mo><mo>=</mo><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>x</mi></mrow></msub><mo>,</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>y</mi></mrow></msub><mo>)</mo></mrow></math> (boundary
+condition) and steps <!-- l. 61 --><math display="inline"><mrow><mo>(</mo><msub><mrow><mi>i</mi></mrow><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mrow><mi>i</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>,</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>j</mi></mrow><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mrow><mi>j</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo><mo>∈</mo><mo>{</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo><mo>,</mo><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo><mo>,</mo><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo><mo>}</mo></mrow></math>
 (continuity and monotonicity). With the local cost matrix
 <!-- l. 61 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></math>,
-<!-- l. 61 --><math display="inline"><mrow><msub><mrow>c</mrow><mrow>ij</mrow></msub> = ∥<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>i</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>j</mrow></msub><msup><mrow>∥</mrow><mrow>2</mrow></msup></mrow></math>,
+<!-- l. 61 --><math display="inline"><mrow><msub><mrow><mi>c</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>=</mo><mo>∥</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>j</mi></mrow></msub><msup><mrow><mo>∥</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>,
 dynamic time warping (DTW) finds the path of minimal total cost by the
 recursion </p><table class="equation"><tr><td>
 <!-- l. 62 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-19001r2"></mstyle><!-- endlabel -->D(i,j) = <msub><mrow>c</mrow><mrow>ij</mrow></msub> + min{D(i −1,j),<mspace class="thickpace" width="0.28em"></mspace>D(i,j −1),<mspace class="thickpace" width="0.28em"></mspace>D(i −1,j −1)},
-</mrow></math></td><td class="eq-no">(2.2)</td></tr></table>
-<!-- l. 64 --><p class="noindent">with <!-- l. 65 --><math display="inline">D(0,0) = 0</math>
+<mstyle class="label" id="x4-19001r2"></mstyle><!-- endlabel --><mi>D</mi><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo><mo>=</mo><msub><mrow><mi>c</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>+</mo><mi>min</mi><mo>{</mo><mi>D</mi><mo>(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>)</mo><mo>,</mo><mspace class="thickpace" width="0.28em"></mspace><mi>D</mi><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>,</mo><mspace class="thickpace" width="0.28em"></mspace><mi>D</mi><mo>(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>}</mo><mo>,</mo></mrow></math></td><td class="eq-no">(2.2)</td></tr></table>
+<!-- l. 64 --><p class="noindent">with <!-- l. 65 --><math display="inline"><mi>D</mi><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></math>
 and infinite values outside the matrix; the distance is
-<!-- l. 65 --><math display="inline"><mrow>DTW<!-- nolimits -->(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>) = D(<msub><mrow>T</mrow><mrow>x</mrow></msub>,<msub><mrow>T</mrow><mrow>y</mrow></msub>)</mrow></math>, computed
-in <!-- l. 65 --><math display="inline"><mrow>O(<msub><mrow>T</mrow><mrow>x</mrow></msub><msub><mrow>T</mrow><mrow>y</mrow></msub>)</mrow></math>
+<!-- l. 65 --><math display="inline"><mrow><mi>DTW</mi><!-- nolimits --><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle><mo>)</mo><mo>=</mo><mi>D</mi><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>x</mi></mrow></msub><mo>,</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>y</mi></mrow></msub><mo>)</mo></mrow></math>, computed
+in <!-- l. 65 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>x</mi></mrow></msub><msub><mrow><mi>T</mi></mrow><mrow><mi>y</mi></mrow></msub><mo>)</mo></mrow></math>
 time [<a id="x4-19002"></a><a id="page.36"></a><a href="#X0-sakoe1978">40</a>]. Figure <a href="#dynamic-time-warping">2.2</a> shows the cost matrix, the path and the alignment it
 induces. A global constraint restricts the path to a band around the diagonal
 [<a href="#X0-sakoe1978">40</a>, <a id="x4-19003"></a><a href="#X0-itakura1975">41</a>]; other step patterns, penalties, soft minima and costs between
@@ -229,64 +225,57 @@ and <a href="08-correlation-based-and-segment-level.html#correlationbased-and-s
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.2.  </span></span><span class="content"><span class="ec-lmr-10">Dynamic  time  warping.  Left:  the  local  cost  matrix  (darker  =
 larger cost), the optimal warping path and a Sakoe–Chiba window of half-width</span>
-<!-- l. 88 --><math display="inline">w</math><span class="ec-lmr-10">.
+<!-- l. 88 --><math display="inline"><mi>w</mi></math><span class="ec-lmr-10">.
 Right: the alignment of the samples induced by the path; the peaks and the dips
 are matched although they occur at different times.</span>
 </span></figcaption><!-- tex4ht:label?: x4-19004r2  -->
 </figure>
 <h3 class="sectionHead" id="pca-models-and-their-statistics"><span class="titlemark">2.4   </span> <a id="x4-200002.4"></a>PCA models and their statistics</h3>
 <!-- l. 94 --><p class="noindent">PCA describes the correlation structure of a set of samples. For standardized samples
-<!-- l. 94 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub></math> with covariance
-matrix <!-- l. 94 --><math display="inline"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Λ</mi></mstyle></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math>,
-the first <!-- l. 94 --><math display="inline">p</math>
-eigenvectors <!-- l. 94 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow>p</mrow></msub></math>
+<!-- l. 94 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math> with covariance
+matrix <!-- l. 94 --><math display="inline"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Λ</mi></mstyle></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math>,
+the first <!-- l. 94 --><math display="inline"><mi>p</mi></math>
+eigenvectors <!-- l. 94 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow><mi>p</mi></mrow></msub></math>
 span the subspace of the largest variance. The projection
-<!-- l. 94 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>t</mrow></msub> =<msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow>p</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub></mrow></math> gives the
-scores and <!-- l. 94 --><math display="inline"><mrow><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow>t</mrow></msub> =<msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow>p</mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>t</mrow></msub></mrow></math>
+<!-- l. 94 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></mrow></math> gives the
+scores and <!-- l. 94 --><math display="inline"><mrow><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow><mi>p</mi></mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></mrow></math>
 the reconstruction. Two statistics measure how well a sample fits the model:
 </p><table class="equation"><tr><td>
 <!-- l. 95 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-20001r3"></mstyle><!-- endlabel -->T<msub><mrow>2</mrow><mrow>
-t</mrow></msub> =<msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>t</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msubsup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Λ</mi></mstyle></mstyle></mrow><mrow>
-p</mrow><mrow>−1</mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>
-t</mrow></msub>,<mspace class="qquad" width="2em"></mspace><msub><mrow>Q</mrow><mrow>t</mrow></msub> = ∥<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub> −<msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow>t</mrow></msub><msup><mrow>∥</mrow><mrow>2</mrow></msup> =<msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>
-t</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow>
-p</mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow>p</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup>)<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>
-t</mrow></msub>.
-</mrow></math></td><td class="eq-no">(2.3)</td></tr></table>
-<!-- l. 97 --><p class="noindent">The Hotelling statistic <!-- l. 98 --><math display="inline"><mrow>T<msub><mrow>2</mrow><mrow>t</mrow></msub></mrow></math>
+<mstyle class="label" id="x4-20001r3"></mstyle><!-- endlabel --><mi>T</mi><msub><mrow><mn>2</mn></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>t</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msubsup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Λ</mi></mstyle></mstyle></mrow><mrow><mi>p</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>Q</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mo>∥</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>−</mo><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>t</mi></mrow></msub><msup><mrow><mo>∥</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow><mi>p</mi></mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><mo>)</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>.</mo></mrow></math></td><td class="eq-no">(2.3)</td></tr></table>
+<!-- l. 97 --><p class="noindent">The Hotelling statistic <!-- l. 98 --><math display="inline"><mrow><mi>T</mi><msub><mrow><mn>2</mn></mrow><mrow><mi>t</mi></mrow></msub></mrow></math>
 is the Mahalanobis distance of the sample inside the model subspace; the
-<!-- l. 98 --><math display="inline">Q</math>
+<!-- l. 98 --><math display="inline"><mi>Q</mi></math>
 statistic, or squared prediction error, is its distance from the
 subspace (fig. <a href="#the-t-and-q-statistics-of-a-pca-model">2.3</a>). In multivariate statistical process control,
-<!-- l. 98 --><math display="inline">T2</math>
+<!-- l. 98 --><math display="inline"><mi>T</mi><mn>2</mn></math>
 detects unusual operation within the normal correlation structure,
-<!-- l. 98 --><math display="inline">Q</math>
+<!-- l. 98 --><math display="inline"><mi>Q</mi></math>
 a broken correlation structure [<a id="x4-20002"></a><a id="page.39"></a><a href="#X0-jackson1991">22</a>, <a id="x4-20003"></a><a href="#X0-kourti2005">23</a>]. The control limit of
-<!-- l. 98 --><math display="inline">T2</math> follows from an
-<!-- l. 98 --><math display="inline">F</math> distribution
-and that of <!-- l. 98 --><math display="inline">Q</math>
+<!-- l. 98 --><math display="inline"><mi>T</mi><mn>2</mn></math> follows from an
+<!-- l. 98 --><math display="inline"><mi>F</mi></math> distribution
+and that of <!-- l. 98 --><math display="inline"><mi>Q</mi></math>
                                                                      
 
                                                                      
 from the approximation of Jackson and Mudholkar [<a id="x4-20004"></a><a href="#X0-jackson1979">42</a>]; <span class="ec-lmtt-10x-x-109">PCAModel.control_limits</span>
 computes both. Figure <a href="#t-and-q-statistics-of-a-reference-model">2.4</a> shows the statistics of a model fitted on the first
 regime of a series whose correlation structure changes in the middle:
-<!-- l. 98 --><math display="inline">Q</math>
+<!-- l. 98 --><math display="inline"><mi>Q</mi></math>
 exceeds its limit for most samples after the change.
 </p>
 <figure class="figure">
 <!-- l. 101 --><p class="noindent" id="the-t-and-q-statistics-of-a-pca-model"><img alt="Figure 2.3" src="main_web5x.svg"/> <a id="x4-20005r3"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.3.       </span></span><span class="content"><span class="ec-lmr-10">The       two       statistics       of       a       PCA       model.</span>
-<!-- l. 111 --><math display="inline"><mrow>T<msub><mrow>2</mrow><mrow>t</mrow></msub></mrow></math>
+<!-- l. 111 --><math display="inline"><mrow><mi>T</mi><msub><mrow><mn>2</mn></mrow><mrow><mi>t</mi></mrow></msub></mrow></math>
 <span class="ec-lmr-10">measures          the          position          of          the          projection          of</span>
-<!-- l. 111 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub></math>
+<!-- l. 111 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math>
 <span class="ec-lmr-10">inside  the  model  subspace  (scaled  by  the  variances  of  the  components),</span>
-<!-- l. 111 --><math display="inline"><msub><mrow>Q</mrow><mrow>t</mrow></msub></math>
+<!-- l. 111 --><math display="inline"><msub><mrow><mi>Q</mi></mrow><mrow><mi>t</mi></mrow></msub></math>
 <span class="ec-lmr-10">the       squared       distance       from       the       subspace.       A       change
 of        the        correlation        structure        shows        up        mainly        in</span>
-<!-- l. 111 --><math display="inline">Q</math><span class="ec-lmr-10">.</span>
+<!-- l. 111 --><math display="inline"><mi>Q</mi></math><span class="ec-lmr-10">.</span>
 </span></figcaption><!-- tex4ht:label?: x4-20005r3  -->
 </figure>
 <!-- l. 115 --><pre class="lstinputlisting" id="listing-3"><span class="label"><a id="x4-20006r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= PCAModel(n_components=1).fit(X[:300])</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">first regime as reference</span> 
@@ -301,42 +290,36 @@ of        the        correlation        structure        shows        up        
 <!-- l. 117 --><p class="noindent" id="t-and-q-statistics-of-a-reference-model"><img alt="Figure 2.4" class="exfig" src="figures/01_basics/plot_03_pca_models_1.png"/> <a id="x4-20015r4"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.4.                                                                           </span></span><span class="content"><span class="ec-lmr-10">The</span>
-<!-- l. 117 --><math display="inline">T2</math>
+<!-- l. 117 --><math display="inline"><mi>T</mi><mn>2</mn></math>
 <span class="ec-lmr-10">and</span>
-<!-- l. 117 --><math display="inline">Q</math>
+<!-- l. 117 --><math display="inline"><mi>Q</mi></math>
 <span class="ec-lmr-10">statistics   of   a   PCA   model   fitted   on   the   first   300   samples,   with   their
 99 %   control   limits.   The   correlation   structure   changes   at   sample   300;</span>
-<!-- l. 117 --><math display="inline">Q</math>
+<!-- l. 117 --><math display="inline"><mi>Q</mi></math>
 <span class="ec-lmr-10">exceeds     its     limit     for     most     of     the     later     samples,     while</span>
-<!-- l. 117 --><math display="inline">T2</math>
+<!-- l. 117 --><math display="inline"><mi>T</mi><mn>2</mn></math>
 <span class="ec-lmr-10">hardly reacts. Produced by </span><span class="ec-lmtt-10">examples/01_basics/plot_03_pca_models.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x4-20015r4  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/01_basics/plot_03_pca_models.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_03_pca_models.html" target="_blank" rel="noopener">Example <code>plot_03_pca_models.py</code> in the gallery</a></p></figure>
 <!-- l. 119 --><p class="noindent"><span class="paragraphHead" id="comparing-pca-models"> <a id="x4-21000"></a><span class="ec-lmbx-10x-x-109">Comparing PCA models.</span></span>
-   Two models with loadings <!-- l. 119 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow>p</mrow></msub></math>
-and <!-- l. 119 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐕</mtext></mstyle></mrow><mrow>p</mrow></msub></math>
+   Two models with loadings <!-- l. 119 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow><mi>p</mi></mrow></msub></math>
+and <!-- l. 119 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐕</mtext></mstyle></mrow><mrow><mi>p</mi></mrow></msub></math>
 are compared by the Krzanowski similarity factor [<a id="x4-21001"></a><a id="page.46"></a><a href="#X0-krzanowski1979">21</a>] </p><table class="equation"><tr><td>
 <!-- l. 120 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-21002r4"></mstyle><!-- endlabel -->s<mstyle mathvariant="normal"><mtext mathvariant="normal">PCA</mtext></mstyle>(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow>p</mrow></msub>,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐕</mtext></mstyle></mrow><mrow>p</mrow></msub>) = <mfrac><mrow>1</mrow>
-<mrow>p</mrow></mfrac>tr<!-- nolimits --><mspace class="negthinspace" width="-0.17em"></mspace> <mrow><mo fence="true" form="prefix">(</mo><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow>p</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐕</mtext></mstyle></mrow><mrow>
-p</mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐕</mtext></mstyle></mrow><mrow>p</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow>
-p</mrow></msub></mrow><mo fence="true" form="postfix">)</mo></mrow> = <mfrac><mrow>1</mrow>
-<mrow>p</mrow></mfrac><munderover accent="false" accentunder="false"><mrow>∑
-  </mrow><mrow>i=1</mrow><mrow>p</mrow></munderover><munderover accent="false" accentunder="false"><mrow> ∑</mrow><mrow>
-j=1</mrow><mrow>p</mrow></munderover><msup><mrow> <mi class="loglike">cos</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msup><msub><mrow>𝜃</mrow><mrow>
-ij</mrow></msub>,
-</mrow></math></td><td class="eq-no">(2.4)</td></tr></table>
-<!-- l. 122 --><p class="noindent">where <!-- l. 123 --><math display="inline"><msub><mrow>𝜃</mrow><mrow>ij</mrow></msub></math>
+<mstyle class="label" id="x4-21002r4"></mstyle><!-- endlabel --><mi>s</mi><mstyle mathvariant="normal"><mtext mathvariant="normal">PCA</mtext></mstyle><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow><mi>p</mi></mrow></msub><mo>,</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐕</mtext></mstyle></mrow><mrow><mi>p</mi></mrow></msub><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>p</mi></mrow></mfrac><mi>tr</mi><!-- nolimits --><mspace class="negthinspace" width="-0.17em"></mspace> <mrow><mo fence="true" form="prefix">(</mo><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐕</mtext></mstyle></mrow><mrow><mi>p</mi></mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐕</mtext></mstyle></mrow><mrow><mi>p</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐔</mtext></mstyle></mrow><mrow><mi>p</mi></mrow></msub></mrow><mo fence="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>p</mi></mrow></mfrac><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></munderover><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></munderover><msup><mrow> <mi class="loglike">cos</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msup><msub><mrow><mi>𝜃</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>,</mo></mrow></math></td><td class="eq-no">(2.4)</td></tr></table>
+<!-- l. 122 --><p class="noindent">where <!-- l. 123 --><math display="inline"><msub><mrow><mi>𝜃</mi></mrow><mrow><mi>ij</mi></mrow></msub></math>
 are the angles between the loading vectors;
-<!-- l. 123 --><math display="inline"><mrow>s<mstyle mathvariant="normal"><mtext mathvariant="normal">PCA</mtext></mstyle> = 1</mrow></math> for identical
-subspaces and <!-- l. 123 --><math display="inline">0</math>
+<!-- l. 123 --><math display="inline"><mrow><mi>s</mi><mstyle mathvariant="normal"><mtext mathvariant="normal">PCA</mtext></mstyle><mo>=</mo><mn>1</mn></mrow></math> for identical
+subspaces and <!-- l. 123 --><math display="inline"><mn>0</mn></math>
 for orthogonal ones. Variants weight the angles by the eigenvalues (the
-<!-- l. 123 --><math display="inline">λ</math>-similarity
+<!-- l. 123 --><math display="inline"><mi>λ</mi></math>-similarity
 of Johannesmeyer, Singhal and Seborg [<a id="x4-21003"></a><a href="#X0-singhal2002matching">43</a>, <a id="x4-21004"></a><a href="#X0-johannesmeyer2002">44</a>]), use the eigenvalue-weighted
 Eros measure of Yang and Shahabi [<a id="x4-21005"></a><a href="#X0-yang2004eros">45</a>], or turn the principal angles into
 the Grassmann and chordal distances. The package implements all of
 them (<span class="ec-lmtt-10x-x-109">krzanowski_similarity</span>, <span class="ec-lmtt-10x-x-109">lambda_similarity</span>, <span class="ec-lmtt-10x-x-109">eros_similarity</span>,
 <span class="ec-lmtt-10x-x-109">grassmann_distance</span>, <span class="ec-lmtt-10x-x-109">chordal_distance</span>); the dissimilarity
-<!-- l. 123 --><math display="inline"><mrow>1 −s<mstyle mathvariant="normal"><mtext mathvariant="normal">PCA</mtext></mstyle></mrow></math> is the
+<!-- l. 123 --><math display="inline"><mrow><mn>1</mn><mo>−</mo><mi>s</mi><mstyle mathvariant="normal"><mtext mathvariant="normal">PCA</mtext></mstyle></mrow></math> is the
 local cost of correlation-based warping (chapter <a href="08-correlation-based-and-segment-level.html#correlationbased-and-segmentlevel-warping">8</a>).
 </p>
 <!-- l. 125 --><pre class="lstinputlisting" id="listing-4"><span class="label"><a id="x4-21006r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">m1</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m2 = PCAModel(1).fit(X[:300]), PCAModel(1).fit(X[300:])</span> 
@@ -352,13 +335,13 @@ local cost of correlation-based warping (chapter <a href="08-correlation-based-
    </pre>
 <div class="box summarybox">
 <!-- l. 127 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: PCA models</span>
-</p><!-- l. 128 --><p class="indent">   A PCA model with <!-- l. 128 --><math display="inline">p</math>
+</p><!-- l. 128 --><p class="indent">   A PCA model with <!-- l. 128 --><math display="inline"><mi>p</mi></math>
 components describes the correlation structure of a
 set of samples by a subspace. The Hotelling statistic
-<!-- l. 128 --><math display="inline"><mrow>T<msub><mrow>2</mrow><mrow>t</mrow></msub></mrow></math> measures variation
-inside the subspace, the <!-- l. 128 --><math display="inline">Q</math>
+<!-- l. 128 --><math display="inline"><mrow><mi>T</mi><msub><mrow><mn>2</mn></mrow><mrow><mi>t</mi></mrow></msub></mrow></math> measures variation
+inside the subspace, the <!-- l. 128 --><math display="inline"><mi>Q</mi></math>
 statistic the squared distance from it; their control limits come from the
-<!-- l. 128 --><math display="inline">F</math>
+<!-- l. 128 --><math display="inline"><mi>F</mi></math>
 distribution and the Jackson–Mudholkar approximation. Two models are
 compared by the Krzanowski similarity, the mean squared cosine of the angles
 between their loadings. In <span class="ec-lmtt-10x-x-109">mvtsa</span>: <span class="ec-lmtt-10x-x-109">PCAModel</span>, <span class="ec-lmtt-10x-x-109">PPCAModel</span>, <span class="ec-lmtt-10x-x-109">RecursivePCA</span>,
@@ -379,13 +362,12 @@ trends.
 </p>
 <!-- l. 135 --><p class="noindent"><span class="paragraphHead" id="lag-matrices"> <a id="x4-23000"></a><span class="ec-lmbx-10x-x-109">Lag matrices.</span></span>
    Dynamic relations among variables become static relations among lagged variables. The
-lag matrix with <!-- l. 135 --><math display="inline">L</math>
+lag matrix with <!-- l. 135 --><math display="inline"><mi>L</mi></math>
 lags, </p><table class="equation"><tr><td>
 <!-- l. 136 --><math class="equation" display="block">
-<mstyle class="label" id="x4-23001r5"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow>L</mrow></msub> =  <mrow><mo fence="true" form="prefix">[</mo><mrow><mtable align="axis" class="array" columnlines="none none none none none none none none none" displaystyle="true" equalcolumns="false" equalrows="false" rowlines="none" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>L+1</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> </mtd><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>L</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> </mtd><mtd class="array-td" columnalign="center">  ⋯ </mtd><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>1</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> </mtd>
-</mtr> <mtr class="array-row"><mtd class="array-td" columnalign="center">      ⋮    </mtd><mtd class="array-td" columnalign="center">    ⋮    </mtd><mtd class="array-td" columnalign="center"> </mtd><mtd class="array-td" columnalign="center">    ⋮    </mtd>
-</mtr> <mtr class="array-row"><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>T </mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> </mtd><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>T−1</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> </mtd><mtd class="array-td" columnalign="center">  ⋯ </mtd><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>T−L</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> </mtd></mtr> <!-- *\c@MaxMatrixCols c --></mtable> </mrow><mo fence="true" form="postfix">]</mo></mrow>  ∈<msup><mrow>ℝ</mrow><mrow>(T−L)×n(L+1)</mrow></msup>,
-</math></td><td class="eq-no">(2.5)</td></tr></table>
+<mstyle class="label" id="x4-23001r5"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mi>L</mi></mrow></msub><mo>=</mo><mrow><mo fence="true" form="prefix">[</mo><mrow><mtable align="axis" class="array" columnlines="none none none none none none none none none" displaystyle="true" equalcolumns="false" equalrows="false" rowlines="none" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>L</mi><mo>+</mo><mn>1</mn></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> </mtd><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>L</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> </mtd><mtd class="array-td" columnalign="center"><mo>⋯</mo></mtd><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mn>1</mn></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> </mtd>
+</mtr> <mtr class="array-row"><mtd class="array-td" columnalign="center"><mo>⋮</mo></mtd><mtd class="array-td" columnalign="center"><mo>⋮</mo></mtd><mtd class="array-td" columnalign="center"> </mtd><mtd class="array-td" columnalign="center"><mo>⋮</mo></mtd>
+</mtr> <mtr class="array-row"><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>T</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> </mtd><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>T</mi><mo>−</mo><mn>1</mn></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> </mtd><mtd class="array-td" columnalign="center"><mo>⋯</mo></mtd><mtd class="array-td" columnalign="center"><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>T</mi><mo>−</mo><mi>L</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> </mtd></mtr> <!-- *\c@MaxMatrixCols c --></mtable> </mrow><mo fence="true" form="postfix">]</mo></mrow><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><mo>(</mo><mi>T</mi><mo>−</mo><mi>L</mi><mo>)</mo><mo>×</mo><mi>n</mi><mo>(</mo><mi>L</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>,</mo></math></td><td class="eq-no">(2.5)</td></tr></table>
 <!-- l. 138 --><p class="noindent">is the input of dynamic PCA [<a id="x4-23002"></a><a id="page.48"></a><a href="#X0-ku1995dpca">46</a>] (<span class="ec-lmtt-10x-x-109">dynamize</span>); <span class="ec-lmtt-10x-x-109">delay_embedding </span>builds the
 analogous embedding of a univariate series, with the delay and the dimension
 chosen by the mutual information [<a id="x4-23003"></a><a href="#X0-fraser1986ami">47</a>] and the false nearest neighbours [<a id="x4-23004"></a><a href="#X0-kennel1992fnn">48</a>]

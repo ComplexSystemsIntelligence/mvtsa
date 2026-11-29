@@ -66,8 +66,8 @@ book.
 to variables [<a id="x13-100001"></a><a id="page.222"></a><a href="#X0-kourti2005">23</a>]; <span class="ec-lmtt-10x-x-109">boundary_contributions </span>does the same for every change point
 of a segmentation. For each boundary it compares the two adjacent segments (or
 windows around the boundary) by the standardized shift of every variable’s mean,
-<!--l. 17--><math display="inline">|<msub><mrow><mover accent="true"><mrow>x</mrow><mo accent="true">¯</mo></mover></mrow><mrow><mstyle mathvariant="normal">right</mstyle></mrow></msub> −<msub><mrow><mover accent="true"><mrow>x</mrow><mo accent="true">¯</mo></mover></mrow><mrow><mstyle mathvariant="normal">left</mstyle></mrow></msub>|∕s</math>, the change of
-its variance, <!--l. 17--><math display="inline">|<mi class="loglike">log</mi><mo>⁡<!--FUNCTION APPLICATION--></mo><!--nolimits-->(<msubsup><mrow>s</mrow><mrow><mstyle mathvariant="normal">right</mstyle></mrow><mrow>2</mrow></msubsup>∕<msubsup><mrow>s</mrow><mrow><mstyle mathvariant="normal">left</mstyle></mrow><mrow>2</mrow></msubsup>)|</math>,
+<!--l. 17--><math display="inline"><mo>|</mo><msub><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mstyle mathvariant="normal"><mi>right</mi></mstyle></mrow></msub><mo>−</mo><msub><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mstyle mathvariant="normal"><mi>left</mi></mstyle></mrow></msub><mo>|</mo><mo>∕</mo><mi>s</mi></math>, the change of
+its variance, <!--l. 17--><math display="inline"><mo>|</mo><mi class="loglike">log</mi><mo>⁡<!--FUNCTION APPLICATION--></mo><!--nolimits--><mo>(</mo><msubsup><mrow><mi>s</mi></mrow><mrow><mstyle mathvariant="normal"><mi>right</mi></mstyle></mrow><mrow><mn>2</mn></mrow></msubsup><mo>∕</mo><msubsup><mrow><mi>s</mi></mrow><mrow><mstyle mathvariant="normal"><mi>left</mi></mstyle></mrow><mrow><mn>2</mn></mrow></msubsup><mo>)</mo><mo>|</mo></math>,
 and the change of its correlations with the others (the row norm of the difference
 of the correlation matrices); <span class="ec-lmtt-10x-x-109">kind="all" </span>normalizes the three to unit sum and
 adds them. <span class="ec-lmtt-10x-x-109">describe_segments </span>tabulates the statistics of every segment –
@@ -160,7 +160,7 @@ prototypes (fig. <a href="#x13-103006r3">11.3</a>).
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure</span><span class="ec-lmbx-10"> 11.3</span><span class="ec-lmbx-10">. </span></span><span class="content"><span class="ec-lmr-10">Two GunPoint series of the same class [</span><a href="#X0-dau2019ucr"><span class="ec-lmr-10">144</span></a><span class="ec-lmr-10">]: the DTW alignment</span>
 <span class="ec-lmr-10">with  a  10 %  window  (left)  and  the  expected  alignment  of  soft-DTW  with</span>
-<!--l. 39--><math display="inline">γ = 0.05</math>
+<!--l. 39--><math display="inline"><mi>γ</mi><mo>=</mo><mn>0.05</mn></math>
 <span class="ec-lmr-10">(right). Produced by </span><span class="ec-lmtt-10">examples/09_visualization/plot_04_warping_maps.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!--tex4ht:label?: x13-103006r3 -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/09_visualization/plot_04_warping_maps.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/09_visualization/plot_04_warping_maps.html" target="_blank" rel="noopener">Example <code>plot_04_warping_maps.py</code> in the gallery</a></p></figure>
 <div class="box summarybox">

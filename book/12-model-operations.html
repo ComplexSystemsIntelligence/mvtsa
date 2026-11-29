@@ -107,25 +107,23 @@ it is installed.
 (number and names of the variables), missing values and ranges of new
 data before anything else. The <span class="ec-lmtt-10x-x-109">DriftMonitor </span>checks every new batch
 against the reference in several ways: the fractions of samples beyond the
-<!--l. 45--><math display="inline">T2</math> and
-<!--l. 45--><math display="inline">Q</math> limits
+<!--l. 45--><math display="inline"><mi>T</mi><mn>2</mn></math> and
+<!--l. 45--><math display="inline"><mi>Q</mi></math> limits
 of the reference PCA model (expected: the significance level), the Krzanowski
 similarity of the batch PCA model to the reference model, the largest
 per-variable Kolmogorov–Smirnov statistic, the population stability index of
 every variable, </p><table class="equation"><tr><td>
 <!--l. 46--><math class="equation" display="block">
-<mstyle class="label" id="x14-108001r1"></mstyle><!--endlabel--><mstyle mathvariant="normal">PSI</mstyle> =<msub><mrow> ∑
-   </mrow><mrow>b</mrow></msub>(<msub><mrow>q</mrow><mrow>b</mrow></msub> −<msub><mrow>p</mrow><mrow>b</mrow></msub>)<mi class="loglike">log</mi><mo>⁡<!--FUNCTION APPLICATION--></mo><!--nolimits--> <mfrac><mrow><msub><mrow>q</mrow><mrow>b</mrow></msub></mrow>
-<mrow><msub><mrow>p</mrow><mrow>b</mrow></msub></mrow></mfrac>,
-</math></td><td class="eq-no">(12.1)</td></tr></table>
-<!--l. 48--><p class="noindent">with <!--l. 49--><math display="inline"><msub><mrow>p</mrow><mrow>b</mrow></msub></math> and
-<!--l. 49--><math display="inline"><msub><mrow>q</mrow><mrow>b</mrow></msub></math> the reference and
-current shares of bin <!--l. 49--><math display="inline">b</math>,
+<mstyle class="label" id="x14-108001r1"></mstyle><!--endlabel--><mstyle mathvariant="normal"><mi>PSI</mi></mstyle><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>b</mi></mrow></msub><mo>(</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>b</mi></mrow></msub><mo>−</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>b</mi></mrow></msub><mo>)</mo><mi class="loglike">log</mi><mo>⁡<!--FUNCTION APPLICATION--></mo><!--nolimits--> <mfrac><mrow><msub><mrow><mi>q</mi></mrow><mrow><mi>b</mi></mrow></msub></mrow>
+<mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>b</mi></mrow></msub></mrow></mfrac><mo>,</mo></math></td><td class="eq-no">(12.1)</td></tr></table>
+<!--l. 48--><p class="noindent">with <!--l. 49--><math display="inline"><msub><mrow><mi>p</mi></mrow><mrow><mi>b</mi></mrow></msub></math> and
+<!--l. 49--><math display="inline"><msub><mrow><mi>q</mi></mrow><mrow><mi>b</mi></mrow></msub></math> the reference and
+current shares of bin <!--l. 49--><math display="inline"><mi>b</mi></math>,
 and optionally the distribution of segment durations under a segmenter. An alert
 is raised when an exceedance rate is several times the significance level, the
 similarity falls below a threshold or a PSI exceeds 0.25. In fig. <a href="#x14-108014r2">12.2</a> the
 correlation structure of the process changes after the reference period; the
-<!--l. 49--><math display="inline">Q</math>
+<!--l. 49--><math display="inline"><mi>Q</mi></math>
 exceedance and the similarity react in the first batch after the change.
                                                                      
 
@@ -147,7 +145,7 @@ exceedance and the similarity react in the first batch after the change.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure</span><span class="ec-lmbx-10"> 12.2</span><span class="ec-lmbx-10">. </span></span><span class="content"><span class="ec-lmr-10">Batch-wise drift monitoring: Krzanowski similarity of every batch</span>
 <span class="ec-lmr-10">model     to     the     reference     model     (circles)     and     the     rate     of</span>
-<!--l. 53--><math display="inline">Q</math>
+<!--l. 53--><math display="inline"><mi>Q</mi></math>
 <span class="ec-lmr-10">exceedances (squares); the true changes of the correlation structure are dashed.</span>
 <span class="ec-lmr-10">Produced by </span><span class="ec-lmtt-10">examples/10_mlops/plot_02_drift_monitoring.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!--tex4ht:label?: x14-108014r2 -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/10_mlops/plot_02_drift_monitoring.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/10_mlops/plot_02_drift_monitoring.html" target="_blank" rel="noopener">Example <code>plot_02_drift_monitoring.py</code> in the gallery</a></p></figure>
@@ -178,7 +176,7 @@ jobs.
 regimes and labels new data; model files carry versions, data fingerprints and
 integrity hashes; the registry manages versions and stages; the tracker records
 experiments locally and in MLflow; data contracts and the drift monitor –
-<!--l. 62--><math display="inline">T2</math>/<!--l. 62--><math display="inline">Q</math>
+<!--l. 62--><math display="inline"><mi>T</mi><mn>2</mn></math>/<!--l. 62--><math display="inline"><mi>Q</mi></math>
 exceedances, PCA similarity, KS, PSI, segment durations – tell when a
 model is no longer valid; model cards document it. In <span class="ec-lmtt-10x-x-109">mvtsa</span>: <span class="ec-lmtt-10x-x-109">to_config</span>,
 <span class="ec-lmtt-10x-x-109">from_config</span>, <span class="ec-lmtt-10x-x-109">AnalysisPipeline</span>, <span class="ec-lmtt-10x-x-109">save_model</span>, <span class="ec-lmtt-10x-x-109">load_model</span>, <span class="ec-lmtt-10x-x-109">ModelRegistry</span>,

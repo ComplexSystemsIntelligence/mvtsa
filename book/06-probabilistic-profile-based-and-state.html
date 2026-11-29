@@ -39,33 +39,32 @@ important as the algorithms themselves.
 </div>
 <h3 class="sectionHead" id="bayesian-online-change-point-detection"><span class="titlemark">6.1   </span> <a id="x8-490006.1"></a>Bayesian on-line change point detection</h3>
 <!-- l. 9 --><p class="noindent">Adams and MacKay track the posterior distribution of the <span class="ec-lmri-10x-x-109">run length</span>
-<!-- l. 9 --><math display="inline"><msub><mrow>r</mrow><mrow>t</mrow></msub></math>, the number
+<!-- l. 9 --><math display="inline"><msub><mrow><mi>r</mi></mrow><mrow><mi>t</mi></mrow></msub></math>, the number
 of samples since the last change, with an exact recursion [<a id="x8-49001"></a><a href="#X0-adams2007bocpd">25</a>]. Within a run the samples
 are independent draws from a model with a conjugate prior; with a constant hazard
-<!-- l. 9 --><math display="inline">H = 1∕λ</math> (the prior expected
-run length is <!-- l. 9 --><math display="inline">λ</math>),
+<!-- l. 9 --><math display="inline"><mi>H</mi><mo>=</mo><mn>1</mn><mo>∕</mo><mi>λ</mi></math> (the prior expected
+run length is <!-- l. 9 --><math display="inline"><mi>λ</mi></math>),
                                                                      
 
                                                                      
 </p><!-- tex4ht:inline --><!-- l. 13 --><math display="block"><mtable class="align" columnalign="left" displaystyle="true" rowlines="" style="">
-<mtr><mtd class="align-odd" columnalign="right">P(<msub><mrow>r</mrow><mrow>t</mrow></msub> = r + 1,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>1:t</mrow></msub>)</mtd> <mtd class="align-even"> = P(<msub><mrow>r</mrow><mrow>t−1</mrow></msub> = r,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>1:t−1</mrow></msub>)<mspace class="thickpace" width="0.28em"></mspace><msubsup><mrow>π</mrow><mrow>t</mrow><mrow>(r)</mrow></msubsup><mspace class="thickpace" width="0.28em"></mspace>(1 −H),<mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x8-49002r1"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(6.1)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
-</mtd></mtr><mtr><mtd class="align-odd" columnalign="right">P(<msub><mrow>r</mrow><mrow>t</mrow></msub> = 0,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>1:t</mrow></msub>)</mtd> <mtd class="align-even"> =<msub><mrow> ∑
-  </mrow><mrow>r</mrow></msub>P(<msub><mrow>r</mrow><mrow>t−1</mrow></msub> = r,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>1:t−1</mrow></msub>)<mspace class="thickpace" width="0.28em"></mspace><msubsup><mrow>π</mrow><mrow>t</mrow><mrow>(r)</mrow></msubsup><mspace class="thickpace" width="0.28em"></mspace>H,<mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x8-49003r2"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(6.2)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+<mtr><mtd class="align-odd" columnalign="right"><mi>P</mi><mo>(</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>,</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mn>1</mn><mo>:</mo><mi>t</mi></mrow></msub><mo>)</mo></mtd> <mtd class="align-even"><mo>=</mo><mi>P</mi><mo>(</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>r</mi><mo>,</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mn>1</mn><mo>:</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo><mspace class="thickpace" width="0.28em"></mspace><msubsup><mrow><mi>π</mi></mrow><mrow><mi>t</mi></mrow><mrow><mo>(</mo><mi>r</mi><mo>)</mo></mrow></msubsup><mspace class="thickpace" width="0.28em"></mspace><mo>(</mo><mn>1</mn><mo>−</mo><mi>H</mi><mo>)</mo><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x8-49002r1"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(6.1)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><mi>P</mi><mo>(</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mn>1</mn><mo>:</mo><mi>t</mi></mrow></msub><mo>)</mo></mtd> <mtd class="align-even"><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>r</mi></mrow></msub><mi>P</mi><mo>(</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>r</mi><mo>,</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mn>1</mn><mo>:</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo><mspace class="thickpace" width="0.28em"></mspace><msubsup><mrow><mi>π</mi></mrow><mrow><mi>t</mi></mrow><mrow><mo>(</mo><mi>r</mi><mo>)</mo></mrow></msubsup><mspace class="thickpace" width="0.28em"></mspace><mi>H</mi><mo>,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x8-49003r2"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(6.2)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
 </mtd></mtr>
 </mtable></math>
-<!-- l. 14 --><p class="noindent">where <!-- l. 14 --><math display="inline"><mrow><msubsup><mrow>π</mrow><mrow>t</mrow><mrow>(r)</mrow></msubsup> = p(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub>∣<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t−r:t−1</mrow></msub>)</mrow></math>
+<!-- l. 14 --><p class="noindent">where <!-- l. 14 --><math display="inline"><mrow><msubsup><mrow><mi>π</mi></mrow><mrow><mi>t</mi></mrow><mrow><mo>(</mo><mi>r</mi><mo>)</mo></mrow></msubsup><mo>=</mo><mi>p</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>∣</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi><mo>−</mo><mi>r</mi><mo>:</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow></math>
 is the posterior predictive density given the last
-<!-- l. 14 --><math display="inline">r</math> samples – a
-multivariate Student <!-- l. 14 --><math display="inline">t</math>
+<!-- l. 14 --><math display="inline"><mi>r</mi></math> samples – a
+multivariate Student <!-- l. 14 --><math display="inline"><mi>t</mi></math>
 for the Normal–inverse-Wishart model of the package (<span class="ec-lmtt-10x-x-109">model="full"</span>), or a product of
 univariate Student densities for independent Normal–Gamma models (<span class="ec-lmtt-10x-x-109">"diag"</span>). The
 run-length posterior is truncated at <span class="ec-lmtt-10x-x-109">max_run</span>. With a constant hazard the probability
-of <!-- l. 14 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow>t</mrow></msub> = 0</mrow></math> equals
-<!-- l. 14 --><math display="inline">H</math> at every step, so the
-evidence for a change at <!-- l. 14 --><math display="inline">t</math>
+of <!-- l. 14 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow></math> equals
+<!-- l. 14 --><math display="inline"><mi>H</mi></math> at every step, so the
+evidence for a change at <!-- l. 14 --><math display="inline"><mi>t</mi></math>
 is read a few samples later: <span class="ec-lmtt-10x-x-109">change_probability_[t] </span>is the posterior
 probability, after <span class="ec-lmtt-10x-x-109">delay </span>more samples, that a new run started at
-<!-- l. 14 --><math display="inline">t</math>, and
+<!-- l. 14 --><math display="inline"><mi>t</mi></math>, and
 its peaks above a threshold are the change points. The prior covariance is
 set from a robust estimate of the noise level (the median absolute first
 difference), which makes the detector usable without tuning on standardized
@@ -95,7 +94,7 @@ known regime. Three detectors are implemented.
 <!-- l. 24 --><p class="noindent"><span class="paragraphHead" id="sticky-hidden-markov-model"> <a id="x8-51000"></a><span class="ec-lmbx-10x-x-109">Sticky hidden Markov model.</span></span>
    A Gaussian HMM [<a id="x8-51001"></a><a id="page.123"></a><a href="#X0-rabiner1989hmm">91</a>] with full or diagonal covariances is fitted by
 expectation–maximization with a scaled forward–backward recursion, restarted from
-several <!-- l. 24 --><math display="inline">k</math>-means
+several <!-- l. 24 --><math display="inline"><mi>k</mi></math>-means
 initializations. A pseudo-count added to the self-transitions in every M-step (the
 <span class="ec-lmri-10x-x-109">sticky </span>prior, after [<a id="x8-51002"></a><a href="#X0-fox2011sticky">92</a>]) discourages implausibly short visits; after Viterbi
 decoding, runs shorter than <span class="ec-lmtt-10x-x-109">min_duration </span>are absorbed by their neighbours. The
@@ -104,18 +103,14 @@ number of states can be selected by BIC (<span class="ec-lmtt-10x-x-109">n_state
 </p>
 <!-- l. 26 --><p class="noindent"><span class="paragraphHead" id="segment-then-cluster"> <a id="x8-52000"></a><span class="ec-lmbx-10x-x-109">Segment, then cluster.</span></span>
    Any segmenter cuts the series; every segment is described by a local model – a
-Gaussian <!-- l. 26 --><math display="inline"><mrow>(<mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle>,<mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle>)</mrow></math>,
+Gaussian <!-- l. 26 --><math display="inline"><mrow><mo>(</mo><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle><mo>,</mo><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle><mo>)</mo></mrow></math>,
 a PCA model or its mean – and the segment models are clustered hierarchically
 (<span class="ec-lmtt-10x-x-109">StateSegmenter</span>). This is the clustering of multivariate windows by the
 similarity of their PCA models of Singhal and Seborg [<a id="x8-52001"></a><a href="#X0-singhal2005clustering">93</a>], generalized to any
 segmenter, descriptor and distance. The default distance is the 2-Wasserstein
 distance of the Gaussians, </p><table class="equation"><tr><td>
 <!-- l. 27 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x8-52002r3"></mstyle><!-- endlabel --><msubsup><mrow>W</mrow><mrow>2</mrow><mrow>2</mrow></msubsup>(<mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle>(<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>
-1</mrow></msub>,<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>1</mrow></msub>),<mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle>(<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>2</mrow></msub>,<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>2</mrow></msub>)) = ∥<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>1</mrow></msub>−<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>2</mrow></msub><msup><mrow>∥</mrow><mrow>2</mrow></msup>+tr<!-- nolimits -->(<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>
-1</mrow></msub>+<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>2</mrow></msub>−2<msup><mrow>(<msubsup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>2</mrow><mrow>1∕2</mrow></msubsup><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>
-1</mrow></msub><msubsup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>2</mrow><mrow>1∕2</mrow></msubsup>)</mrow><mrow>1∕2</mrow></msup>),
-</mrow></math></td><td class="eq-no">(6.3)</td></tr></table>
+<mstyle class="label" id="x8-52002r3"></mstyle><!-- endlabel --><msubsup><mrow><mi>W</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle><mo>(</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo>)</mo><mo>,</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle><mo>(</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo>)</mo><mo>)</mo><mo>=</mo><mo>∥</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow><mn>2</mn></mrow></msub><msup><mrow><mo>∥</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>tr</mi><!-- nolimits --><mo>(</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo>−</mo><mn>2</mn><msup><mrow><mo>(</mo><msubsup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mn>2</mn></mrow><mrow><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mn>1</mn></mrow></msub><msubsup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mn>2</mn></mrow><mrow><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msubsup><mo>)</mo></mrow><mrow><mn>1</mn><mo>∕</mo><mn>2</mn></mrow></msup><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(6.3)</td></tr></table>
 <!-- l. 29 --><p class="noindent">which compares level and covariance in one number [<a id="x8-52003"></a><a id="page.124"></a><a href="#X0-bhatia2019bw">94</a>]. Short segments –
 typically transitions – give unreliable models; they are left out of the clustering
 and assigned afterwards to the nearest state.
@@ -125,7 +120,7 @@ and assigned afterwards to the nearest state.
    Every state is a Gaussian on short stacked windows with a
 sparse precision matrix, estimated by the graphical lasso, and the
 state sequence is decoded by dynamic programming with a penalty
-<!-- l. 32 --><math display="inline">β</math> per
+<!-- l. 32 --><math display="inline"><mi>β</mi></math> per
 switch (<span class="ec-lmtt-10x-x-109">SparseGaussianStateSegmenter</span>). This is the Toeplitz inverse
 covariance-based clustering of Hallac et al. [<a id="x8-53001"></a><a href="#X0-hallac2017ticc">95</a>] without its block-Toeplitz
 constraint: the sparse precision matrix shows which variables interact in each
@@ -177,19 +172,19 @@ section <a href="03-representations.html#matrix-profiles">3.6</a>) and counts t
 relative to the count expected without regimes, mark a boundary.
 ClaSP [<a id="x8-54002"></a><a href="#X0-ermshaus2023clasp">28</a>] labels the subsequences left of a candidate split 0 and those
 right of it 1, and scores the split by the cross-validated accuracy of a
-<!-- l. 42 --><math display="inline">k</math>-nearest-neighbour
+<!-- l. 42 --><math display="inline"><mi>k</mi></math>-nearest-neighbour
 classifier; the split with the highest score is accepted if the score is high enough, and the
 halves are segmented recursively. The package computes the classification profile of all
-splits in <!-- l. 42 --><math display="inline"><mrow>O(N<mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->N)</mrow></math> from
-a single <!-- l. 42 --><math display="inline">k</math>-NN
+splits in <!-- l. 42 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><mi>N</mi><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mi>N</mi><mo>)</mo></mrow></math> from
+a single <!-- l. 42 --><math display="inline"><mi>k</mi></math>-NN
 profile, by counting for every subsequence the largest split at which the majority
 of its neighbours lies to its right.
 </p><!-- l. 44 --><p class="indent">   Both profiles score splits between <span class="ec-lmri-10x-x-109">subsequences</span>: a subsequence that starts at
-index <!-- l. 44 --><math display="inline">i</math>
-covers <!-- l. 44 --><math display="inline">[i,i + w)</math>,
+index <!-- l. 44 --><math display="inline"><mi>i</mi></math>
+covers <!-- l. 44 --><math display="inline"><mo>[</mo><mi>i</mi><mo>,</mo><mi>i</mi><mo>+</mo><mi>w</mi><mo>)</mo></math>,
 so the index of the best split lies about half a window before the change in
 sample time. <span class="ec-lmtt-10x-x-109">mvtsa </span>moves the reported change point and the profile by
-<!-- l. 44 --><math display="inline">w∕2</math> by
+<!-- l. 44 --><math display="inline"><mi>w</mi><mo>∕</mo><mn>2</mn></math> by
 default (<span class="ec-lmtt-10x-x-109">center=True</span>), which removes this systematic bias; the original
 convention is available with <span class="ec-lmtt-10x-x-109">center=False</span>. The z-normalized profiles see only
 shape; <span class="ec-lmtt-10x-x-109">normalize=False </span>makes them sensitive to level and amplitude as
@@ -214,9 +209,8 @@ train a classifier to predict from which segment a sample comes; if its
 cross-validated accuracy is at chance level, the segments come from the
 same distribution. <span class="ec-lmtt-10x-x-109">mvtsa </span>turns the test into a merging criterion: the
 dissimilarity of two adjacent segments is the balanced accuracy rescaled to
-<!-- l. 52 --><math display="inline">[0,1]</math>,
-<!-- l. 52 --><math display="inline"><mrow>d = max{0,<mspace class="thinspace" width="0.17em"></mspace>2(<mstyle mathvariant="normal"><mtext mathvariant="normal">acc</mtext></mstyle> −<mstyle displaystyle="false"><mfrac><mrow>1
-</mrow><mrow>2</mrow></mfrac></mstyle>)}</mrow></math>, and
+<!-- l. 52 --><math display="inline"><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></math>,
+<!-- l. 52 --><math display="inline"><mrow><mi>d</mi><mo>=</mo><mi>max</mi><mo>{</mo><mn>0</mn><mo>,</mo><mspace class="thinspace" width="0.17em"></mspace><mn>2</mn><mo>(</mo><mstyle mathvariant="normal"><mtext mathvariant="normal">acc</mtext></mstyle><mo>−</mo><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo>)</mo><mo>}</mo></mrow></math>, and
 bottom-up merging (<span class="ec-lmtt-10x-x-109">NeighborMergeSegmenter</span>) joins the least distinguishable
 pair first. The classifier is any scikit-learn estimator: a linear model sees level
 shifts, quadratic discriminant analysis also covariance changes, a random forest
@@ -254,20 +248,18 @@ Produced by </span><span class="ec-lmtt-10">examples/04_modern_segmentation/plot
 <!-- l. 60 --><p class="noindent">Different costs, searches and parameters make different mistakes. A
 consensus of several segmenters is more robust than any of them,
 and it quantifies the uncertainty of every boundary. Every member
-<!-- l. 60 --><math display="inline">m</math> with change
-points <!-- l. 60 --><math display="inline"><msub><mrow>C</mrow><mrow>m</mrow></msub></math> and weight
-<!-- l. 60 --><math display="inline"><msub><mrow>w</mrow><mrow>m</mrow></msub></math> votes with a Gaussian
-kernel of bandwidth <!-- l. 60 --><math display="inline">h</math>;
+<!-- l. 60 --><math display="inline"><mi>m</mi></math> with change
+points <!-- l. 60 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mi>m</mi></mrow></msub></math> and weight
+<!-- l. 60 --><math display="inline"><msub><mrow><mi>w</mi></mrow><mrow><mi>m</mi></mrow></msub></math> votes with a Gaussian
+kernel of bandwidth <!-- l. 60 --><math display="inline"><mi>h</mi></math>;
 the <span class="ec-lmri-10x-x-109">boundary agreement</span> </p><table class="equation"><tr><td>
 <!-- l. 61 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x8-56001r4"></mstyle><!-- endlabel -->a(t) =      <mfrac><mrow>1</mrow>
-<mrow><msub><mrow>∑
-  </mrow><mrow>m</mrow></msub><msub><mrow>w</mrow><mrow>m</mrow></msub></mrow></mfrac><msub><mrow> ∑
-   </mrow><mrow>m</mrow></msub><msub><mrow>w</mrow><mrow>m</mrow></msub><msub><mrow> max </mrow><mrow>c∈<msub><mrow>C</mrow><mrow>m</mrow></msub></mrow></msub> <mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mspace class="negthinspace" width="-0.17em"></mspace> <mrow><mo fence="true" form="prefix">(</mo><mrow>−<mfrac><mrow><msup><mrow>(t −c)</mrow><mrow>2</mrow></msup></mrow>
-<mrow>2<msup><mrow>h</mrow><mrow>2</mrow></msup></mrow></mfrac> </mrow><mo fence="true" form="postfix">)</mo></mrow>
+<mstyle class="label" id="x8-56001r4"></mstyle><!-- endlabel --><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>m</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></mfrac><msub><mrow><mo>∑</mo></mrow><mrow><mi>m</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>m</mi></mrow></msub><msub><mrow><mi>max</mi></mrow><mrow><mi>c</mi><mo>∈</mo><msub><mrow><mi>C</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></msub> <mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mspace class="negthinspace" width="-0.17em"></mspace> <mrow><mo fence="true" form="prefix">(</mo><mrow><mo>−</mo><mfrac><mrow><msup><mrow><mo>(</mo><mi>t</mi><mo>−</mo><mi>c</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow>
+<mrow><mn>2</mn><msup><mrow><mi>h</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac> </mrow><mo fence="true" form="postfix">)</mo></mrow>
 </mrow></math></td><td class="eq-no">(6.4)</td></tr></table>
 <!-- l. 63 --><p class="noindent">is the weighted fraction of members that place a change point near
-<!-- l. 64 --><math display="inline">t</math>, and
+<!-- l. 64 --><math display="inline"><mi>t</mi></math>, and
 its peaks above a threshold (one half by default) are the consensus change points
 (<span class="ec-lmtt-10x-x-109">ConsensusSegmenter</span>, fig. <a href="#consensus-of-five-segmenters">6.5</a>). The same profile, computed over perturbed
 copies of the data instead of over different methods, measures stability
@@ -303,9 +295,9 @@ by </span><span class="ec-lmtt-10">examples/04_modern_segmentation/plot_05_conse
 (section <a href="05-latent-variable-segmentation.html#online-segmentation-with-recursive-pca">5.3</a>) and BOCPD have their own on-line recursions. A
 multivariate CUSUM chart [<a id="x8-57001"></a><a id="page.137"></a><a href="#X0-page1954cusum">97</a>] accumulates the excess of the squared
 Mahalanobis distance of new samples from a reference distribution,
-<!-- l. 72 --><math display="inline"><mrow><msub><mrow>S</mrow><mrow>t</mrow></msub> = max(0,<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>S</mrow><mrow>t−1</mrow></msub> + <msub><mrow>m</mrow><mrow>t</mrow></msub> −n −k)</mrow></math>, signals
-when <!-- l. 72 --><math display="inline"><msub><mrow>S</mrow><mrow>t</mrow></msub></math>
-exceeds <!-- l. 72 --><math display="inline">h</math>,
+<!-- l. 72 --><math display="inline"><mrow><msub><mrow><mi>S</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>S</mi></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>m</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>−</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo></mrow></math>, signals
+when <!-- l. 72 --><math display="inline"><msub><mrow><mi>S</mi></mrow><mrow><mi>t</mi></mrow></msub></math>
+exceeds <!-- l. 72 --><math display="inline"><mi>h</mi></math>,
 and re-estimates the reference from the next samples (<span class="ec-lmtt-10x-x-109">CUSUMDetector</span>). Finally,
 <span class="ec-lmtt-10x-x-109">StreamSegmenter </span>applies <span class="ec-lmri-10x-x-109">any </span>batch segmenter to a sliding buffer and
 reports a change point once it lies far enough from the end of the buffer to

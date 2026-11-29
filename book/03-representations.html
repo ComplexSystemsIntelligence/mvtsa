@@ -37,7 +37,7 @@ method.
 </div>
 <h3 class="sectionHead" id="piecewise-approximations"><span class="titlemark">3.1   </span> <a id="x5-260003.1"></a>Piecewise approximations</h3>
 <!-- l. 9 --><p class="noindent">A piecewise approximation replaces a series by
-<!-- l. 9 --><math display="inline">c</math>
+<!-- l. 9 --><math display="inline"><mi>c</mi></math>
 segments and one simple model per segment. The piecewise aggregate
 approximation (PAA) uses frames of equal length and their means [<a id="x5-26001"></a><a id="page.51"></a><a href="#X0-keogh2001paa">49</a>, <a id="x5-26002"></a><a href="#X0-yi2000paa">50</a>]; the
 adaptive piecewise constant approximation (APCA) lets the segment lengths
@@ -118,12 +118,10 @@ and the pairwise correlations of the variables; <span class="ec-lmtt-10x-x-109">
 collection.
 </p><!-- l. 55 --><p class="indent">   The <span class="ec-lmri-10x-x-109">signature </span>of a path is the sequence of its iterated integrals, </p><table class="equation"><tr><td>
 <!-- l. 56 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x5-29004r1"></mstyle><!-- endlabel -->S<msup><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>)</mrow><mrow><msub><mrow>i</mrow><mrow>1</mrow></msub>…<msub><mrow>i</mrow><mrow>k</mrow></msub>
-</mrow></msup> =<msub><mrow> ∫
- <!-- nolimits --><!-- nolimits --></mrow><mrow>0&lt;<msub><mrow>t</mrow><mrow>1</mrow></msub>&lt;⋯&lt;<msub><mrow>t</mrow><mrow>k</mrow></msub>&lt;T </mrow></msub><mstyle mathvariant="normal"><mtext mathvariant="normal">d</mtext></mstyle><msubsup><mrow>x</mrow><mrow><msub><mrow>t</mrow><mrow>1</mrow></msub></mrow><mrow><msub><mrow>i</mrow><mrow>1</mrow></msub>
-</mrow></msubsup>⋯<mstyle mathvariant="normal"><mtext mathvariant="normal">d</mtext></mstyle><msubsup><mrow>x</mrow><mrow><msub><mrow>t</mrow><mrow>k</mrow></msub></mrow><mrow><msub><mrow>i</mrow><mrow>k</mrow></msub>
-</mrow></msubsup>,
-</mrow></math></td><td class="eq-no">(3.1)</td></tr></table>
+<mstyle class="label" id="x5-29004r1"></mstyle><!-- endlabel --><mi>S</mi><msup><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>)</mo></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>…</mo><msub><mrow><mi>i</mi></mrow><mrow><mi>k</mi></mrow></msub>
+</mrow></msup><mo>=</mo><msub><mrow><mo>∫</mo><!-- nolimits --><!-- nolimits --></mrow><mrow><mn>0</mn><mo>&lt;</mo><msub><mrow><mi>t</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>&lt;</mo><mo>⋯</mo><mo>&lt;</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>&lt;</mo><mi>T</mi></mrow></msub><mstyle mathvariant="normal"><mtext mathvariant="normal">d</mtext></mstyle><msubsup><mrow><mi>x</mi></mrow><mrow><msub><mrow><mi>t</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mn>1</mn></mrow></msub>
+</mrow></msubsup><mo>⋯</mo><mstyle mathvariant="normal"><mtext mathvariant="normal">d</mtext></mstyle><msubsup><mrow><mi>x</mi></mrow><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow><mrow><msub><mrow><mi>i</mi></mrow><mrow><mi>k</mi></mrow></msub>
+</mrow></msubsup><mo>,</mo></mrow></math></td><td class="eq-no">(3.1)</td></tr></table>
 <!-- l. 58 --><p class="noindent">which characterizes the path up to reparametrization and is the natural feature
 map of multivariate streams in rough path theory [<a id="x5-29005"></a><a href="#X0-chen1958paths">62</a>, <a id="x5-29006"></a><a href="#X0-lyons2014rough">63</a>]. The first level
 holds the increments, the second level the signed areas between pairs
@@ -146,7 +144,7 @@ of an uncorrelated series is known exactly, so departures from it measure
 correlation and nonlinearity. Labelling the nodes with the zones of a Shewhart
 control chart gives the six-sigma visibility graph of section <a href="11-visualization-and-explanation.html#sixsigma-visibility-graphs">11.4</a> [<a id="x5-30003"></a><a href="#X0-ferenczi2026sixsigma">20</a>]. The
 recurrence network links samples whose delay vectors are closer than
-<!-- l. 63 --><math display="inline">𝜀</math> [<a id="x5-30004"></a><a href="#X0-marwan2009rn">66</a>];
+<!-- l. 63 --><math display="inline"><mi>𝜀</mi></math> [<a id="x5-30004"></a><a href="#X0-marwan2009rn">66</a>];
 its adjacency matrix is the recurrence plot [<a id="x5-30005"></a><a href="#X0-eckmann1987rp">67</a>]. The ordinal partition network has
 the ordinal patterns of the delay vectors as nodes and their transitions as edges
 [<a id="x5-30006"></a><a href="#X0-small2013opn">68</a>, <a id="x5-30007"></a><a href="#X0-mccullough2015opn">69</a>]. Gramian angular and Markov transition fields encode a series as an
@@ -163,15 +161,15 @@ mark  the  periodic  regime,  a  blocky  texture  the  drifting  one.  Produced 
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/09_visualization/plot_03_recurrence_images.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/09_visualization/plot_03_recurrence_images.html" target="_blank" rel="noopener">Example <code>plot_03_recurrence_images.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="matrix-profiles"><span class="titlemark">3.6   </span> <a id="x5-310003.6"></a>Matrix profiles</h3>
 <!-- l. 69 --><p class="noindent">The matrix profile of a series stores, for every subsequence of length
-<!-- l. 69 --><math display="inline">w</math>,
+<!-- l. 69 --><math display="inline"><mi>w</mi></math>,
 the distance to its nearest neighbour elsewhere in the series and the
 index of that neighbour [<a id="x5-31001"></a><a id="page.65"></a><a href="#X0-yeh2016mp">26</a>]; the STOMP algorithm computes it in
-<!-- l. 69 --><math display="inline"><mrow>O(<msup><mrow>T</mrow><mrow>2</mrow></msup>)</mrow></math>
+<!-- l. 69 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math>
 time by updating dot products along diagonals [<a id="x5-31002"></a><a href="#X0-zhu2016stomp">71</a>]. Low values mark
 motifs, high values discords, and the arcs between subsequences and their
 neighbours reveal the regime structure: few arcs cross a regime boundary.
 FLUSS turns this observation into a segmentation [<a id="x5-31003"></a><a href="#X0-gharghabi2017fluss">27</a>], and ClaSP uses the
-<!-- l. 69 --><math display="inline">k</math>-nearest-neighbour
+<!-- l. 69 --><math display="inline"><mi>k</mi></math>-nearest-neighbour
 profile [<a id="x5-31004"></a><a href="#X0-ermshaus2023clasp">28</a>]; both are discussed in section <a href="06-probabilistic-profile-based-and-state.html#changes-of-shape-clasp-and-fluss">6.3</a>. <span class="ec-lmtt-10x-x-109">matrix_profile </span>and <span class="ec-lmtt-10x-x-109">knn_profile</span>
 compute the z-normalized (shape) or plain Euclidean (level-sensitive) profiles;
 <span class="ec-lmtt-10x-x-109">auto_window </span>estimates the subsequence width from the autocorrelation.

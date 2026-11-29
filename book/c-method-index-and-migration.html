@@ -43,9 +43,9 @@ implement methods of the literature.
 </td></tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-15-"><td class="td01" id="TBL-33-15-1" style="text-align:left;">
 <!--l. 11--><p class="noindent"><span class="ec-lmr-10">PCA</span>
 <span class="ec-lmr-10">segmentation,</span>
-<!--l. 11--><math display="inline">T2</math>
+<!--l. 11--><math display="inline"><mi>T</mi><mn>2</mn></math>
 <span class="ec-lmr-10">and</span>
-<!--l. 11--><math display="inline">Q</math>
+<!--l. 11--><math display="inline"><mi>Q</mi></math>
 <span class="ec-lmr-10">costs</span>
 <span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-15-2" style="text-align:left;">
 <!--l. 11--><p class="noindent"><span class="ec-lmtt-10">PCASegmenter</span><span class="ec-lmr-10">,</span>
@@ -396,10 +396,10 @@ implement methods of the literature.
 </tr><tr id="TBL-33-53-"><td class="td01" id="TBL-33-53-1" style="text-align:left;">
 <!--l. 49--><p class="noindent"><span class="ec-lmr-10">k-Shape,</span>
 <span class="ec-lmr-10">DBA</span>
-<!--l. 49--><math display="inline">k</math><span class="ec-lmr-10">-means,</span>
-<!--l. 49--><math display="inline">k</math><span class="ec-lmr-10">-medoids,</span>
+<!--l. 49--><math display="inline"><mi>k</mi></math><span class="ec-lmr-10">-means,</span>
+<!--l. 49--><math display="inline"><mi>k</mi></math><span class="ec-lmr-10">-medoids,</span>
 <span class="ec-lmr-10">fuzzy</span>
-<!--l. 49--><math display="inline">c</math><span class="ec-lmr-10">-medoids</span> </p> </td><td class="td11" id="TBL-33-53-2" style="text-align:left;">
+<!--l. 49--><math display="inline"><mi>c</mi></math><span class="ec-lmr-10">-medoids</span> </p> </td><td class="td11" id="TBL-33-53-2" style="text-align:left;">
 <!--l. 49--><p class="noindent"><span class="ec-lmtt-10">KShape</span><span class="ec-lmr-10">,</span>
 <span class="ec-lmtt-10">TimeSeriesKMeans</span><span class="ec-lmr-10">,</span>
 <span class="ec-lmtt-10">KMedoids</span><span class="ec-lmr-10">,</span>
@@ -470,7 +470,7 @@ implement methods of the literature.
 </tr><tr id="TBL-33-58-"><td class="td01" id="TBL-33-58-1" style="text-align:left;">
 <!--l. 54--><p class="noindent"><span class="ec-lmr-10">Matrix</span>
 <span class="ec-lmr-10">profile,</span>
-<!--l. 54--><math display="inline">k</math><span class="ec-lmr-10">-NN</span>
+<!--l. 54--><math display="inline"><mi>k</mi></math><span class="ec-lmr-10">-NN</span>
 <span class="ec-lmr-10">profile</span> </p></td><td class="td11" id="TBL-33-58-2" style="text-align:left;">
 <!--l. 54--><p class="noindent"><span class="ec-lmtt-10">matrix_profile</span><span class="ec-lmr-10">,</span>
 <span class="ec-lmtt-10">knn_profile</span> </p></td><td class="td10" id="TBL-33-58-3" style="text-align:left;">
@@ -497,8 +497,8 @@ steps to the package. Three differences matter in practice. First, <span class="
 standardizes explicitly and records the statistics in the fitted object, so
 that queries are segmented “according to the database”. Second, change
 points are the first samples of new segments (0-based), and the boundaries
-<!--l. 60--><math display="inline">0</math> and
-<!--l. 60--><math display="inline">T</math> are
+<!--l. 60--><math display="inline"><mn>0</mn></math> and
+<!--l. 60--><math display="inline"><mi>T</mi></math> are
 not listed. Third, the number of principal components can be a fraction of
 explained variance, resolved once on the whole series and then kept fixed for
 every segment, which keeps segment models comparable.
@@ -515,9 +515,9 @@ every segment, which keeps segment models comparable.
 <span class="ec-lmr-10">of</span>
 <span class="ec-lmr-10">a</span>
 <span class="ec-lmr-10">series</span>
-<span class="ec-lmr-10">(</span><!--l. 73--><math display="inline">T2</math>
+<span class="ec-lmr-10">(</span><!--l. 73--><math display="inline"><mi>T</mi><mn>2</mn></math>
 <span class="ec-lmr-10">or</span>
-<!--l. 73--><math display="inline">Q</math>
+<!--l. 73--><math display="inline"><mi>Q</mi></math>
 <span class="ec-lmr-10">cost)</span> </p></td><td class="td10" id="TBL-36-2-2" style="text-align:left;"> <!--l. 73--><p class="noindent"><span class="ec-lmtt-10">PCASegmenter(n_segments,</span>
 <span class="ec-lmtt-10">n_components,</span>
 <span class="ec-lmtt-10">statistic="Q")</span>
@@ -529,7 +529,7 @@ every segment, which keeps segment models comparable.
 <span class="ec-lmr-10">models</span>
 <span class="ec-lmr-10">and</span>
 <span class="ec-lmr-10">the</span>
-<!--l. 73--><math display="inline">1 −s<mstyle mathvariant="normal">PCA</mstyle></math>
+<!--l. 73--><math display="inline"><mn>1</mn><mo>−</mo><mi>s</mi><mstyle mathvariant="normal"><mi>PCA</mi></mstyle></math>
 <span class="ec-lmr-10">cost</span>
 <span class="ec-lmr-10">matrix</span> </p></td><td class="td10" id="TBL-36-3-2" style="text-align:left;"> <!--l. 73--><p class="noindent"><span class="ec-lmtt-10">segment_models</span><span class="ec-lmr-10">,</span>
 <span class="ec-lmtt-10">segment_local_cost</span> </p></td>

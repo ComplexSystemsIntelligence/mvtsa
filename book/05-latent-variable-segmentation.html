@@ -43,28 +43,21 @@ segment of process data is best measured by the hidden structure of the
 variables rather than by their means [<a id="x7-42001"></a><a id="page.87"></a><a href="#X0-abonyi2003ida">1</a>, <a id="x7-42002"></a><a href="#X0-abonyi2005mgg">2</a>]: a segment is homogeneous if a
 PCA model with few components reconstructs its samples well. Bankó
 made this the cost of bottom-up segmentation [<a id="x7-42003"></a><a href="#X0-banko2015phd">8</a>]. For a segment
-<!-- l. 9 --><math display="inline">S</math> with covariance
-eigenvalues <!-- l. 9 --><math display="inline"><mrow><msub><mrow>λ</mrow><mrow>1</mrow></msub> ≥⋯ ≥<msub><mrow>λ</mrow><mrow>n</mrow></msub></mrow></math> and a
-local PCA model of <!-- l. 9 --><math display="inline">p</math>
+<!-- l. 9 --><math display="inline"><mi>S</mi></math> with covariance
+eigenvalues <!-- l. 9 --><math display="inline"><mrow><msub><mrow><mi>λ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>≥</mo><mo>⋯</mo><mo>≥</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>n</mi></mrow></msub></mrow></math> and a
+local PCA model of <!-- l. 9 --><math display="inline"><mi>p</mi></math>
 components, </p><table class="equation"><tr><td>
 <!-- l. 10 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x7-42004r1"></mstyle><!-- endlabel --><msub><mrow>ℓ</mrow><mrow>Q</mrow></msub>(S) =<msub><mrow> ∑
-   </mrow><mrow>t∈S</mrow></msub><msub><mrow>Q</mrow><mrow>t</mrow></msub> = |S|<munderover accent="false" accentunder="false"><mrow>∑
-  </mrow><mrow>i=p+1</mrow><mrow>n</mrow></munderover><msub><mrow>λ</mrow><mrow>
-i</mrow></msub>,<mspace class="qquad" width="2em"></mspace><msub><mrow>ℓ</mrow><mrow>T2</mrow></msub>(S) =<msub><mrow> ∑
-   </mrow><mrow>t∈S</mrow></msub><msubsup><mrow><mover accent="true"><mrow>T</mrow><mo accent="true">~</mo></mover></mrow><mrow>t</mrow><mrow>2</mrow></msubsup> = |S|<munderover accent="false" accentunder="false"><mrow>∑</mrow><mrow>
-i=1</mrow><mrow>p</mrow></munderover><msub><mrow>λ</mrow><mrow>
-i</mrow></msub>,
-</mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
-<!-- l. 13 --><p class="noindent">where <!-- l. 14 --><math display="inline"><mrow><msubsup><mrow><mover accent="true"><mrow>T</mrow><mo accent="true">~</mo></mover></mrow><mrow>t</mrow><mrow>2</mrow></msubsup> = ∥<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>t</mrow></msub><msup><mrow>∥</mrow><mrow>2</mrow></msup></mrow></math> is
+<mstyle class="label" id="x7-42004r1"></mstyle><!-- endlabel --><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>Q</mi></mrow></msub><mo>(</mo><mi>S</mi><mo>)</mo><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>t</mi><mo>∈</mo><mi>S</mi></mrow></msub><msub><mrow><mi>Q</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mo>|</mo><mi>S</mi><mo>|</mo><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mrow><mi>λ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>T</mi><mn>2</mn></mrow></msub><mo>(</mo><mi>S</mi><mo>)</mo><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>t</mi><mo>∈</mo><mi>S</mi></mrow></msub><msubsup><mrow><mover accent="true"><mrow><mi>T</mi></mrow><mo accent="true">~</mo></mover></mrow><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>=</mo><mo>|</mo><mi>S</mi><mo>|</mo><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></munderover><msub><mrow><mi>λ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo></mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
+<!-- l. 13 --><p class="noindent">where <!-- l. 14 --><math display="inline"><mrow><msubsup><mrow><mover accent="true"><mrow><mi>T</mi></mrow><mo accent="true">~</mo></mover></mrow><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>=</mo><mo>∥</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><msup><mrow><mo>∥</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math> is
 the unscaled Hotelling statistic used by Bankó, the variation inside the model.
-The <!-- l. 14 --><math display="inline">Q</math>
+The <!-- l. 14 --><math display="inline"><mi>Q</mi></math>
 cost reacts to changes of the correlation structure, the
-<!-- l. 14 --><math display="inline">T2</math> cost to
+<!-- l. 14 --><math display="inline"><mi>T</mi><mn>2</mn></math> cost to
 drifts within it, and their sum is the L2 cost (fig. <a href="#the-two-pca-costs-of-a-segment">5.1</a>). The aggregate can be the
 sum (long segments weigh more) or the mean (segments compete on equal terms).
 With cumulative outer-product sums, the covariance of any segment is available
-in <!-- l. 14 --><math display="inline"><mrow>O(<msup><mrow>n</mrow><mrow>2</mrow></msup>)</mrow></math>
+in <!-- l. 14 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math>
 and the cost of a merge in one eigendecomposition. The number of components is
 a fixed integer or a fraction of explained variance, resolved once on the whole
 series and then kept fixed, so that all segments are compared with models of
@@ -76,9 +69,9 @@ equal size.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.1.     </span></span><span class="content"><span class="ec-lmr-10">The     two     PCA     costs     of     a     segment     are     sums
 of      the      eigenvalues      of      its      covariance:      those      outside      the</span>
-<!-- l. 31 --><math display="inline">p</math><span class="ec-lmr-10">-dimensional
-model (</span><!-- l. 31 --><math display="inline"><msub><mrow>ℓ</mrow><mrow>Q</mrow></msub></math><span class="ec-lmr-10">)
-and those inside (</span><!-- l. 31 --><math display="inline"><msub><mrow>ℓ</mrow><mrow>T2</mrow></msub></math><span class="ec-lmr-10">).
+<!-- l. 31 --><math display="inline"><mi>p</mi></math><span class="ec-lmr-10">-dimensional
+model (</span><!-- l. 31 --><math display="inline"><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>Q</mi></mrow></msub></math><span class="ec-lmr-10">)
+and those inside (</span><!-- l. 31 --><math display="inline"><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>T</mi><mn>2</mn></mrow></msub></math><span class="ec-lmr-10">).
 Their sum is the L2 cost.</span>
 </span></figcaption><!-- tex4ht:label?: x7-42005r1  -->
 </figure>
@@ -98,13 +91,13 @@ Their sum is the L2 cost.</span>
    A closely related criterion compares adjacent segments directly
 instead of costing them one by one: <span class="ec-lmtt-10x-x-109">KrzanowskiSegmenter</span>
 merges neighbouring segments in the order of the dissimilarity
-<!-- l. 37 --><math display="inline"><mrow>1 −s<mstyle mathvariant="normal"><mtext mathvariant="normal">PCA</mtext></mstyle></mrow></math> of
+<!-- l. 37 --><math display="inline"><mrow><mn>1</mn><mo>−</mo><mi>s</mi><mstyle mathvariant="normal"><mtext mathvariant="normal">PCA</mtext></mstyle></mrow></math> of
 their PCA models, optionally adding a term for the distance of their
 means – the bottom-up form of the similarity-driven merging that
 Dobos and Abonyi used for Fisher matrices (section <a href="#segmentation-by-fisher-information">5.5</a>). On a series
 whose correlation structure switches while the variances stay equal,
-<!-- l. 37 --><math display="inline">Q</math> finds every
-change and <!-- l. 37 --><math display="inline">T2</math>
+<!-- l. 37 --><math display="inline"><mi>Q</mi></math> finds every
+change and <!-- l. 37 --><math display="inline"><mi>T</mi><mn>2</mn></math>
 none, as expected. The loadings of the segment models (fig. <a href="#loadings-of-the-segment-models">5.2</a>) explain the
 segmentation: every segment has its own first principal direction.
    </p><figure class="figure">
@@ -112,7 +105,7 @@ segmentation: every segment has its own first principal direction.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.2. </span></span><span class="content"><span class="ec-lmr-10">First principal direction of the PCA model of every segment found
 by                                                                                                     the</span>
-<!-- l. 39 --><math display="inline">Q</math>
+<!-- l. 39 --><math display="inline"><mi>Q</mi></math>
 <span class="ec-lmr-10">cost. The segments differ in how the four variables load on the common latent
 factor. Produced by </span><span class="ec-lmtt-10">examples/03_latent_segmentation/plot_01_pca_t2_q.py</span><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x7-42020r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/03_latent_segmentation/plot_01_pca_t2_q.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_latent_segmentation/plot_01_pca_t2_q.html" target="_blank" rel="noopener">Example <code>plot_01_pca_t2_q.py</code> in the gallery</a></p></figure>
@@ -120,22 +113,22 @@ factor. Produced by </span><span class="ec-lmtt-10">examples/03_latent_segmentat
 <!-- l. 43 --><p class="noindent">When segments differ in their <span class="ec-lmri-10x-x-109">dynamics </span>– a time constant, a damping, a dead time –
 while their static correlations stay similar, a static PCA model sees little. Dynamic
 PCA [<a id="x7-43001"></a><a id="page.94"></a><a href="#X0-ku1995dpca">46</a>] fits the PCA model to the lag matrix (<a href="02-foundations.html#x4-23001r5">2.5<!-- tex4ht:ref: eq:found:lag  --></a>): an exact dynamic relation such
-as <!-- l. 43 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>k</mrow></msub> = <msub><mrow>a</mrow><mrow>1</mrow></msub><msub><mrow>y</mrow><mrow>k−1</mrow></msub> + <msub><mrow>a</mrow><mrow>2</mrow></msub><msub><mrow>y</mrow><mrow>k−2</mrow></msub> + b<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>u</mrow><mrow>k−1</mrow></msub></mrow></math>
+as <!-- l. 43 --><math display="inline"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>+</mo><mi>b</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>u</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math>
 becomes a static relation among the columns of
-<!-- l. 43 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow>L</mrow></msub></math>,
+<!-- l. 43 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mi>L</mi></mrow></msub></math>,
 i.e. a direction of (near-)zero variance, and a change of the parameters
 rotates this direction. Segmenting with the PCA costs of the lag
 matrix detects changes of the dynamics [<a id="x7-43002"></a><a href="#X0-banko2011dpca">6</a>, <a id="x7-43003"></a><a href="#X0-dobos2012ces">13</a>]. Two details matter in
 practice. First, the initial segments must be long enough for a model of
-<!-- l. 43 --><math display="inline">n(L + 1)</math> variables; the package
-enforces at least <!-- l. 43 --><math display="inline">5n(L + 1)</math>
+<!-- l. 43 --><math display="inline"><mi>n</mi><mo>(</mo><mi>L</mi><mo>+</mo><mn>1</mn><mo>)</mo></math> variables; the package
+enforces at least <!-- l. 43 --><math display="inline"><mn>5</mn><mi>n</mi><mo>(</mo><mi>L</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>
 samples. Second, the number of lags must be chosen. Ku, Storer and Georgakis
 count the near-zero eigenvalues of the lag-matrix covariance and increase
-<!-- l. 43 --><math display="inline">L</math>
+<!-- l. 43 --><math display="inline"><mi>L</mi></math>
 until no new linear relation appears; slow dynamics and step-like inputs
 create approximate relations to which this count is sensitive. The package
 therefore also offers a criterion based on the smallest eigenvalue: the ratio
-<!-- l. 43 --><math display="inline"><mrow><msub><mrow>λ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub>∕<msub><mrow>λ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></math> drops
+<!-- l. 43 --><math display="inline"><mrow><msub><mrow><mi>λ</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>∕</mo><msub><mrow><mi>λ</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></math> drops
 by orders of magnitude at the lag that completes a dynamic relation and only
 slightly at superfluous lags, and the selected lag is the last drop larger than a
 factor (<span class="ec-lmtt-10x-x-109">select_dpca_lag</span>; default factor 8).
@@ -188,22 +181,19 @@ on-line version for monitoring [<a id="x7-44001"></a><a id="page.101"></a><a hre
 updated with every sample, and the Krzanowski similarity between the
 running model and the model of the current segment signals a change. The
 recursive update of the mean and the covariance with a forgetting factor
-<!-- l. 57 --><math display="inline">λ</math> [<a id="x7-44002"></a><a href="#X0-li2000rpca">81</a>]
+<!-- l. 57 --><math display="inline"><mi>λ</mi></math> [<a id="x7-44002"></a><a href="#X0-li2000rpca">81</a>]
 is </p><table class="equation"><tr><td>
 <!-- l. 58 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x7-44003r2"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>t</mrow></msub> =<msub><mrow> <mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>t−1</mrow></msub> + (1 −<msub><mrow>λ</mrow><mrow>t</mrow></msub>)<mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow>t</mrow></msub>,<mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>t</mrow></msub> = <msub><mrow>λ</mrow><mrow>t</mrow></msub>(<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>t−1</mrow></msub> + (1 −<msub><mrow>λ</mrow><mrow>t</mrow></msub>)<mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow>t</mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow>t</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup>),<mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow>
-t</mrow></msub> =<msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub> −<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>t−1</mrow></msub>.
-</mrow></math></td><td class="eq-no">(5.2)</td></tr></table>
-<!-- l. 61 --><p class="noindent">A constant <!-- l. 62 --><math display="inline">λ</math>
+<mstyle class="label" id="x7-44003r2"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><msub><mrow> <mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>(</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mrow><mi>λ</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow><mi>t</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>.</mo></mrow></math></td><td class="eq-no">(5.2)</td></tr></table>
+<!-- l. 61 --><p class="noindent">A constant <!-- l. 62 --><math display="inline"><mi>λ</mi></math>
 trades tracking speed against noise. A variable forgetting factor in the spirit of Fortescue,
 Kershenbaum and Ydstie [<a id="x7-44004"></a><a href="#X0-fortescue1981">82</a>] shortens the memory when a sample is poorly explained: with
-<!-- l. 62 --><math display="inline"><msub><mrow>m</mrow><mrow>t</mrow></msub></math> the Mahalanobis
-distance of <!-- l. 62 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow>t</mrow></msub></math>
-under <!-- l. 62 --><math display="inline"><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>t−1</mrow></msub></math>,
+<!-- l. 62 --><math display="inline"><msub><mrow><mi>m</mi></mrow><mrow><mi>t</mi></mrow></msub></math> the Mahalanobis
+distance of <!-- l. 62 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math>
+under <!-- l. 62 --><math display="inline"><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></math>,
 </p><table class="equation"><tr><td>
 <!-- l. 63 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x7-44005r3"></mstyle><!-- endlabel --><msub><mrow>λ</mrow><mrow>t</mrow></msub> = clip<!-- nolimits -->(1 −(1 −<msub><mrow>λ</mrow><mrow>0</mrow></msub>)<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>m</mrow><mrow>t</mrow></msub>∕n,<mspace class="thickpace" width="0.28em"></mspace><msub><mrow>λ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub>,<mspace class="thickpace" width="0.28em"></mspace><msub><mrow>λ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub>).
-</mrow></math></td><td class="eq-no">(5.3)</td></tr></table>
+<mstyle class="label" id="x7-44005r3"></mstyle><!-- endlabel --><msub><mrow><mi>λ</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mi>clip</mi><!-- nolimits --><mo>(</mo><mn>1</mn><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mrow><mi>λ</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>m</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>∕</mo><mi>n</mi><mo>,</mo><mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mi>λ</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>,</mo><mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mi>λ</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>)</mo><mo>.</mo></mrow></math></td><td class="eq-no">(5.3)</td></tr></table>
 <!-- l. 65 --><p class="noindent">Algorithm <a href="#x7-44006r1">5.1</a> states the detector. Because the recursive model needs some
 samples to follow a change, the detection comes with a delay; the package
 optionally removes it by a retrospective search for the best two-segment split of
@@ -236,21 +226,17 @@ variable   forgetting   factor,   which   drops   after   every   change.   Prod
 <!-- l. 87 --><p class="noindent">Transitions between operating regimes are rarely abrupt. The modified
 Gath–Geva algorithm of Abonyi, Feil, Németh and Árva treats
 segmentation as fuzzy clustering of the time-extended samples
-<!-- l. 87 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow>t</mrow></msub> = <msup><mrow>[t,<msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup>]</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math> [<a id="x7-45001"></a><a id="page.105"></a><a href="#X0-abonyi2003ida">1</a>, <a id="x7-45002"></a><a href="#X0-abonyi2005mgg">2</a>, <a id="x7-45003"></a><a href="#X0-gath1989">83</a>].
-Every cluster <!-- l. 87 --><math display="inline">i</math>
+<!-- l. 87 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><msup><mrow><mo>[</mo><mi>t</mi><mo>,</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><mo>]</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math> [<a id="x7-45001"></a><a id="page.105"></a><a href="#X0-abonyi2003ida">1</a>, <a id="x7-45002"></a><a href="#X0-abonyi2005mgg">2</a>, <a id="x7-45003"></a><a href="#X0-gath1989">83</a>].
+Every cluster <!-- l. 87 --><math display="inline"><mi>i</mi></math>
 is the product of a Gaussian in time, which keeps the cluster contiguous and
 defines a fuzzy set of the segment on the time axis, and a probabilistic PCA
 model of the variables [<a id="x7-45004"></a><a href="#X0-tipping1999ppca">84</a>, <a id="x7-45005"></a><a href="#X0-tipping1999mppca">85</a>], which measures the homogeneity of the segment
 by its latent structure: </p><table class="equation"><tr><td>
 <!-- l. 88 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x7-45006r4"></mstyle><!-- endlabel -->p(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow>t</mrow></msub>∣<msub><mrow>η</mrow><mrow>i</mrow></msub>) = <mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle><mspace class="negthinspace" width="-0.17em"></mspace>(t∣<msubsup><mrow>v</mrow><mrow>i</mrow><mrow>t</mrow></msubsup>,<msubsup><mrow>σ</mrow><mrow>
-i</mrow><mrow>2</mrow></msubsup>)<mspace class="thickpace" width="0.28em"></mspace><mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle><mspace class="negthinspace" width="-0.17em"></mspace>(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>
-t</mrow></msub>∣<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>i</mrow></msub>,<mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow>i</mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow>i</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> + <msubsup><mrow>σ</mrow><mrow>
-x,i</mrow><mrow>2</mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle>).
-</mrow></math></td><td class="eq-no">(5.4)</td></tr></table>
+<mstyle class="label" id="x7-45006r4"></mstyle><!-- endlabel --><mi>p</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>∣</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo><mo>=</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle><mspace class="negthinspace" width="-0.17em"></mspace><mo>(</mo><mi>t</mi><mo>∣</mo><msubsup><mrow><mi>v</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>t</mi></mrow></msubsup><mo>,</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>)</mo><mspace class="thickpace" width="0.28em"></mspace><mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle><mspace class="negthinspace" width="-0.17em"></mspace><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>∣</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow><mi>i</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><mo>+</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>x</mi><mo>,</mo><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle><mo>)</mo><mo>.</mo></mrow></math></td><td class="eq-no">(5.4)</td></tr></table>
 <!-- l. 90 --><p class="noindent">The memberships follow the Gath–Geva (fuzzy maximum likelihood) iteration with
-distances <!-- l. 91 --><math display="inline"><mrow><msubsup><mrow>D</mrow><mrow>it</mrow><mrow>2</mrow></msubsup> = 1∕(<msub><mrow>α</mrow><mrow>i</mrow></msub><mspace class="thinspace" width="0.17em"></mspace>p(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow>t</mrow></msub>∣<msub><mrow>η</mrow><mrow>i</mrow></msub>))</mrow></math>,
-where <!-- l. 91 --><math display="inline"><msub><mrow>α</mrow><mrow>i</mrow></msub></math>
+distances <!-- l. 91 --><math display="inline"><mrow><msubsup><mrow><mi>D</mi></mrow><mrow><mi>it</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>=</mo><mn>1</mn><mo>∕</mo><mo>(</mo><msub><mrow><mi>α</mi></mrow><mrow><mi>i</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mi>p</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>∣</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo><mo>)</mo></mrow></math>,
+where <!-- l. 91 --><math display="inline"><msub><mrow><mi>α</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 are the cluster priors. The number of segments is chosen by compatible cluster
 merging: adjacent clusters with similar PPCA subspaces and overlapping time
 fuzzy sets are merged (algorithm <a href="#x7-45007r2">5.2</a>). The package adds two safeguards learned
@@ -291,22 +277,18 @@ parts of a historical record are those that carry information on the model
 parameters. Optimal experiment design measures this information by the Fisher
 information matrix [<a id="x7-46001"></a><a id="page.109"></a><a href="#X0-franceschini2008">86</a>]; Dobos, Bankó and Abonyi turned it into a
 segmentation criterion [<a id="x7-46002"></a><a href="#X0-dobos2009ishr">11</a>, <a id="x7-46003"></a><a href="#X0-dobos2010acta">12</a>, <a id="x7-46004"></a><a href="#X0-dobos2013ces">14</a>, <a id="x7-46005"></a><a href="#X0-dobos2010sami">87</a>, <a id="x7-46006"></a><a href="#X0-dobos2011escape">88</a>]. With the output sensitivities
-<!-- l. 111 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>t</mrow></msub> = ∂<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>t</mrow></msub>∕∂<mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow></math>
+<!-- l. 111 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mo>∂</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>∕</mo><mo>∂</mo><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow></math>
 computed along the measured inputs, the information of a segment is
 </p><table class="equation"><tr><td>
 <!-- l. 112 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x7-46007r5"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle>(a,b) =    <mfrac><mrow>1</mrow>
-<mrow>b −a</mrow></mfrac><munderover accent="false" accentunder="false"><mrow>∑
-  </mrow><mrow>t=a</mrow><mrow>b−1</mrow></munderover><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>
-t</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐐</mtext></mstyle><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>
-t</mrow></msub>,
-</mrow></math></td><td class="eq-no">(5.5)</td></tr></table>
+<mstyle class="label" id="x7-46007r5"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>t</mi><mo>=</mo><mi>a</mi></mrow><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow></munderover><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow><mi>t</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐐</mtext></mstyle><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow><mi>t</mi></mrow></msub><mo>,</mo></mrow></math></td><td class="eq-no">(5.5)</td></tr></table>
 <!-- l. 114 --><p class="noindent">where <!-- l. 115 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐐</mtext></mstyle></math> is
 the inverse covariance of the measurement errors. Scalar OED criteria summarize it:
-<!-- l. 115 --><math display="inline"><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->det<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow></math> (D-criterion),
-the trace of <!-- l. 115 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow><mrow>−1</mrow></msup></math>
+<!-- l. 115 --><math display="inline"><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mi>det</mi><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow></math> (D-criterion),
+the trace of <!-- l. 115 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>
 (A), the smallest eigenvalue, and the condition number
-<!-- l. 115 --><math display="inline"><mrow><msub><mrow>λ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub>∕<msub><mrow>λ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></mrow></math>, the
+<!-- l. 115 --><math display="inline"><mrow><msub><mrow><mi>λ</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>∕</mo><msub><mrow><mi>λ</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></mrow></math>, the
 modified E-criterion of Bernaerts et al. [<a id="x7-46008"></a><a href="#X0-bernaerts2002">89</a>]. Two segmentation principles are
 implemented (<span class="ec-lmtt-10x-x-109">FisherSegmenter</span>). The <span class="ec-lmri-10x-x-109">criterion </span>method computes a criterion in
 a moving window – the “evaluating time series” of Dobos et al. – and segments it
@@ -345,8 +327,8 @@ combinations [<a href="#X0-dobos2013ces">14</a>]. Sensitivities come from the mo
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.7.    </span></span><span class="content"><span class="ec-lmr-10">Segmentation    of    an    operating    record    of    the    methyl
 methacrylate   polymerization   reactor   [</span><a href="#X0-doyle1995mma"><span class="ec-lmr-10">90</span></a><span class="ec-lmr-10">]   by   Fisher   information.   From
 top:   initiator   flow,   number-average   molecular   weight,   and   the   windowed</span>
-<!-- l. 119 --><math display="inline"><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->det<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow></math>
-<span class="ec-lmr-10">of the kinetic parameters </span><!-- l. 119 --><math display="inline"><mrow><msub><mrow>k</mrow><mrow>p</mrow></msub>,<msub><mrow>k</mrow><mrow>I</mrow></msub>,<msub><mrow>k</mrow><mrow>fm</mrow></msub></mrow></math><span class="ec-lmr-10">.
+<!-- l. 119 --><math display="inline"><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mi>det</mi><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow></math>
+<span class="ec-lmr-10">of the kinetic parameters </span><!-- l. 119 --><math display="inline"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mi>p</mi></mrow></msub><mo>,</mo><msub><mrow><mi>k</mi></mrow><mrow><mi>I</mi></mrow></msub><mo>,</mo><msub><mrow><mi>k</mi></mrow><mrow><mi>fm</mi></mrow></msub></mrow></math><span class="ec-lmr-10">.
 The     excitation     period     and     the     grade     transition     carry     the
 information;    constant    operation    adds    almost    nothing.    Produced    by
 </span><span class="ec-lmtt-10">examples/03_latent_segmentation/plot_05_fisher_mma.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x7-46027r7  -->
@@ -382,9 +364,9 @@ by </span><span class="ec-lmtt-10">examples/03_latent_segmentation/plot_06_energ
 <!-- l. 129 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Latent-variable segmentation</span>
 </p><!-- l. 130 --><p class="indent">   A segment is homogeneous if one latent-variable model
 describes it. The PCA costs sum the eigenvalues outside
-(<!-- l. 130 --><math display="inline">Q</math>, correlation
-structure) or inside (<!-- l. 130 --><math display="inline">T2</math>,
-drift) a <!-- l. 130 --><math display="inline">p</math>-component
+(<!-- l. 130 --><math display="inline"><mi>Q</mi></math>, correlation
+structure) or inside (<!-- l. 130 --><math display="inline"><mi>T</mi><mn>2</mn></math>,
+drift) a <!-- l. 130 --><math display="inline"><mi>p</mi></math>-component
 model; on the lag matrix they detect changes of the dynamics, with the lag
 chosen from the smallest eigenvalue. Recursive PCA with a variable forgetting
 factor and the Krzanowski similarity segments a stream on line, and a

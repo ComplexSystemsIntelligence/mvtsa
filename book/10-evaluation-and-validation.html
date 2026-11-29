@@ -36,15 +36,15 @@ mistakes.
 </p>
 </div>
 <h3 class="sectionHead"><span class="titlemark">10.1   </span> <a id="x12-8800010.1"></a>Segmentation metrics</h3>
-<!--l. 9--><p class="noindent">Let <!--l. 9--><math display="inline"><mstyle mathvariant="script">T</mstyle></math> be the
-true and <!--l. 9--><math display="inline"><mstyle mathvariant="script">P</mstyle></math>
+<!--l. 9--><p class="noindent">Let <!--l. 9--><math display="inline"><mstyle mathvariant="script"><mi>T</mi></mstyle></math> be the
+true and <!--l. 9--><math display="inline"><mstyle mathvariant="script"><mi>P</mi></mstyle></math>
 the predicted change points of a series of length
-<!--l. 9--><math display="inline">T</math>.
+<!--l. 9--><math display="inline"><mi>T</mi></math>.
    
 </p>
 <!--l. 11--><p class="noindent"><span class="paragraphHead"> <a id="x12-89000"></a><span class="ec-lmbx-10x-x-109">Detection.</span></span>
    A predicted change point is a true positive if it lies within a margin
-<!--l. 11--><math display="inline">M</math> of a
+<!--l. 11--><math display="inline"><mi>M</mi></math> of a
 true one that has not been matched yet; greedy matching in the order of the
 distances makes the matching one-to-one. Precision, recall and their harmonic
 mean, the F1 score, follow [<a id="x12-89001"></a><a id="page.203"></a><a href="#X0-vandenburg2020cpd">31</a>] (<span class="ec-lmtt-10x-x-109">change_point_scores</span>).
@@ -52,18 +52,16 @@ mean, the F1 score, follow [<a id="x12-89001"></a><a id="page.203"></a><a href="
 </p>
 <!--l. 13--><p class="noindent"><span class="paragraphHead"> <a id="x12-90000"></a><span class="ec-lmbx-10x-x-109">Overlap.</span></span>
    The covering of the true segmentation
-<!--l. 13--><math display="inline">G</math> by the
+<!--l. 13--><math display="inline"><mi>G</mi></math> by the
                                                                      
 
                                                                      
-predicted one <!--l. 13--><math display="inline">G′</math>,
+predicted one <!--l. 13--><math display="inline"><mi>G</mi><mo>′</mo></math>,
 </p><table class="equation"><tr><td>
 <!--l. 14--><math class="equation" display="block">
-<mstyle class="label" id="x12-90001r1"></mstyle><!--endlabel-->C(G,G′) = <mfrac><mrow>1</mrow>
-<mrow>T</mrow></mfrac><msub><mrow>∑
-   </mrow><mrow>A∈G</mrow></msub>|A|<msub><mrow>max </mrow><mrow>A′∈G′</mrow></msub><mfrac><mrow>|A ∩A′|</mrow>
-<mrow>|A ∪A′|</mrow></mfrac>,
-</math></td><td class="eq-no">(10.1)</td></tr></table>
+<mstyle class="label" id="x12-90001r1"></mstyle><!--endlabel--><mi>C</mi><mo>(</mo><mi>G</mi><mo>,</mo><mi>G</mi><mo>′</mo><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>T</mi></mrow></mfrac><msub><mrow><mo>∑</mo></mrow><mrow><mi>A</mi><mo>∈</mo><mi>G</mi></mrow></msub><mo>|</mo><mi>A</mi><mo>|</mo><msub><mrow><mi>max</mi></mrow><mrow><mi>A</mi><mo>′</mo><mo>∈</mo><mi>G</mi><mo>′</mo></mrow></msub><mfrac><mrow><mo>|</mo><mi>A</mi><mo>∩</mo><mi>A</mi><mo>′</mo><mo>|</mo></mrow>
+<mrow><mo>|</mo><mi>A</mi><mo>∪</mo><mi>A</mi><mo>′</mo><mo>|</mo></mrow></mfrac><mo>,</mo></math></td><td class="eq-no">(10.1)</td></tr></table>
 <!--l. 16--><p class="noindent">weights the best Jaccard overlap of every true segment by its length [<a id="x12-90002"></a><a id="page.204"></a><a href="#X0-vandenburg2020cpd">31</a>,
 <a id="x12-90003"></a><a href="#X0-arbelaez2011covering">138</a>] (<span class="ec-lmtt-10x-x-109">covering</span>). It needs no margin and degrades gracefully with small
 shifts.
@@ -72,10 +70,9 @@ shifts.
 <!--l. 19--><p class="noindent"><span class="paragraphHead"> <a id="x12-91000"></a><span class="ec-lmbx-10x-x-109">Boundary error.</span></span>
    The Hausdorff distance </p><table class="equation"><tr><td>
 <!--l. 20--><math class="equation" display="block">
-<mstyle class="label" id="x12-91001r2"></mstyle><!--endlabel-->H(<mstyle mathvariant="script">T</mstyle>,<mstyle mathvariant="script">P</mstyle>) = max{<msub><mrow>max </mrow><mrow>t∈<mstyle mathvariant="script">T</mstyle></mrow></msub><msub><mrow> min </mrow><mrow>p∈<mstyle mathvariant="script">P</mstyle></mrow></msub>|t −p|,<mspace class="thickpace" width="0.28em"></mspace><msub><mrow>max </mrow><mrow>p∈<mstyle mathvariant="script">P</mstyle></mrow></msub><msub><mrow> min </mrow><mrow>t∈<mstyle mathvariant="script">T</mstyle></mrow></msub>|t −p|}
-</math></td><td class="eq-no">(10.2)</td></tr></table>
+<mstyle class="label" id="x12-91001r2"></mstyle><!--endlabel--><mi>H</mi><mo>(</mo><mstyle mathvariant="script"><mi>T</mi></mstyle><mo>,</mo><mstyle mathvariant="script"><mi>P</mi></mstyle><mo>)</mo><mo>=</mo><mi>max</mi><mo>{</mo><msub><mrow><mi>max</mi></mrow><mrow><mi>t</mi><mo>∈</mo><mstyle mathvariant="script"><mi>T</mi></mstyle></mrow></msub><msub><mrow><mi>min</mi></mrow><mrow><mi>p</mi><mo>∈</mo><mstyle mathvariant="script"><mi>P</mi></mstyle></mrow></msub><mo>|</mo><mi>t</mi><mo>−</mo><mi>p</mi><mo>|</mo><mo>,</mo><mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mi>max</mi></mrow><mrow><mi>p</mi><mo>∈</mo><mstyle mathvariant="script"><mi>P</mi></mstyle></mrow></msub><msub><mrow><mi>min</mi></mrow><mrow><mi>t</mi><mo>∈</mo><mstyle mathvariant="script"><mi>T</mi></mstyle></mrow></msub><mo>|</mo><mi>t</mi><mo>−</mo><mi>p</mi><mo>|</mo><mo>}</mo></math></td><td class="eq-no">(10.2)</td></tr></table>
 <!--l. 22--><p class="noindent">is the worst boundary error; the annotation error
-<!--l. 23--><math display="inline">|<mspace class="thinspace" width="0.17em"></mspace>|<mstyle mathvariant="script">P</mstyle>|−|<mstyle mathvariant="script">T</mstyle>|<mspace class="thinspace" width="0.17em"></mspace>|</math>
+<!--l. 23--><math display="inline"><mo>|</mo><mspace class="thinspace" width="0.17em"></mspace><mo>|</mo><mstyle mathvariant="script"><mi>P</mi></mstyle><mo>|</mo><mo>−</mo><mo>|</mo><mstyle mathvariant="script"><mi>T</mi></mstyle><mo>|</mo><mspace class="thinspace" width="0.17em"></mspace><mo>|</mo></math>
 compares the numbers of change points; the mean boundary error averages the
 distances of matched pairs.
    
@@ -137,11 +134,11 @@ entropy measure how crisp the memberships are (<span class="ec-lmtt-10x-x-109">p
 <!--l. 39--><p class="noindent">A distance measure is evaluated by how well it retrieves objects of the same class. The
 leave-one-out 1-NN accuracy is the standard number (<span class="ec-lmtt-10x-x-109">knn_accuracy</span>). Bankó used a
 finer view [<a id="x12-94001"></a><a id="page.208"></a><a href="#X0-banko2015phd">8</a>]: for every query the other objects are ranked by distance, and when the
-<!--l. 39--><math display="inline">r</math>-th object of the query’s
-class is reached after <!--l. 39--><math display="inline">k</math>
+<!--l. 39--><math display="inline"><mi>r</mi></math>-th object of the query’s
+class is reached after <!--l. 39--><math display="inline"><mi>k</mi></math>
 retrieved objects, the precision at recall level
-<!--l. 39--><math display="inline">r</math> is
-<!--l. 39--><math display="inline">r∕k</math>; averaging
+<!--l. 39--><math display="inline"><mi>r</mi></math> is
+<!--l. 39--><math display="inline"><mi>r</mi><mo>∕</mo><mi>k</mi></math>; averaging
 over the queries gives a precision–recall curve (<span class="ec-lmtt-10x-x-109">precision_recall_curve_knn</span>,
 fig. <a href="08-correlation-based-and-segment-level.html#x10-73023r3">8.3</a>). The mean average precision summarizes the curve in one number
 (<span class="ec-lmtt-10x-x-109">mean_average_precision</span>); it rewards measures that rank <span class="ec-lmri-10x-x-109">all </span>objects of a class
@@ -208,17 +205,16 @@ the true changes.
 and a statistical test. The <span class="ec-lmtt-10x-x-109">Benchmark </span>class runs every method on every
 data set, records the metrics and the run times, and keeps going when a
 method fails. The Friedman test checks whether the average ranks of
-<!--l. 53--><math display="inline">k</math> methods
-on <!--l. 53--><math display="inline">N</math>
+<!--l. 53--><math display="inline"><mi>k</mi></math> methods
+on <!--l. 53--><math display="inline"><mi>N</mi></math>
 data sets differ at all; if they do, the Nemenyi test declares two methods
 different when their average ranks differ by more than the critical difference
 </p><table class="equation"><tr><td>
 <!--l. 54--><math class="equation" display="block">
-<mstyle class="label" id="x12-96001r3"></mstyle><!--endlabel--><mstyle mathvariant="normal">CD</mstyle> = <msub><mrow>q</mrow><mrow>α</mrow></msub><msqrt><mrow><mfrac><mrow>k(k + 1)</mrow>
-<mrow>6N</mrow></mfrac></mrow></msqrt>   ,
-</math></td><td class="eq-no">(10.3)</td></tr></table>
-<!--l. 56--><p class="noindent">where <!--l. 57--><math display="inline"><msub><mrow>q</mrow><mrow>α</mrow></msub></math> is the studentized
-range statistic divided by <!--l. 57--><math display="inline"><msqrt><mrow>2</mrow></msqrt></math>
+<mstyle class="label" id="x12-96001r3"></mstyle><!--endlabel--><mstyle mathvariant="normal"><mi>CD</mi></mstyle><mo>=</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>α</mi></mrow></msub><msqrt><mrow><mfrac><mrow><mi>k</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow>
+<mrow><mn>6</mn><mi>N</mi></mrow></mfrac></mrow></msqrt><mo>,</mo></math></td><td class="eq-no">(10.3)</td></tr></table>
+<!--l. 56--><p class="noindent">where <!--l. 57--><math display="inline"><msub><mrow><mi>q</mi></mrow><mrow><mi>α</mi></mrow></msub></math> is the studentized
+range statistic divided by <!--l. 57--><math display="inline"><msqrt><mrow><mn>2</mn></mrow></msqrt></math>
 [<a id="x12-96002"></a><a id="page.212"></a><a href="#X0-demsar2006">141</a>] (<span class="ec-lmtt-10x-x-109">friedman_nemenyi</span>). The critical-difference diagram draws the ranks with
 bars joining methods that do not differ significantly (fig. <a href="#x12-96016r3">10.3</a>). Because post-hoc
 tests on mean ranks depend on the other methods of the comparison [<a id="x12-96003"></a><a href="#X0-benavoli2016">142</a>],
