@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_precision\_recall
+=================================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_precision_recall
+
+.. include:: mvtsa.viz.plot_precision_recall.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

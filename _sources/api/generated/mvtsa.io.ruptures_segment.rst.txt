@@ -1,0 +1,12 @@
+﻿mvtsa.io.ruptures\_segment
+==========================
+
+.. currentmodule:: mvtsa.io
+
+.. autofunction:: ruptures_segment
+
+.. include:: mvtsa.io.ruptures_segment.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

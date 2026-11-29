@@ -1,0 +1,55 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_06_correlation_warping_sg_execution_times:
+
+
+Computation times
+=================
+**01:35.639** total execution time for 7 files **from auto_examples/06_correlation_warping**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_06_mixed_segments.py` (``plot_06_mixed_segments.py``)
+     - 00:50.489
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_05_pla_mdpla.py` (``plot_05_pla_mdpla.py``)
+     - 00:20.004
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_04_japanese_vowels.py` (``plot_04_japanese_vowels.py``)
+     - 00:11.088
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_01_cbdtw_signatures.py` (``plot_01_cbdtw_signatures.py``)
+     - 00:06.238
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_02_correlation_sequences.py` (``plot_02_correlation_sequences.py``)
+     - 00:06.080
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_03_dynamic_cbdtw.py` (``plot_03_dynamic_cbdtw.py``)
+     - 00:01.565
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_07_episodes.py` (``plot_07_episodes.py``)
+     - 00:00.175
+     - 0.0

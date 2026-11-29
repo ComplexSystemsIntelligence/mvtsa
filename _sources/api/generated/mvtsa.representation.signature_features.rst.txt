@@ -1,0 +1,12 @@
+﻿mvtsa.representation.signature\_features
+========================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: signature_features
+
+.. include:: mvtsa.representation.signature_features.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

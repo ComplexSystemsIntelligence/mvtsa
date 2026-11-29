@@ -1,0 +1,12 @@
+﻿mvtsa.representation.triangular\_episodes
+=========================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: triangular_episodes
+
+.. include:: mvtsa.representation.triangular_episodes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

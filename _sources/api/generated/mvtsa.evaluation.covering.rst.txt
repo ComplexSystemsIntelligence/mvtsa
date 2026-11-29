@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.covering
+=========================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: covering
+
+.. include:: mvtsa.evaluation.covering.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

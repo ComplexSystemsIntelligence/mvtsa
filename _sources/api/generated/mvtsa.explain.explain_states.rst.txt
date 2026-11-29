@@ -1,0 +1,12 @@
+﻿mvtsa.explain.explain\_states
+=============================
+
+.. currentmodule:: mvtsa.explain
+
+.. autofunction:: explain_states
+
+.. include:: mvtsa.explain.explain_states.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

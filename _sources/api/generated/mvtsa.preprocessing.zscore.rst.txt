@@ -1,0 +1,12 @@
+﻿mvtsa.preprocessing.zscore
+==========================
+
+.. currentmodule:: mvtsa.preprocessing
+
+.. autofunction:: zscore
+
+.. include:: mvtsa.preprocessing.zscore.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

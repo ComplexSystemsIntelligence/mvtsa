@@ -1,0 +1,12 @@
+﻿mvtsa.preprocessing.fill\_missing
+=================================
+
+.. currentmodule:: mvtsa.preprocessing
+
+.. autofunction:: fill_missing
+
+.. include:: mvtsa.preprocessing.fill_missing.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

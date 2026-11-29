@@ -1,0 +1,12 @@
+﻿mvtsa.representation.gramian\_angular\_field
+============================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: gramian_angular_field
+
+.. include:: mvtsa.representation.gramian_angular_field.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

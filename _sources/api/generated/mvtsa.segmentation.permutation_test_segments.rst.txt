@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.permutation\_test\_segments
+==============================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: permutation_test_segments
+
+.. include:: mvtsa.segmentation.permutation_test_segments.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

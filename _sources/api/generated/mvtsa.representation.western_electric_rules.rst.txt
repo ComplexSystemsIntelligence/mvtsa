@@ -1,0 +1,12 @@
+﻿mvtsa.representation.western\_electric\_rules
+=============================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: western_electric_rules
+
+.. include:: mvtsa.representation.western_electric_rules.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

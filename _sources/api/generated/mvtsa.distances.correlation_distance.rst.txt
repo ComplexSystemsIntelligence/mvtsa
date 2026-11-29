@@ -1,0 +1,12 @@
+﻿mvtsa.distances.correlation\_distance
+=====================================
+
+.. currentmodule:: mvtsa.distances
+
+.. autofunction:: correlation_distance
+
+.. include:: mvtsa.distances.correlation_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

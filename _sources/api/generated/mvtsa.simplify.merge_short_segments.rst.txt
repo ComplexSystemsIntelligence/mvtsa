@@ -1,0 +1,12 @@
+﻿mvtsa.simplify.merge\_short\_segments
+=====================================
+
+.. currentmodule:: mvtsa.simplify
+
+.. autofunction:: merge_short_segments
+
+.. include:: mvtsa.simplify.merge_short_segments.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

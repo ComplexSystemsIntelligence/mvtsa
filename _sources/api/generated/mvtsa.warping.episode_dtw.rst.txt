@@ -1,0 +1,12 @@
+﻿mvtsa.warping.episode\_dtw
+==========================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: episode_dtw
+
+.. include:: mvtsa.warping.episode_dtw.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

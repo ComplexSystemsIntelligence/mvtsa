@@ -1,0 +1,12 @@
+﻿mvtsa.simplify.reduce\_components
+=================================
+
+.. currentmodule:: mvtsa.simplify
+
+.. autofunction:: reduce_components
+
+.. include:: mvtsa.simplify.reduce_components.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

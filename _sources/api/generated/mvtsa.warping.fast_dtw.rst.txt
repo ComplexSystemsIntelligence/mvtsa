@@ -1,0 +1,12 @@
+﻿mvtsa.warping.fast\_dtw
+=======================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: fast_dtw
+
+.. include:: mvtsa.warping.fast_dtw.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

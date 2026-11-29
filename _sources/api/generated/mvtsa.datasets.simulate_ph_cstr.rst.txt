@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.simulate\_ph\_cstr
+=================================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: simulate_ph_cstr
+
+.. include:: mvtsa.datasets.simulate_ph_cstr.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

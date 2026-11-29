@@ -1,0 +1,12 @@
+﻿mvtsa.mlops.save\_model
+=======================
+
+.. currentmodule:: mvtsa.mlops
+
+.. autofunction:: save_model
+
+.. include:: mvtsa.mlops.save_model.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

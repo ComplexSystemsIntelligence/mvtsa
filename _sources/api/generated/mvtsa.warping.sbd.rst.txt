@@ -1,0 +1,12 @@
+﻿mvtsa.warping.sbd
+=================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: sbd
+
+.. include:: mvtsa.warping.sbd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

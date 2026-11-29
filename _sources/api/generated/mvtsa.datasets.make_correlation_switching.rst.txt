@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.make\_correlation\_switching
+===========================================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: make_correlation_switching
+
+.. include:: mvtsa.datasets.make_correlation_switching.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

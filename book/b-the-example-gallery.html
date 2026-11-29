@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B The example gallery · Segmentation, Warping and Clustering of Multivariate Time Series in Python</title>
+<meta name="description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/mvtsa/book/b-the-example-gallery.html" />
+<meta property="og:title" content="B The example gallery · Segmentation, Warping and Clustering of Multivariate Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/mvtsa/book/b-the-example-gallery.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/mvtsa/book/cover.png" />
+<meta property="og:description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Segmentation, Warping and Clustering of Multivariate Time Series in Python</b><small>The mvtsa toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../mvtsa-book.pdf'>PDF</a><a href='../mvtsa-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-representations.html'><span class='num'>3</span>Representations</a></li><li><a href='04-cost-based-segmentation.html'><span class='num'>4</span>Cost-based segmentation</a></li><li><a href='05-latent-variable-segmentation.html'><span class='num'>5</span>Latent-variable segmentation</a></li><li><a href='06-probabilistic-profile-based-and-state.html'><span class='num'>6</span>Probabilistic, profile-based and state segmentation</a></li><li><a href='07-elastic-similarity.html'><span class='num'>7</span>Elastic similarity</a></li><li><a href='08-correlation-based-and-segment-level.html'><span class='num'>8</span>Correlation-based and segment-level warping</a></li><li><a href='09-clustering.html'><span class='num'>9</span>Clustering</a></li><li><a href='10-evaluation-and-validation.html'><span class='num'>10</span>Evaluation and validation</a></li><li><a href='11-visualization-and-explanation.html'><span class='num'>11</span>Visualization and explanation</a></li><li><a href='12-model-operations.html'><span class='num'>12</span>Model operations</a></li><li><a href='13-case-studies.html'><span class='num'>13</span>Case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li class='current'><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!--l. 1-->
+<h2 class="appendixHead"><span class="titlemark">Appendix B</span><br/> <a id="x17-132000B"></a>The example gallery</h2>
+<div class="box roadmap">
+<!--l. 3--><p class="indent">   Every method of the toolbox has at least one runnable example script. The
+scripts generate or load their own data, explain the method in their comments,
+and end with a study of the main parameters. The same scripts produce the
+gallery of the online documentation, the Jupyter notebooks, and every
+computed figure and code listing of this book. The tables below list them by
+folder of <span class="ec-lmtt-10x-x-109">examples/</span>, with the first figure of the book that each script
+produced.
+</p>
+</div>
+<h3 class="sectionHead"><span class="titlemark">B.1   </span> <a id="x17-133000B.1"></a>First steps: series, segmentations, representations, PCA models</h3>
+<!--l. 7--><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/01_basics/</span>. The methods are described in chapter <a href="01-introduction.html#x3-50001">1</a>.
+</p><!--l. 9--><p class="indent">
+<a id="x17-133001r1"></a></p> <!--l. 10--><div class="longtable"> <table class="longtable" id="TBL-22"><colgroup id="TBL-22-1g"><col id="TBL-22-1"/><col id="TBL-22-2"/><col id="TBL-22-3"/></colgroup>
+<tr id="TBL-22-1-"><td class="td01" colspan="3" id="TBL-22-1-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-22-2-"><td class="td01" id="TBL-22-2-1" style="text-align:left;">
+<!--l. 10--><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-22-2-2" style="text-align:left;">
+<!--l. 10--><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-22-2-3" style="text-align:left;">
+<!--l. 10--><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-22-3-"><td class="td01" colspan="3" id="TBL-22-3-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-22-4-"><td class="td01" id="TBL-22-4-1" style="text-align:left;"><!--l. 10--><p class="noindent"> </p></td>
+</tr><tr id="TBL-22-5-"><td class="td01" id="TBL-22-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-22-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-22-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-22-14-"><td class="td01" id="TBL-22-14-1" style="text-align:left;">
+<!--l. 13--><p class="noindent"><span class="ec-lmtt-10">plot_01_first_steps.py</span> </p></td><td class="td11" id="TBL-22-14-2" style="text-align:left;">
+<!--l. 13--><p class="noindent"><span class="ec-lmr-10">First</span>
+<span class="ec-lmr-10">steps:</span>
+<span class="ec-lmr-10">segment,</span>
+<span class="ec-lmr-10">look,</span>
+<span class="ec-lmr-10">evaluate</span> </p></td><td class="td10" id="TBL-22-14-3" style="text-align:left;">
+<!--l. 13--><p class="noindent"><a href="01-introduction.html#x3-13020r4"><span class="ec-lmr-10">1.4</span><!--tex4ht:ref: fig:intro:first --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-22-15-"><td class="td01" id="TBL-22-15-1" style="text-align:left;">
+<!--l. 14--><p class="noindent"><span class="ec-lmtt-10">plot_02_representations.py</span> </p></td><td class="td11" id="TBL-22-15-2" style="text-align:left;">
+<!--l. 14--><p class="noindent"><span class="ec-lmr-10">Representations:</span>
+<span class="ec-lmr-10">PAA,</span>
+<span class="ec-lmr-10">PLA,</span>
+<span class="ec-lmr-10">SAX,</span>
+<span class="ec-lmr-10">episodes</span> </p></td><td class="td10" id="TBL-22-15-3" style="text-align:left;">
+<!--l. 14--><p class="noindent"><a href="03-representations.html#x5-26011r1"><span class="ec-lmr-10">3.1</span><!--tex4ht:ref: fig:repr:pla --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-22-16-"><td class="td01" id="TBL-22-16-1" style="text-align:left;">
+<!--l. 15--><p class="noindent"><span class="ec-lmtt-10">plot_03_pca_models.py</span> </p></td><td class="td11" id="TBL-22-16-2" style="text-align:left;">
+<!--l. 15--><p class="noindent"><span class="ec-lmr-10">PCA</span>
+<span class="ec-lmr-10">models:</span>
+<span class="ec-lmr-10">T</span><!--l. 15--><math display="inline"><msup><mrow></mrow><mrow>2</mrow></msup></math><span class="ec-lmr-10">,</span>
+<span class="ec-lmr-10">Q</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">similarity</span>
+<span class="ec-lmr-10">factors</span> </p></td><td class="td10" id="TBL-22-16-3" style="text-align:left;">
+<!--l. 15--><p class="noindent"><a href="02-foundations.html#x4-20015r4"><span class="ec-lmr-10">2.4</span><!--tex4ht:ref: fig:found:pcastats --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-22-17-"><td class="td01" id="TBL-22-17-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-22-18-"><td class="td01" id="TBL-22-18-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-22-19-"><td class="td01" id="TBL-22-19-1" style="text-align:left;"><!--l. 16--><p class="noindent"> </p></td>
+</tr><tr id="TBL-22-20-"><td class="td01" id="TBL-22-20-1" style="text-align:left;"><!--l. 16--><p class="noindent"> </p></td>
+</tr><tr id="TBL-22-21-"><td class="td01" id="TBL-22-21-1" style="text-align:left;"><!--l. 16--><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-22-11-"><td class="td01" colspan="3" id="TBL-22-11-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-22-12-"><td class="td01" id="TBL-22-12-1" style="text-align:left;"><!--l. 12--><p class="noindent"> </p></td>
+</tr><tr id="TBL-22-13-"><td class="td01" id="TBL-22-13-1" style="text-align:left;"><!--l. 12--><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<h3 class="sectionHead"><span class="titlemark">B.2   </span> <a id="x17-134000B.2"></a>Cost-based segmentation: costs, searches, number of segments</h3>
+<!--l. 19--><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/02_cost_segmentation/</span>. The methods are described in
+chapter <a href="04-cost-based-segmentation.html#x6-320004">4</a>.
+</p><!--l. 21--><p class="indent">
+<a id="x17-134001r2"></a></p> <!--l. 22--><div class="longtable"> <table class="longtable" id="TBL-23"><colgroup id="TBL-23-1g"><col id="TBL-23-1"/><col id="TBL-23-2"/><col id="TBL-23-3"/></colgroup>
+<tr id="TBL-23-1-"><td class="td01" colspan="3" id="TBL-23-1-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-23-2-"><td class="td01" id="TBL-23-2-1" style="text-align:left;">
+<!--l. 22--><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-23-2-2" style="text-align:left;">
+<!--l. 22--><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-23-2-3" style="text-align:left;">
+<!--l. 22--><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-23-3-"><td class="td01" colspan="3" id="TBL-23-3-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-23-4-"><td class="td01" id="TBL-23-4-1" style="text-align:left;"><!--l. 22--><p class="noindent"> </p></td>
+</tr><tr id="TBL-23-5-"><td class="td01" id="TBL-23-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-23-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-23-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-23-14-"><td class="td01" id="TBL-23-14-1" style="text-align:left;">
+<!--l. 25--><p class="noindent"><span class="ec-lmtt-10">plot_01_costs_and_search.py</span> </p></td><td class="td11" id="TBL-23-14-2" style="text-align:left;">
+<!--l. 25--><p class="noindent"><span class="ec-lmr-10">Costs</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">search</span>
+<span class="ec-lmr-10">strategies</span> </p></td><td class="td10" id="TBL-23-14-3" style="text-align:left;">
+<!--l. 25--><p class="noindent"><a href="04-cost-based-segmentation.html#x6-36030r1"><span class="ec-lmr-10">4.1</span><!--tex4ht:ref: fig:cost:search --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-23-15-"><td class="td01" id="TBL-23-15-1" style="text-align:left;">
+<!--l. 26--><p class="noindent"><span class="ec-lmtt-10">plot_02_segmentogram.py</span> </p></td><td class="td11" id="TBL-23-15-2" style="text-align:left;">
+<!--l. 26--><p class="noindent"><span class="ec-lmr-10">The</span>
+<span class="ec-lmr-10">merge</span>
+<span class="ec-lmr-10">hierarchy:</span>
+<span class="ec-lmr-10">segmentogram</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">persistence</span> </p></td><td class="td10" id="TBL-23-15-3" style="text-align:left;">
+<!--l. 26--><p class="noindent"><a href="04-cost-based-segmentation.html#x6-39011r2"><span class="ec-lmr-10">4.2</span><!--tex4ht:ref: fig:cost:segmentogram --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-23-16-"><td class="td01" id="TBL-23-16-1" style="text-align:left;">
+<!--l. 27--><p class="noindent"><span class="ec-lmtt-10">plot_03_number_of_segments.py</span> </p> </td><td class="td11" id="TBL-23-16-2" style="text-align:left;">
+<!--l. 27--><p class="noindent"><span class="ec-lmr-10">How</span>
+<span class="ec-lmr-10">many</span>
+<span class="ec-lmr-10">segments?</span> </p></td><td class="td10" id="TBL-23-16-3" style="text-align:left;">
+<!--l. 27--><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-23-17-"><td class="td01" id="TBL-23-17-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-23-18-"><td class="td01" id="TBL-23-18-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-23-19-"><td class="td01" id="TBL-23-19-1" style="text-align:left;"><!--l. 28--><p class="noindent"> </p></td>
+</tr><tr id="TBL-23-20-"><td class="td01" id="TBL-23-20-1" style="text-align:left;"><!--l. 28--><p class="noindent"> </p></td>
+</tr><tr id="TBL-23-21-"><td class="td01" id="TBL-23-21-1" style="text-align:left;"><!--l. 28--><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-23-11-"><td class="td01" colspan="3" id="TBL-23-11-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-23-12-"><td class="td01" id="TBL-23-12-1" style="text-align:left;"><!--l. 24--><p class="noindent"> </p></td>
+</tr><tr id="TBL-23-13-"><td class="td01" id="TBL-23-13-1" style="text-align:left;"><!--l. 24--><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<h3 class="sectionHead"><span class="titlemark">B.3   </span> <a id="x17-135000B.3"></a>Latent-variable segmentation: PCA, dynamic PCA, recursive PCA,
+fuzzy and Fisher segmentation</h3>
+<!--l. 31--><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/03_latent_segmentation/</span>. The methods are described in
+chapter <a href="05-latent-variable-segmentation.html#x7-410005">5</a>.
+</p><!--l. 33--><p class="indent">
+<a id="x17-135001r3"></a></p> <!--l. 34--><div class="longtable"> <table class="longtable" id="TBL-24"><colgroup id="TBL-24-1g"><col id="TBL-24-1"/><col id="TBL-24-2"/><col id="TBL-24-3"/></colgroup>
+<tr id="TBL-24-1-"><td class="td01" colspan="3" id="TBL-24-1-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-24-2-"><td class="td01" id="TBL-24-2-1" style="text-align:left;">
+<!--l. 34--><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-24-2-2" style="text-align:left;">
+<!--l. 34--><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-24-2-3" style="text-align:left;">
+<!--l. 34--><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-24-3-"><td class="td01" colspan="3" id="TBL-24-3-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-24-4-"><td class="td01" id="TBL-24-4-1" style="text-align:left;"><!--l. 34--><p class="noindent"> </p></td>
+</tr><tr id="TBL-24-5-"><td class="td01" id="TBL-24-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-24-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-24-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-24-14-"><td class="td01" id="TBL-24-14-1" style="text-align:left;">
+<!--l. 37--><p class="noindent"><span class="ec-lmtt-10">plot_01_pca_t2_q.py</span> </p></td><td class="td11" id="TBL-24-14-2" style="text-align:left;">
+<!--l. 37--><p class="noindent"><span class="ec-lmr-10">PCA</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">with</span>
+<span class="ec-lmr-10">the</span>
+<span class="ec-lmr-10">T</span><!--l. 37--><math display="inline"><msup><mrow></mrow><mrow>2</mrow></msup></math>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">Q</span>
+<span class="ec-lmr-10">statistics</span> </p></td><td class="td10" id="TBL-24-14-3" style="text-align:left;">
+<!--l. 37--><p class="noindent"><a href="05-latent-variable-segmentation.html#x7-42020r2"><span class="ec-lmr-10">5.2</span><!--tex4ht:ref: fig:latent:loadings --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-24-15-"><td class="td01" id="TBL-24-15-1" style="text-align:left;">
+<!--l. 38--><p class="noindent"><span class="ec-lmtt-10">plot_02_dynamic_pca.py</span> </p></td><td class="td11" id="TBL-24-15-2" style="text-align:left;">
+<!--l. 38--><p class="noindent"><span class="ec-lmr-10">Dynamic</span>
+<span class="ec-lmr-10">PCA</span>
+<span class="ec-lmr-10">segmentation</span> </p></td><td class="td10" id="TBL-24-15-3" style="text-align:left;">
+<!--l. 38--><p class="noindent"><a href="05-latent-variable-segmentation.html#x7-43026r3"><span class="ec-lmr-10">5.3</span><!--tex4ht:ref: fig:latent:dpca --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-24-16-"><td class="td01" id="TBL-24-16-1" style="text-align:left;">
+<!--l. 39--><p class="noindent"><span class="ec-lmtt-10">plot_03_recursive_pca.py</span> </p></td><td class="td11" id="TBL-24-16-2" style="text-align:left;">
+<!--l. 39--><p class="noindent"><span class="ec-lmr-10">On-line</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">with</span>
+<span class="ec-lmr-10">recursive</span>
+<span class="ec-lmr-10">PCA</span> </p></td><td class="td10" id="TBL-24-16-3" style="text-align:left;">
+<!--l. 39--><p class="noindent"><a href="05-latent-variable-segmentation.html#x7-44028r5"><span class="ec-lmr-10">5.5</span><!--tex4ht:ref: fig:latent:rpca --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-24-17-"><td class="td01" id="TBL-24-17-1" style="text-align:left;">
+<!--l. 40--><p class="noindent"><span class="ec-lmtt-10">plot_04_fuzzy_segmentation.py</span> </p> </td><td class="td11" id="TBL-24-17-2" style="text-align:left;">
+<!--l. 40--><p class="noindent"><span class="ec-lmr-10">Fuzzy</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">with</span>
+<span class="ec-lmr-10">the</span>
+<span class="ec-lmr-10">modified</span>
+<span class="ec-lmr-10">Gath–Geva</span>
+<span class="ec-lmr-10">algorithm</span> </p></td><td class="td10" id="TBL-24-17-3" style="text-align:left;">
+<!--l. 40--><p class="noindent"><a href="05-latent-variable-segmentation.html#x7-45033r6"><span class="ec-lmr-10">5.6</span><!--tex4ht:ref: fig:latent:gg --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-24-18-"><td class="td01" id="TBL-24-18-1" style="text-align:left;">
+<!--l. 41--><p class="noindent"><span class="ec-lmtt-10">plot_05_fisher_mma.py</span> </p></td><td class="td11" id="TBL-24-18-2" style="text-align:left;">
+<!--l. 41--><p class="noindent"><span class="ec-lmr-10">Informative</span>
+<span class="ec-lmr-10">segments</span>
+<span class="ec-lmr-10">for</span>
+<span class="ec-lmr-10">parameter</span>
+<span class="ec-lmr-10">estimation</span>
+<span class="ec-lmr-10">(MMA</span>
+<span class="ec-lmr-10">polymerization)</span> </p></td><td class="td10" id="TBL-24-18-3" style="text-align:left;">
+<!--l. 41--><p class="noindent"><a href="05-latent-variable-segmentation.html#x7-46027r7"><span class="ec-lmr-10">5.7</span><!--tex4ht:ref: fig:latent:fisher --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-24-19-"><td class="td01" id="TBL-24-19-1" style="text-align:left;">
+<!--l. 42--><p class="noindent"><span class="ec-lmtt-10">plot_06_energy_regression.py</span> </p></td><td class="td11" id="TBL-24-19-2" style="text-align:left;">
+<!--l. 42--><p class="noindent"><span class="ec-lmr-10">Operating</span>
+<span class="ec-lmr-10">ranges</span>
+<span class="ec-lmr-10">of</span>
+<span class="ec-lmr-10">an</span>
+<span class="ec-lmr-10">energy</span>
+<span class="ec-lmr-10">indicator</span> </p></td><td class="td10" id="TBL-24-19-3" style="text-align:left;">
+<!--l. 42--><p class="noindent"><a href="05-latent-variable-segmentation.html#x7-47011r8"><span class="ec-lmr-10">5.8</span><!--tex4ht:ref: fig:latent:energy --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-24-20-"><td class="td01" id="TBL-24-20-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-24-21-"><td class="td01" id="TBL-24-21-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-24-22-"><td class="td01" id="TBL-24-22-1" style="text-align:left;"><!--l. 43--><p class="noindent"> </p></td>
+</tr><tr id="TBL-24-23-"><td class="td01" id="TBL-24-23-1" style="text-align:left;"><!--l. 43--><p class="noindent"> </p></td>
+</tr><tr id="TBL-24-24-"><td class="td01" id="TBL-24-24-1" style="text-align:left;"><!--l. 43--><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-24-11-"><td class="td01" colspan="3" id="TBL-24-11-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-24-12-"><td class="td01" id="TBL-24-12-1" style="text-align:left;"><!--l. 36--><p class="noindent"> </p></td>
+</tr><tr id="TBL-24-13-"><td class="td01" id="TBL-24-13-1" style="text-align:left;"><!--l. 36--><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<h3 class="sectionHead"><span class="titlemark">B.4   </span> <a id="x17-136000B.4"></a>Probabilistic, profile-based and state segmentation</h3>
+<!--l. 46--><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/04_modern_segmentation/</span>. The methods are described in
+chapter <a href="06-probabilistic-profile-based-and-state.html#x8-480006">6</a>.
+</p><!--l. 48--><p class="indent">
+<a id="x17-136001r4"></a></p> <!--l. 49--><div class="longtable"> <table class="longtable" id="TBL-25"><colgroup id="TBL-25-1g"><col id="TBL-25-1"/><col id="TBL-25-2"/><col id="TBL-25-3"/></colgroup>
+<tr id="TBL-25-1-"><td class="td01" colspan="3" id="TBL-25-1-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-25-2-"><td class="td01" id="TBL-25-2-1" style="text-align:left;">
+<!--l. 49--><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-25-2-2" style="text-align:left;">
+<!--l. 49--><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-25-2-3" style="text-align:left;">
+<!--l. 49--><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-25-3-"><td class="td01" colspan="3" id="TBL-25-3-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-25-4-"><td class="td01" id="TBL-25-4-1" style="text-align:left;"><!--l. 49--><p class="noindent"> </p></td>
+</tr><tr id="TBL-25-5-"><td class="td01" id="TBL-25-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-25-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-25-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-25-14-"><td class="td01" id="TBL-25-14-1" style="text-align:left;">
+<!--l. 52--><p class="noindent"><span class="ec-lmtt-10">plot_01_bocpd.py</span> </p></td><td class="td11" id="TBL-25-14-2" style="text-align:left;">
+<!--l. 52--><p class="noindent"><span class="ec-lmr-10">Bayesian</span>
+<span class="ec-lmr-10">on-line</span>
+<span class="ec-lmr-10">change</span>
+<span class="ec-lmr-10">point</span>
+<span class="ec-lmr-10">detection</span> </p></td><td class="td10" id="TBL-25-14-3" style="text-align:left;">
+<!--l. 52--><p class="noindent"><a href="06-probabilistic-profile-based-and-state.html#x8-49010r1"><span class="ec-lmr-10">6.1</span><!--tex4ht:ref: fig:modern:bocpd --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-25-15-"><td class="td01" id="TBL-25-15-1" style="text-align:left;">
+<!--l. 53--><p class="noindent"><span class="ec-lmtt-10">plot_02_states.py</span> </p></td><td class="td11" id="TBL-25-15-2" style="text-align:left;">
+<!--l. 53--><p class="noindent"><span class="ec-lmr-10">Recurring</span>
+<span class="ec-lmr-10">operating</span>
+<span class="ec-lmr-10">states</span> </p></td><td class="td10" id="TBL-25-15-3" style="text-align:left;">
+<!--l. 53--><p class="noindent"><a href="06-probabilistic-profile-based-and-state.html#x8-53025r2"><span class="ec-lmr-10">6.2</span><!--tex4ht:ref: fig:modern:states --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-25-16-"><td class="td01" id="TBL-25-16-1" style="text-align:left;">
+<!--l. 54--><p class="noindent"><span class="ec-lmtt-10">plot_03_clasp_fluss.py</span> </p></td><td class="td11" id="TBL-25-16-2" style="text-align:left;">
+<!--l. 54--><p class="noindent"><span class="ec-lmr-10">Shape</span>
+<span class="ec-lmr-10">changes:</span>
+<span class="ec-lmr-10">ClaSP</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">FLUSS</span> </p></td><td class="td10" id="TBL-25-16-3" style="text-align:left;">
+<!--l. 54--><p class="noindent"><a href="06-probabilistic-profile-based-and-state.html#x8-54008r3"><span class="ec-lmr-10">6.3</span><!--tex4ht:ref: fig:modern:clasp --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-25-17-"><td class="td01" id="TBL-25-17-1" style="text-align:left;">
+<!--l. 55--><p class="noindent"><span class="ec-lmtt-10">plot_04_predictive.py</span> </p></td><td class="td11" id="TBL-25-17-2" style="text-align:left;">
+<!--l. 55--><p class="noindent"><span class="ec-lmr-10">Predictive</span>
+<span class="ec-lmr-10">homogeneity</span>
+<span class="ec-lmr-10">with</span>
+<span class="ec-lmr-10">any</span>
+<span class="ec-lmr-10">scikit-learn</span>
+<span class="ec-lmr-10">model</span> </p></td><td class="td10" id="TBL-25-17-3" style="text-align:left;">
+<!--l. 55--><p class="noindent"><a href="06-probabilistic-profile-based-and-state.html#x8-55017r4"><span class="ec-lmr-10">6.4</span><!--tex4ht:ref: fig:modern:predictive --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-25-18-"><td class="td01" id="TBL-25-18-1" style="text-align:left;">
+<!--l. 56--><p class="noindent"><span class="ec-lmtt-10">plot_05_consensus.py</span> </p></td><td class="td11" id="TBL-25-18-2" style="text-align:left;">
+<!--l. 56--><p class="noindent"><span class="ec-lmr-10">Consensus</span>
+<span class="ec-lmr-10">of</span>
+<span class="ec-lmr-10">segmentations</span> </p></td><td class="td10" id="TBL-25-18-3" style="text-align:left;">
+<!--l. 56--><p class="noindent"><a href="06-probabilistic-profile-based-and-state.html#x8-56021r5"><span class="ec-lmr-10">6.5</span><!--tex4ht:ref: fig:modern:consensus --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-25-19-"><td class="td01" id="TBL-25-19-1" style="text-align:left;">
+<!--l. 57--><p class="noindent"><span class="ec-lmtt-10">plot_06_streaming.py</span> </p></td><td class="td11" id="TBL-25-19-2" style="text-align:left;">
+<!--l. 57--><p class="noindent"><span class="ec-lmr-10">Segmentation</span>
+<span class="ec-lmr-10">of</span>
+<span class="ec-lmr-10">a</span>
+<span class="ec-lmr-10">data</span>
+<span class="ec-lmr-10">stream</span> </p></td><td class="td10" id="TBL-25-19-3" style="text-align:left;">
+<!--l. 57--><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-25-20-"><td class="td01" id="TBL-25-20-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-25-21-"><td class="td01" id="TBL-25-21-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-25-22-"><td class="td01" id="TBL-25-22-1" style="text-align:left;"><!--l. 58--><p class="noindent"> </p></td>
+</tr><tr id="TBL-25-23-"><td class="td01" id="TBL-25-23-1" style="text-align:left;"><!--l. 58--><p class="noindent"> </p></td>
+</tr><tr id="TBL-25-24-"><td class="td01" id="TBL-25-24-1" style="text-align:left;"><!--l. 58--><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-25-11-"><td class="td01" colspan="3" id="TBL-25-11-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-25-12-"><td class="td01" id="TBL-25-12-1" style="text-align:left;"><!--l. 51--><p class="noindent"> </p></td>
+</tr><tr id="TBL-25-13-"><td class="td01" id="TBL-25-13-1" style="text-align:left;"><!--l. 51--><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<h3 class="sectionHead"><span class="titlemark">B.5   </span> <a id="x17-137000B.5"></a>Elastic similarity: DTW and its relatives</h3>
+<!--l. 61--><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/05_warping/</span>. The methods are described in chapter <a href="07-elastic-similarity.html#x9-580007">7</a>.
+</p><!--l. 63--><p class="indent">
+<a id="x17-137001r5"></a></p> <!--l. 64--><div class="longtable"> <table class="longtable" id="TBL-26"><colgroup id="TBL-26-1g"><col id="TBL-26-1"/><col id="TBL-26-2"/><col id="TBL-26-3"/></colgroup>
+<tr id="TBL-26-1-"><td class="td01" colspan="3" id="TBL-26-1-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-26-2-"><td class="td01" id="TBL-26-2-1" style="text-align:left;">
+<!--l. 64--><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-26-2-2" style="text-align:left;">
+<!--l. 64--><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-26-2-3" style="text-align:left;">
+<!--l. 64--><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-26-3-"><td class="td01" colspan="3" id="TBL-26-3-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-26-4-"><td class="td01" id="TBL-26-4-1" style="text-align:left;"><!--l. 64--><p class="noindent"> </p></td>
+</tr><tr id="TBL-26-5-"><td class="td01" id="TBL-26-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-26-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-26-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-26-14-"><td class="td01" id="TBL-26-14-1" style="text-align:left;">
+<!--l. 67--><p class="noindent"><span class="ec-lmtt-10">plot_01_dtw_basics.py</span> </p></td><td class="td11" id="TBL-26-14-2" style="text-align:left;">
+<!--l. 67--><p class="noindent"><span class="ec-lmr-10">Dynamic</span>
+<span class="ec-lmr-10">time</span>
+<span class="ec-lmr-10">warping</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">global</span>
+<span class="ec-lmr-10">constraints</span> </p></td><td class="td10" id="TBL-26-14-3" style="text-align:left;">
+<!--l. 67--><p class="noindent"><a href="07-elastic-similarity.html#x9-59014r1"><span class="ec-lmr-10">7.1</span><!--tex4ht:ref: fig:elastic:alignment --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-26-15-"><td class="td01" id="TBL-26-15-1" style="text-align:left;">
+<!--l. 68--><p class="noindent"><span class="ec-lmtt-10">plot_02_dtw_variants.py</span> </p></td><td class="td11" id="TBL-26-15-2" style="text-align:left;">
+<!--l. 68--><p class="noindent"><span class="ec-lmr-10">A</span>
+<span class="ec-lmr-10">family</span>
+<span class="ec-lmr-10">of</span>
+<span class="ec-lmr-10">elastic</span>
+<span class="ec-lmr-10">measures</span>
+<span class="ec-lmr-10">on</span>
+<span class="ec-lmr-10">Cylinder–Bell–Funnel</span> </p></td><td class="td10" id="TBL-26-15-3" style="text-align:left;">
+<!--l. 68--><p class="noindent"><a href="07-elastic-similarity.html#x9-67039r2"><span class="ec-lmr-10">7.2</span><!--tex4ht:ref: fig:elastic:variants --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-26-16-"><td class="td01" id="TBL-26-16-1" style="text-align:left;">
+<!--l. 69--><p class="noindent"><span class="ec-lmtt-10">plot_03_soft_dtw.py</span> </p></td><td class="td11" id="TBL-26-16-2" style="text-align:left;">
+<!--l. 69--><p class="noindent"><span class="ec-lmr-10">Soft-DTW:</span>
+<span class="ec-lmr-10">a</span>
+<span class="ec-lmr-10">differentiable</span>
+<span class="ec-lmr-10">alignment</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">its</span>
+<span class="ec-lmr-10">uncertainty</span> </p></td><td class="td10" id="TBL-26-16-3" style="text-align:left;">
+<!--l. 69--><p class="noindent"><a href="07-elastic-similarity.html#x9-68015r3"><span class="ec-lmr-10">7.3</span><!--tex4ht:ref: fig:elastic:soft --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-26-17-"><td class="td01" id="TBL-26-17-1" style="text-align:left;">
+<!--l. 70--><p class="noindent"><span class="ec-lmtt-10">plot_04_diagnostics_learning.py</span> </p> </td><td class="td11" id="TBL-26-17-2" style="text-align:left;">
+<!--l. 70--><p class="noindent"><span class="ec-lmr-10">Diagnosing</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">tuning</span>
+<span class="ec-lmr-10">warping</span> </p></td><td class="td10" id="TBL-26-17-3" style="text-align:left;">
+<!--l. 70--><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-26-18-"><td class="td01" id="TBL-26-18-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-26-19-"><td class="td01" id="TBL-26-19-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-26-20-"><td class="td01" id="TBL-26-20-1" style="text-align:left;"><!--l. 71--><p class="noindent"> </p></td>
+</tr><tr id="TBL-26-21-"><td class="td01" id="TBL-26-21-1" style="text-align:left;"><!--l. 71--><p class="noindent"> </p></td>
+</tr><tr id="TBL-26-22-"><td class="td01" id="TBL-26-22-1" style="text-align:left;"><!--l. 71--><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-26-11-"><td class="td01" colspan="3" id="TBL-26-11-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-26-12-"><td class="td01" id="TBL-26-12-1" style="text-align:left;"><!--l. 66--><p class="noindent"> </p></td>
+</tr><tr id="TBL-26-13-"><td class="td01" id="TBL-26-13-1" style="text-align:left;"><!--l. 66--><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<h3 class="sectionHead"><span class="titlemark">B.6   </span> <a id="x17-138000B.6"></a>Correlation-based and segment-level warping</h3>
+<!--l. 74--><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/06_correlation_warping/</span>. The methods are described in
+chapter <a href="08-correlation-based-and-segment-level.html#x10-710008">8</a>.
+</p><!--l. 76--><p class="indent">
+<a id="x17-138001r6"></a></p> <!--l. 77--><div class="longtable"> <table class="longtable" id="TBL-27"><colgroup id="TBL-27-1g"><col id="TBL-27-1"/><col id="TBL-27-2"/><col id="TBL-27-3"/></colgroup>
+<tr id="TBL-27-1-"><td class="td01" colspan="3" id="TBL-27-1-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-27-2-"><td class="td01" id="TBL-27-2-1" style="text-align:left;">
+<!--l. 77--><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-27-2-2" style="text-align:left;">
+<!--l. 77--><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-27-2-3" style="text-align:left;">
+<!--l. 77--><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-27-3-"><td class="td01" colspan="3" id="TBL-27-3-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-27-4-"><td class="td01" id="TBL-27-4-1" style="text-align:left;"><!--l. 77--><p class="noindent"> </p></td>
+</tr><tr id="TBL-27-5-"><td class="td01" id="TBL-27-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-27-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-27-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-27-14-"><td class="td01" id="TBL-27-14-1" style="text-align:left;">
+<!--l. 80--><p class="noindent"><span class="ec-lmtt-10">plot_01_cbdtw_signatures.py</span> </p></td><td class="td11" id="TBL-27-14-2" style="text-align:left;">
+<!--l. 80--><p class="noindent"><span class="ec-lmr-10">Correlation-based</span>
+<span class="ec-lmr-10">dynamic</span>
+<span class="ec-lmr-10">time</span>
+<span class="ec-lmr-10">warping</span> </p></td><td class="td10" id="TBL-27-14-3" style="text-align:left;">
+<!--l. 80--><p class="noindent"><a href="08-correlation-based-and-segment-level.html#x10-72028r2"><span class="ec-lmr-10">8.2</span><!--tex4ht:ref: fig:cbdtw:signatures --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-15-"><td class="td01" id="TBL-27-15-1" style="text-align:left;">
+<!--l. 81--><p class="noindent"><span class="ec-lmtt-10">plot_02_correlation_sequences.py</span> </p> </td><td class="td11" id="TBL-27-15-2" style="text-align:left;">
+<!--l. 81--><p class="noindent"><span class="ec-lmr-10">When</span>
+<span class="ec-lmr-10">the</span>
+<span class="ec-lmr-10">information</span>
+<span class="ec-lmr-10">is</span>
+<span class="ec-lmr-10">in</span>
+<span class="ec-lmr-10">the</span>
+<span class="ec-lmr-10">correlation</span>
+<span class="ec-lmr-10">structure</span> </p></td><td class="td10" id="TBL-27-15-3" style="text-align:left;">
+<!--l. 81--><p class="noindent"><a href="08-correlation-based-and-segment-level.html#x10-73023r3"><span class="ec-lmr-10">8.3</span><!--tex4ht:ref: fig:cbdtw:corrseq --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-16-"><td class="td01" id="TBL-27-16-1" style="text-align:left;">
+<!--l. 82--><p class="noindent"><span class="ec-lmtt-10">plot_03_dynamic_cbdtw.py</span> </p></td><td class="td11" id="TBL-27-16-2" style="text-align:left;">
+<!--l. 82--><p class="noindent"><span class="ec-lmr-10">Process-dynamics-aware</span>
+<span class="ec-lmr-10">warping:</span>
+<span class="ec-lmr-10">DPCA-CBDTW</span> </p></td><td class="td10" id="TBL-27-16-3" style="text-align:left;">
+<!--l. 82--><p class="noindent"><a href="08-correlation-based-and-segment-level.html#x10-74023r4"><span class="ec-lmr-10">8.4</span><!--tex4ht:ref: fig:cbdtw:dynamic --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-17-"><td class="td01" id="TBL-27-17-1" style="text-align:left;">
+<!--l. 83--><p class="noindent"><span class="ec-lmtt-10">plot_04_japanese_vowels.py</span> </p></td><td class="td11" id="TBL-27-17-2" style="text-align:left;">
+<!--l. 83--><p class="noindent"><span class="ec-lmr-10">Real</span>
+<span class="ec-lmr-10">data:</span>
+<span class="ec-lmr-10">Japanese</span>
+<span class="ec-lmr-10">vowels</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">Riemannian</span>
+<span class="ec-lmr-10">local</span>
+<span class="ec-lmr-10">distances</span> </p></td><td class="td10" id="TBL-27-17-3" style="text-align:left;">
+<!--l. 83--><p class="noindent"><a href="08-correlation-based-and-segment-level.html#x10-75044r5"><span class="ec-lmr-10">8.5</span><!--tex4ht:ref: fig:cbdtw:vowels --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-18-"><td class="td01" id="TBL-27-18-1" style="text-align:left;">
+<!--l. 84--><p class="noindent"><span class="ec-lmtt-10">plot_05_pla_mdpla.py</span> </p></td><td class="td11" id="TBL-27-18-2" style="text-align:left;">
+<!--l. 84--><p class="noindent"><span class="ec-lmr-10">Piecewise</span>
+<span class="ec-lmr-10">linear</span>
+<span class="ec-lmr-10">warping:</span>
+<span class="ec-lmr-10">MPLA,</span>
+<span class="ec-lmr-10">SPLA</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">MDPLA</span> </p></td><td class="td10" id="TBL-27-18-3" style="text-align:left;">
+<!--l. 84--><p class="noindent"><a href="08-correlation-based-and-segment-level.html#x10-77031r6"><span class="ec-lmr-10">8.6</span><!--tex4ht:ref: fig:cbdtw:pla --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-19-"><td class="td01" id="TBL-27-19-1" style="text-align:left;">
+<!--l. 85--><p class="noindent"><span class="ec-lmtt-10">plot_06_mixed_segments.py</span> </p></td><td class="td11" id="TBL-27-19-2" style="text-align:left;">
+<!--l. 85--><p class="noindent"><span class="ec-lmr-10">A</span>
+<span class="ec-lmr-10">multivariate</span>
+<span class="ec-lmr-10">mixed</span>
+<span class="ec-lmr-10">segment</span>
+<span class="ec-lmr-10">distance</span> </p></td><td class="td10" id="TBL-27-19-3" style="text-align:left;">
+<!--l. 85--><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-20-"><td class="td01" id="TBL-27-20-1" style="text-align:left;">
+<!--l. 86--><p class="noindent"><span class="ec-lmtt-10">plot_07_episodes.py</span> </p></td><td class="td11" id="TBL-27-20-2" style="text-align:left;">
+<!--l. 86--><p class="noindent"><span class="ec-lmr-10">Comparing</span>
+<span class="ec-lmr-10">qualitative</span>
+<span class="ec-lmr-10">trends:</span>
+<span class="ec-lmr-10">episode</span>
+<span class="ec-lmr-10">alignment</span> </p></td><td class="td10" id="TBL-27-20-3" style="text-align:left;">
+<!--l. 86--><p class="noindent"><a href="08-correlation-based-and-segment-level.html#x10-78013r7"><span class="ec-lmr-10">8.7</span><!--tex4ht:ref: fig:cbdtw:episodes --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-21-"><td class="td01" id="TBL-27-21-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-27-22-"><td class="td01" id="TBL-27-22-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-27-23-"><td class="td01" id="TBL-27-23-1" style="text-align:left;"><!--l. 87--><p class="noindent"> </p></td>
+</tr><tr id="TBL-27-24-"><td class="td01" id="TBL-27-24-1" style="text-align:left;"><!--l. 87--><p class="noindent"> </p></td>
+</tr><tr id="TBL-27-25-"><td class="td01" id="TBL-27-25-1" style="text-align:left;"><!--l. 87--><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-27-11-"><td class="td01" colspan="3" id="TBL-27-11-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-27-12-"><td class="td01" id="TBL-27-12-1" style="text-align:left;"><!--l. 79--><p class="noindent"> </p></td>
+</tr><tr id="TBL-27-13-"><td class="td01" id="TBL-27-13-1" style="text-align:left;"><!--l. 79--><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<h3 class="sectionHead"><span class="titlemark">B.7   </span> <a id="x17-139000B.7"></a>Clustering series, segments and trajectories</h3>
+<!--l. 90--><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/07_clustering/</span>. The methods are described in chapter <a href="09-clustering.html#x11-790009">9</a>.
+</p><!--l. 92--><p class="indent">
+<a id="x17-139001r7"></a></p> <!--l. 93--><div class="longtable"> <table class="longtable" id="TBL-28"><colgroup id="TBL-28-1g"><col id="TBL-28-1"/><col id="TBL-28-2"/><col id="TBL-28-3"/></colgroup>
+<tr id="TBL-28-1-"><td class="td01" colspan="3" id="TBL-28-1-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-28-2-"><td class="td01" id="TBL-28-2-1" style="text-align:left;">
+<!--l. 93--><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-28-2-2" style="text-align:left;">
+<!--l. 93--><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-28-2-3" style="text-align:left;">
+<!--l. 93--><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-28-3-"><td class="td01" colspan="3" id="TBL-28-3-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-28-4-"><td class="td01" id="TBL-28-4-1" style="text-align:left;"><!--l. 93--><p class="noindent"> </p></td>
+</tr><tr id="TBL-28-5-"><td class="td01" id="TBL-28-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-28-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-28-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-28-14-"><td class="td01" id="TBL-28-14-1" style="text-align:left;">
+<!--l. 96--><p class="noindent"><span class="ec-lmtt-10">plot_01_partitional.py</span> </p></td><td class="td11" id="TBL-28-14-2" style="text-align:left;">
+<!--l. 96--><p class="noindent"><span class="ec-lmr-10">Partitional</span>
+<span class="ec-lmr-10">clustering:</span>
+<span class="ec-lmr-10">k-means,</span>
+<span class="ec-lmr-10">k-Shape,</span>
+<span class="ec-lmr-10">k-medoids</span> </p></td><td class="td10" id="TBL-28-14-3" style="text-align:left;">
+<!--l. 96--><p class="noindent"><a href="09-clustering.html#x11-80030r1"><span class="ec-lmr-10">9.1</span><!--tex4ht:ref: fig:cluster:partitional --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-28-15-"><td class="td01" id="TBL-28-15-1" style="text-align:left;">
+<!--l. 97--><p class="noindent"><span class="ec-lmtt-10">plot_02_hierarchical_maps.py</span> </p></td><td class="td11" id="TBL-28-15-2" style="text-align:left;">
+<!--l. 97--><p class="noindent"><span class="ec-lmr-10">Hierarchical</span>
+<span class="ec-lmr-10">clustering</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">distance</span>
+<span class="ec-lmr-10">maps</span> </p></td><td class="td10" id="TBL-28-15-3" style="text-align:left;">
+<!--l. 97--><p class="noindent"><a href="09-clustering.html#x11-82007r3"><span class="ec-lmr-10">9.3</span><!--tex4ht:ref: fig:cluster:sammon --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-28-16-"><td class="td01" id="TBL-28-16-1" style="text-align:left;">
+<!--l. 98--><p class="noindent"><span class="ec-lmtt-10">plot_03_basic_motions.py</span> </p></td><td class="td11" id="TBL-28-16-2" style="text-align:left;">
+<!--l. 98--><p class="noindent"><span class="ec-lmr-10">Clustering</span>
+<span class="ec-lmr-10">multivariate</span>
+<span class="ec-lmr-10">recordings:</span>
+<span class="ec-lmr-10">BasicMotions</span> </p></td><td class="td10" id="TBL-28-16-3" style="text-align:left;">
+<!--l. 98--><p class="noindent"><a href="09-clustering.html#x11-81037r2"><span class="ec-lmr-10">9.2</span><!--tex4ht:ref: fig:cluster:motions --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-28-17-"><td class="td01" id="TBL-28-17-1" style="text-align:left;">
+<!--l. 99--><p class="noindent"><span class="ec-lmtt-10">plot_04_segment_clustering.py</span> </p> </td><td class="td11" id="TBL-28-17-2" style="text-align:left;">
+<!--l. 99--><p class="noindent"><span class="ec-lmr-10">Clustering</span>
+<span class="ec-lmr-10">segments:</span>
+<span class="ec-lmr-10">recurring</span>
+<span class="ec-lmr-10">patterns</span>
+<span class="ec-lmr-10">across</span>
+<span class="ec-lmr-10">series</span> </p></td><td class="td10" id="TBL-28-17-3" style="text-align:left;">
+<!--l. 99--><p class="noindent"><a href="09-clustering.html#x11-85024r4"><span class="ec-lmr-10">9.4</span><!--tex4ht:ref: fig:cluster:segments --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-28-18-"><td class="td01" id="TBL-28-18-1" style="text-align:left;">
+<!--l. 100--><p class="noindent"><span class="ec-lmtt-10">plot_05_trajectories.py</span> </p></td><td class="td11" id="TBL-28-18-2" style="text-align:left;">
+<!--l. 100--><p class="noindent"><span class="ec-lmr-10">Objects</span>
+<span class="ec-lmr-10">that</span>
+<span class="ec-lmr-10">move</span>
+<span class="ec-lmr-10">together:</span>
+<span class="ec-lmr-10">trajectory</span>
+<span class="ec-lmr-10">clustering</span> </p></td><td class="td10" id="TBL-28-18-3" style="text-align:left;">
+<!--l. 100--><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-28-19-"><td class="td01" id="TBL-28-19-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-28-20-"><td class="td01" id="TBL-28-20-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-28-21-"><td class="td01" id="TBL-28-21-1" style="text-align:left;"><!--l. 101--><p class="noindent"> </p></td>
+</tr><tr id="TBL-28-22-"><td class="td01" id="TBL-28-22-1" style="text-align:left;"><!--l. 101--><p class="noindent"> </p></td>
+</tr><tr id="TBL-28-23-"><td class="td01" id="TBL-28-23-1" style="text-align:left;"><!--l. 101--><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-28-11-"><td class="td01" colspan="3" id="TBL-28-11-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-28-12-"><td class="td01" id="TBL-28-12-1" style="text-align:left;"><!--l. 95--><p class="noindent"> </p></td>
+</tr><tr id="TBL-28-13-"><td class="td01" id="TBL-28-13-1" style="text-align:left;"><!--l. 95--><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<h3 class="sectionHead"><span class="titlemark">B.8   </span> <a id="x17-140000B.8"></a>Evaluation, validation and benchmarking</h3>
+<!--l. 104--><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/08_evaluation/</span>. The methods are described in chapter <a href="10-evaluation-and-validation.html#x12-8700010">10</a>.
+</p><!--l. 106--><p class="indent">
+<a id="x17-140001r8"></a></p> <!--l. 107--><div class="longtable"> <table class="longtable" id="TBL-29"><colgroup id="TBL-29-1g"><col id="TBL-29-1"/><col id="TBL-29-2"/><col id="TBL-29-3"/></colgroup>
+<tr id="TBL-29-1-"><td class="td01" colspan="3" id="TBL-29-1-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-29-2-"><td class="td01" id="TBL-29-2-1" style="text-align:left;">
+<!--l. 107--><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-29-2-2" style="text-align:left;">
+<!--l. 107--><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-29-2-3" style="text-align:left;">
+<!--l. 107--><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-29-3-"><td class="td01" colspan="3" id="TBL-29-3-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-29-4-"><td class="td01" id="TBL-29-4-1" style="text-align:left;"><!--l. 107--><p class="noindent"> </p></td>
+</tr><tr id="TBL-29-5-"><td class="td01" id="TBL-29-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-29-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-29-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-29-14-"><td class="td01" id="TBL-29-14-1" style="text-align:left;">
+<!--l. 110--><p class="noindent"><span class="ec-lmtt-10">plot_01_metrics.py</span> </p></td><td class="td11" id="TBL-29-14-2" style="text-align:left;">
+<!--l. 110--><p class="noindent"><span class="ec-lmr-10">Measuring</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">quality</span> </p></td><td class="td10" id="TBL-29-14-3" style="text-align:left;">
+<!--l. 110--><p class="noindent"><a href="10-evaluation-and-validation.html#x12-92020r1"><span class="ec-lmr-10">10.1</span><!--tex4ht:ref: fig:eval:margin --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-29-15-"><td class="td01" id="TBL-29-15-1" style="text-align:left;">
+<!--l. 111--><p class="noindent"><span class="ec-lmtt-10">plot_02_stability.py</span> </p></td><td class="td11" id="TBL-29-15-2" style="text-align:left;">
+<!--l. 111--><p class="noindent"><span class="ec-lmr-10">Is</span>
+<span class="ec-lmr-10">the</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">stable?</span> </p></td><td class="td10" id="TBL-29-15-3" style="text-align:left;">
+<!--l. 111--><p class="noindent"><a href="10-evaluation-and-validation.html#x12-95034r2"><span class="ec-lmr-10">10.2</span><!--tex4ht:ref: fig:eval:stability --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-29-16-"><td class="td01" id="TBL-29-16-1" style="text-align:left;">
+<!--l. 112--><p class="noindent"><span class="ec-lmtt-10">plot_03_benchmark.py</span> </p></td><td class="td11" id="TBL-29-16-2" style="text-align:left;">
+<!--l. 112--><p class="noindent"><span class="ec-lmr-10">Benchmarking</span>
+<span class="ec-lmr-10">segmenters</span>
+<span class="ec-lmr-10">with</span>
+<span class="ec-lmr-10">statistical</span>
+<span class="ec-lmr-10">tests</span> </p></td><td class="td10" id="TBL-29-16-3" style="text-align:left;">
+<!--l. 112--><p class="noindent"><a href="10-evaluation-and-validation.html#x12-96016r3"><span class="ec-lmr-10">10.3</span><!--tex4ht:ref: fig:eval:cd --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-29-17-"><td class="td01" id="TBL-29-17-1" style="text-align:left;">
+<!--l. 113--><p class="noindent"><span class="ec-lmtt-10">plot_04_tuning.py</span> </p></td><td class="td11" id="TBL-29-17-2" style="text-align:left;">
+<!--l. 113--><p class="noindent"><span class="ec-lmr-10">Tuning</span>
+<span class="ec-lmr-10">segmenter</span>
+<span class="ec-lmr-10">parameters</span> </p></td><td class="td10" id="TBL-29-17-3" style="text-align:left;">
+<!--l. 113--><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-29-18-"><td class="td01" id="TBL-29-18-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-29-19-"><td class="td01" id="TBL-29-19-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-29-20-"><td class="td01" id="TBL-29-20-1" style="text-align:left;"><!--l. 114--><p class="noindent"> </p></td>
+</tr><tr id="TBL-29-21-"><td class="td01" id="TBL-29-21-1" style="text-align:left;"><!--l. 114--><p class="noindent"> </p></td>
+</tr><tr id="TBL-29-22-"><td class="td01" id="TBL-29-22-1" style="text-align:left;"><!--l. 114--><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-29-11-"><td class="td01" colspan="3" id="TBL-29-11-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-29-12-"><td class="td01" id="TBL-29-12-1" style="text-align:left;"><!--l. 109--><p class="noindent"> </p></td>
+</tr><tr id="TBL-29-13-"><td class="td01" id="TBL-29-13-1" style="text-align:left;"><!--l. 109--><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<h3 class="sectionHead"><span class="titlemark">B.9   </span> <a id="x17-141000B.9"></a>Visualization and explanation</h3>
+<!--l. 117--><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/09_visualization/</span>. The methods are described in
+chapter <a href="11-visualization-and-explanation.html#x13-9800011">11</a>.
+                                                                     
+
+                                                                     
+</p><!--l. 119--><p class="indent">
+<a id="x17-141001r9"></a></p> <!--l. 120--><div class="longtable"> <table class="longtable" id="TBL-30"><colgroup id="TBL-30-1g"><col id="TBL-30-1"/><col id="TBL-30-2"/><col id="TBL-30-3"/></colgroup>
+<tr id="TBL-30-1-"><td class="td01" colspan="3" id="TBL-30-1-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-30-2-"><td class="td01" id="TBL-30-2-1" style="text-align:left;">
+<!--l. 120--><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-30-2-2" style="text-align:left;">
+<!--l. 120--><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-30-2-3" style="text-align:left;">
+<!--l. 120--><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-30-3-"><td class="td01" colspan="3" id="TBL-30-3-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-30-4-"><td class="td01" id="TBL-30-4-1" style="text-align:left;"><!--l. 120--><p class="noindent"> </p></td>
+</tr><tr id="TBL-30-5-"><td class="td01" id="TBL-30-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-30-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-30-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-30-14-"><td class="td01" id="TBL-30-14-1" style="text-align:left;">
+<!--l. 123--><p class="noindent"><span class="ec-lmtt-10">plot_01_dashboard.py</span> </p></td><td class="td11" id="TBL-30-14-2" style="text-align:left;">
+<!--l. 123--><p class="noindent"><span class="ec-lmr-10">A</span>
+<span class="ec-lmr-10">one-page</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">report</span> </p></td><td class="td10" id="TBL-30-14-3" style="text-align:left;">
+<!--l. 123--><p class="noindent"><a href="11-visualization-and-explanation.html#x13-99009r1"><span class="ec-lmr-10">11.1</span><!--tex4ht:ref: fig:viz:dashboard --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-30-15-"><td class="td01" id="TBL-30-15-1" style="text-align:left;">
+<!--l. 124--><p class="noindent"><span class="ec-lmtt-10">plot_02_visibility_graphs.py</span> </p></td><td class="td11" id="TBL-30-15-2" style="text-align:left;">
+<!--l. 124--><p class="noindent"><span class="ec-lmr-10">Six-sigma</span>
+<span class="ec-lmr-10">visibility</span>
+<span class="ec-lmr-10">graphs</span> </p></td><td class="td10" id="TBL-30-15-3" style="text-align:left;">
+<!--l. 124--><p class="noindent"><a href="11-visualization-and-explanation.html#x13-102026r2"><span class="ec-lmr-10">11.2</span><!--tex4ht:ref: fig:viz:vg --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-30-16-"><td class="td01" id="TBL-30-16-1" style="text-align:left;">
+<!--l. 125--><p class="noindent"><span class="ec-lmtt-10">plot_03_recurrence_images.py</span> </p></td><td class="td11" id="TBL-30-16-2" style="text-align:left;">
+<!--l. 125--><p class="noindent"><span class="ec-lmr-10">Series</span>
+<span class="ec-lmr-10">as</span>
+<span class="ec-lmr-10">images</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">networks</span> </p></td><td class="td10" id="TBL-30-16-3" style="text-align:left;">
+<!--l. 125--><p class="noindent"><a href="03-representations.html#x5-30009r4"><span class="ec-lmr-10">3.4</span><!--tex4ht:ref: fig:repr:recurrence --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-30-17-"><td class="td01" id="TBL-30-17-1" style="text-align:left;">
+<!--l. 126--><p class="noindent"><span class="ec-lmtt-10">plot_04_warping_maps.py</span> </p></td><td class="td11" id="TBL-30-17-2" style="text-align:left;">
+<!--l. 126--><p class="noindent"><span class="ec-lmr-10">Looking</span>
+<span class="ec-lmr-10">inside</span>
+<span class="ec-lmr-10">alignments</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">collections</span> </p></td><td class="td10" id="TBL-30-17-3" style="text-align:left;">
+<!--l. 126--><p class="noindent"><a href="11-visualization-and-explanation.html#x13-103006r3"><span class="ec-lmr-10">11.3</span><!--tex4ht:ref: fig:viz:gunpoint --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-30-18-"><td class="td01" id="TBL-30-18-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-30-19-"><td class="td01" id="TBL-30-19-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-30-20-"><td class="td01" id="TBL-30-20-1" style="text-align:left;"><!--l. 127--><p class="noindent"> </p></td>
+</tr><tr id="TBL-30-21-"><td class="td01" id="TBL-30-21-1" style="text-align:left;"><!--l. 127--><p class="noindent"> </p></td>
+</tr><tr id="TBL-30-22-"><td class="td01" id="TBL-30-22-1" style="text-align:left;"><!--l. 127--><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-30-11-"><td class="td01" colspan="3" id="TBL-30-11-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-30-12-"><td class="td01" id="TBL-30-12-1" style="text-align:left;"><!--l. 122--><p class="noindent"> </p></td>
+</tr><tr id="TBL-30-13-"><td class="td01" id="TBL-30-13-1" style="text-align:left;"><!--l. 122--><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<h3 class="sectionHead"><span class="titlemark">B.10   </span> <a id="x17-142000B.10"></a>Model operations</h3>
+<!--l. 130--><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/10_mlops/</span>. The methods are described in chapter <a href="12-model-operations.html#x14-10400012">12</a>.
+</p><!--l. 132--><p class="indent">
+<a id="x17-142001r10"></a>
+</p> <!--l. 133--><div class="longtable"> <table class="longtable" id="TBL-31"><colgroup id="TBL-31-1g"><col id="TBL-31-1"/><col id="TBL-31-2"/><col id="TBL-31-3"/></colgroup>
+<tr id="TBL-31-1-"><td class="td01" colspan="3" id="TBL-31-1-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-31-2-"><td class="td01" id="TBL-31-2-1" style="text-align:left;">
+<!--l. 133--><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-31-2-2" style="text-align:left;">
+<!--l. 133--><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-31-2-3" style="text-align:left;">
+<!--l. 133--><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-31-3-"><td class="td01" colspan="3" id="TBL-31-3-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-31-4-"><td class="td01" id="TBL-31-4-1" style="text-align:left;"><!--l. 133--><p class="noindent"> </p></td>
+</tr><tr id="TBL-31-5-"><td class="td01" id="TBL-31-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-31-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-31-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-31-14-"><td class="td01" id="TBL-31-14-1" style="text-align:left;">
+<!--l. 136--><p class="noindent"><span class="ec-lmtt-10">plot_01_pipeline_registry.py</span> </p></td><td class="td11" id="TBL-31-14-2" style="text-align:left;">
+<!--l. 136--><p class="noindent"><span class="ec-lmr-10">From</span>
+<span class="ec-lmr-10">analysis</span>
+<span class="ec-lmr-10">to</span>
+<span class="ec-lmr-10">a</span>
+<span class="ec-lmr-10">deployable</span>
+<span class="ec-lmr-10">model</span> </p></td><td class="td10" id="TBL-31-14-3" style="text-align:left;">
+<!--l. 136--><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-31-15-"><td class="td01" id="TBL-31-15-1" style="text-align:left;">
+<!--l. 137--><p class="noindent"><span class="ec-lmtt-10">plot_02_drift_monitoring.py</span> </p></td><td class="td11" id="TBL-31-15-2" style="text-align:left;">
+<!--l. 137--><p class="noindent"><span class="ec-lmr-10">Monitoring</span>
+<span class="ec-lmr-10">a</span>
+<span class="ec-lmr-10">deployed</span>
+<span class="ec-lmr-10">model</span>
+<span class="ec-lmr-10">for</span>
+<span class="ec-lmr-10">drift</span> </p></td><td class="td10" id="TBL-31-15-3" style="text-align:left;">
+<!--l. 137--><p class="noindent"><a href="12-model-operations.html#x14-108014r2"><span class="ec-lmr-10">12.2</span><!--tex4ht:ref: fig:mlops:drift --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-31-16-"><td class="td01" id="TBL-31-16-1" style="text-align:left;">
+<!--l. 138--><p class="noindent"><span class="ec-lmtt-10">plot_03_tracking_cards.py</span> </p></td><td class="td11" id="TBL-31-16-2" style="text-align:left;">
+<!--l. 138--><p class="noindent"><span class="ec-lmr-10">Experiment</span>
+<span class="ec-lmr-10">tracking</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">model</span>
+<span class="ec-lmr-10">cards</span> </p></td><td class="td10" id="TBL-31-16-3" style="text-align:left;">
+<!--l. 138--><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-31-17-"><td class="td01" id="TBL-31-17-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-31-18-"><td class="td01" id="TBL-31-18-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-31-19-"><td class="td01" id="TBL-31-19-1" style="text-align:left;"><!--l. 139--><p class="noindent"> </p></td>
+</tr><tr id="TBL-31-20-"><td class="td01" id="TBL-31-20-1" style="text-align:left;"><!--l. 139--><p class="noindent"> </p></td>
+</tr><tr id="TBL-31-21-"><td class="td01" id="TBL-31-21-1" style="text-align:left;"><!--l. 139--><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-31-11-"><td class="td01" colspan="3" id="TBL-31-11-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-31-12-"><td class="td01" id="TBL-31-12-1" style="text-align:left;"><!--l. 135--><p class="noindent"> </p></td>
+</tr><tr id="TBL-31-13-"><td class="td01" id="TBL-31-13-1" style="text-align:left;"><!--l. 135--><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<h3 class="sectionHead"><span class="titlemark">B.11   </span> <a id="x17-143000B.11"></a>Case studies</h3>
+<!--l. 142--><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/11_applications/</span>. The methods are described in chapter <a href="13-case-studies.html#x15-11000013">13</a>.
+</p><!--l. 144--><p class="indent">
+<a id="x17-143001r11"></a></p> <!--l. 145--><div class="longtable"> <table class="longtable" id="TBL-32"><colgroup id="TBL-32-1g"><col id="TBL-32-1"/><col id="TBL-32-2"/><col id="TBL-32-3"/></colgroup>
+<tr id="TBL-32-1-"><td class="td01" colspan="3" id="TBL-32-1-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-32-2-"><td class="td01" id="TBL-32-2-1" style="text-align:left;">
+<!--l. 145--><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-32-2-2" style="text-align:left;">
+<!--l. 145--><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-32-2-3" style="text-align:left;">
+<!--l. 145--><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-32-3-"><td class="td01" colspan="3" id="TBL-32-3-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-32-4-"><td class="td01" id="TBL-32-4-1" style="text-align:left;"><!--l. 145--><p class="noindent"> </p></td>
+</tr><tr id="TBL-32-5-"><td class="td01" id="TBL-32-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-32-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-32-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-32-14-"><td class="td01" id="TBL-32-14-1" style="text-align:left;">
+<!--l. 148--><p class="noindent"><span class="ec-lmtt-10">plot_01_polymer_grades.py</span> </p></td><td class="td11" id="TBL-32-14-2" style="text-align:left;">
+<!--l. 148--><p class="noindent"><span class="ec-lmr-10">Grade</span>
+<span class="ec-lmr-10">transitions</span>
+<span class="ec-lmr-10">of</span>
+<span class="ec-lmr-10">a</span>
+<span class="ec-lmr-10">polymerization</span>
+<span class="ec-lmr-10">reactor</span> </p></td><td class="td10" id="TBL-32-14-3" style="text-align:left;">
+<!--l. 148--><p class="noindent"><a href="13-case-studies.html#x15-112012r1"><span class="ec-lmr-10">13.1</span><!--tex4ht:ref: fig:apps:grades --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-15-"><td class="td01" id="TBL-32-15-1" style="text-align:left;">
+<!--l. 149--><p class="noindent"><span class="ec-lmtt-10">plot_02_ph_process.py</span> </p></td><td class="td11" id="TBL-32-15-2" style="text-align:left;">
+<!--l. 149--><p class="noindent"><span class="ec-lmr-10">Operating</span>
+<span class="ec-lmr-10">regions</span>
+<span class="ec-lmr-10">of</span>
+<span class="ec-lmr-10">a</span>
+<span class="ec-lmr-10">pH</span>
+<span class="ec-lmr-10">neutralization</span>
+<span class="ec-lmr-10">process</span> </p></td><td class="td10" id="TBL-32-15-3" style="text-align:left;">
+<!--l. 149--><p class="noindent"><a href="13-case-studies.html#x15-114020r3"><span class="ec-lmr-10">13.3</span><!--tex4ht:ref: fig:apps:ph --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-16-"><td class="td01" id="TBL-32-16-1" style="text-align:left;">
+<!--l. 150--><p class="noindent"><span class="ec-lmtt-10">plot_03_regime_explanation.py</span> </p> </td><td class="td11" id="TBL-32-16-2" style="text-align:left;">
+<!--l. 150--><p class="noindent"><span class="ec-lmr-10">Explaining</span>
+<span class="ec-lmr-10">operating</span>
+<span class="ec-lmr-10">regimes</span> </p></td><td class="td10" id="TBL-32-16-3" style="text-align:left;">
+<!--l. 150--><p class="noindent"><a href="13-case-studies.html#x15-115008r4"><span class="ec-lmr-10">13.4</span><!--tex4ht:ref: fig:apps:regimes --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-17-"><td class="td01" id="TBL-32-17-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-32-18-"><td class="td01" id="TBL-32-18-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-32-19-"><td class="td01" id="TBL-32-19-1" style="text-align:left;"><!--l. 151--><p class="noindent"> </p></td>
+</tr><tr id="TBL-32-20-"><td class="td01" id="TBL-32-20-1" style="text-align:left;"><!--l. 151--><p class="noindent"> </p></td>
+</tr><tr id="TBL-32-21-"><td class="td01" id="TBL-32-21-1" style="text-align:left;"><!--l. 151--><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-32-11-"><td class="td01" colspan="3" id="TBL-32-11-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-32-12-"><td class="td01" id="TBL-32-12-1" style="text-align:left;"><!--l. 147--><p class="noindent"> </p></td>
+</tr><tr id="TBL-32-13-"><td class="td01" id="TBL-32-13-1" style="text-align:left;"><!--l. 147--><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!--l. 1-->
+<!--l. 1--><p class="indent"> <a id="tailmain_webap2.html"></a> </p>
+<nav class='pager'><a class='prev' href='a-api-reference.html'><small>Previous</small>API reference</a><a class='next' href='c-method-index-and-migration.html'><small>Next</small>Method index and migration</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x17-133000B.1'>B.1 First steps: series, segmentations, representations, PCA models</a></li><li><a href='#x17-134000B.2'>B.2 Cost-based segmentation: costs, searches, number of segments</a></li><li><a href='#x17-135000B.3'>B.3 Latent-variable segmentation: PCA, dynamic PCA, recursive PCA,
+fuzzy and Fisher segmentation</a></li><li><a href='#x17-136000B.4'>B.4 Probabilistic, profile-based and state segmentation</a></li><li><a href='#x17-137000B.5'>B.5 Elastic similarity: DTW and its relatives</a></li><li><a href='#x17-138000B.6'>B.6 Correlation-based and segment-level warping</a></li><li><a href='#x17-139000B.7'>B.7 Clustering series, segments and trajectories</a></li><li><a href='#x17-140000B.8'>B.8 Evaluation, validation and benchmarking</a></li><li><a href='#x17-141000B.9'>B.9 Visualization and explanation</a></li><li><a href='#x17-142000B.10'>B.10 Model operations</a></li><li><a href='#x17-143000B.11'>B.11 Case studies</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../mvtsa-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">mvtsa</a> (MIT) · <code>pip install mvtsa</code></footer>
+</body>
+</html>

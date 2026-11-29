@@ -1,0 +1,12 @@
+﻿mvtsa.distances.euclidean
+=========================
+
+.. currentmodule:: mvtsa.distances
+
+.. autofunction:: euclidean
+
+.. include:: mvtsa.distances.euclidean.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

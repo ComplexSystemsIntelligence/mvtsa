@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>mvtsa.warping.soft_dtw_alignment &#8212; mvtsa</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ed7f85ca" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=292eb321"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1]}}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/mvtsa.warping.soft_dtw_alignment';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="mvtsa.warping.soft_dtw_divergence" href="mvtsa.warping.soft_dtw_divergence.html" />
+    <link rel="prev" title="mvtsa.warping.soft_dtw" href="mvtsa.warping.soft_dtw.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mvtsa</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../methods.html">
+    Method lineage
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/mvtsa" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../methods.html">
+    Method lineage
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/mvtsa" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../core.html">Core objects</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.Segmentation.html">mvtsa.Segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segment.html">mvtsa.segment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.pairwise_distances.html">mvtsa.pairwise_distances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.as_series.html">mvtsa.as_series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.as_collection.html">mvtsa.as_collection</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../preprocessing.html">Preprocessing</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.Standardizer.html">mvtsa.preprocessing.Standardizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.zscore.html">mvtsa.preprocessing.zscore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.minmax.html">mvtsa.preprocessing.minmax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.robust_scale.html">mvtsa.preprocessing.robust_scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.resample.html">mvtsa.preprocessing.resample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.resample_collection.html">mvtsa.preprocessing.resample_collection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.fill_missing.html">mvtsa.preprocessing.fill_missing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.moving_average.html">mvtsa.preprocessing.moving_average</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.smooth.html">mvtsa.preprocessing.smooth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.derivative.html">mvtsa.preprocessing.derivative</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.keogh_derivative.html">mvtsa.preprocessing.keogh_derivative</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.dynamize.html">mvtsa.preprocessing.dynamize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.delay_embedding.html">mvtsa.preprocessing.delay_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.ami_lag.html">mvtsa.preprocessing.ami_lag</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.false_nearest_neighbors.html">mvtsa.preprocessing.false_nearest_neighbors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.kalman_smoother.html">mvtsa.preprocessing.kalman_smoother</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.preprocessing.detrend.html">mvtsa.preprocessing.detrend</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../representation.html">Representations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.PCAModel.html">mvtsa.representation.PCAModel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.PPCAModel.html">mvtsa.representation.PPCAModel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.RecursivePCA.html">mvtsa.representation.RecursivePCA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.PLA.html">mvtsa.representation.PLA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.SAX.html">mvtsa.representation.SAX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.Episode.html">mvtsa.representation.Episode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.select_dpca_lag.html">mvtsa.representation.select_dpca_lag</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.resolve_n_components.html">mvtsa.representation.resolve_n_components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.krzanowski_similarity.html">mvtsa.representation.krzanowski_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.lambda_similarity.html">mvtsa.representation.lambda_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.eros_similarity.html">mvtsa.representation.eros_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.eros_weights.html">mvtsa.representation.eros_weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.principal_angles.html">mvtsa.representation.principal_angles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.grassmann_distance.html">mvtsa.representation.grassmann_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.chordal_distance.html">mvtsa.representation.chordal_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.mean_distance_similarity.html">mvtsa.representation.mean_distance_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.log_euclidean_distance.html">mvtsa.representation.log_euclidean_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.affine_invariant_distance.html">mvtsa.representation.affine_invariant_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.bures_wasserstein_distance.html">mvtsa.representation.bures_wasserstein_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.gaussian_w2_distance.html">mvtsa.representation.gaussian_w2_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.gaussian_jeffreys_divergence.html">mvtsa.representation.gaussian_jeffreys_divergence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.spd_mean.html">mvtsa.representation.spd_mean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.paa.html">mvtsa.representation.paa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.inverse_paa.html">mvtsa.representation.inverse_paa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.apca.html">mvtsa.representation.apca</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.pla.html">mvtsa.representation.pla</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.pip.html">mvtsa.representation.pip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.sax.html">mvtsa.representation.sax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.abba.html">mvtsa.representation.abba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.sfa.html">mvtsa.representation.sfa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.triangular_episodes.html">mvtsa.representation.triangular_episodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.episode_string.html">mvtsa.representation.episode_string</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.size_classes.html">mvtsa.representation.size_classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.multivariate_episodes.html">mvtsa.representation.multivariate_episodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.extract_features.html">mvtsa.representation.extract_features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.feature_matrix.html">mvtsa.representation.feature_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.permutation_entropy.html">mvtsa.representation.permutation_entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.signature_features.html">mvtsa.representation.signature_features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.visibility_graph.html">mvtsa.representation.visibility_graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.horizontal_visibility_graph.html">mvtsa.representation.horizontal_visibility_graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.six_sigma_visibility_graph.html">mvtsa.representation.six_sigma_visibility_graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.spc_zones.html">mvtsa.representation.spc_zones</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.western_electric_rules.html">mvtsa.representation.western_electric_rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.ordinal_partition_network.html">mvtsa.representation.ordinal_partition_network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.recurrence_network.html">mvtsa.representation.recurrence_network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.graph_features.html">mvtsa.representation.graph_features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.recurrence_plot.html">mvtsa.representation.recurrence_plot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.gramian_angular_field.html">mvtsa.representation.gramian_angular_field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.markov_transition_field.html">mvtsa.representation.markov_transition_field</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.dft_coefficients.html">mvtsa.representation.dft_coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.haar_dwt.html">mvtsa.representation.haar_dwt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.chebyshev_coefficients.html">mvtsa.representation.chebyshev_coefficients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.knn_profile.html">mvtsa.representation.knn_profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.matrix_profile.html">mvtsa.representation.matrix_profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.auto_window.html">mvtsa.representation.auto_window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.PRIMITIVES.html">mvtsa.representation.PRIMITIVES</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.DIRECTION.html">mvtsa.representation.DIRECTION</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.QTA_SUBSTITUTION.html">mvtsa.representation.QTA_SUBSTITUTION</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.representation.FEATURES.html">mvtsa.representation.FEATURES</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../segmentation.html">Segmentation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.BaseSegmenter.html">mvtsa.segmentation.BaseSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.BaseCost.html">mvtsa.segmentation.BaseCost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.CostL2.html">mvtsa.segmentation.CostL2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.CostL1.html">mvtsa.segmentation.CostL1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.CostNormal.html">mvtsa.segmentation.CostNormal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.CostLinear.html">mvtsa.segmentation.CostLinear</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.CostAR.html">mvtsa.segmentation.CostAR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.CostPCA.html">mvtsa.segmentation.CostPCA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.CostKernel.html">mvtsa.segmentation.CostKernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.CostRegression.html">mvtsa.segmentation.CostRegression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.BottomUp.html">mvtsa.segmentation.BottomUp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.TopDown.html">mvtsa.segmentation.TopDown</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.SlidingWindow.html">mvtsa.segmentation.SlidingWindow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.SWAB.html">mvtsa.segmentation.SWAB</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.OptimalPartition.html">mvtsa.segmentation.OptimalPartition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.PELT.html">mvtsa.segmentation.PELT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.WindowDiscrepancy.html">mvtsa.segmentation.WindowDiscrepancy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.MergeTree.html">mvtsa.segmentation.MergeTree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.PCASegmenter.html">mvtsa.segmentation.PCASegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.DPCASegmenter.html">mvtsa.segmentation.DPCASegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.KrzanowskiSegmenter.html">mvtsa.segmentation.KrzanowskiSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.RecursivePCASegmenter.html">mvtsa.segmentation.RecursivePCASegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.GGSegmenter.html">mvtsa.segmentation.GGSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.FisherSegmenter.html">mvtsa.segmentation.FisherSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.BOCPD.html">mvtsa.segmentation.BOCPD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.GaussianHMMSegmenter.html">mvtsa.segmentation.GaussianHMMSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.ClaSPSegmenter.html">mvtsa.segmentation.ClaSPSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.FLUSSSegmenter.html">mvtsa.segmentation.FLUSSSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.StateSegmenter.html">mvtsa.segmentation.StateSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.SparseGaussianStateSegmenter.html">mvtsa.segmentation.SparseGaussianStateSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.NeighborMergeSegmenter.html">mvtsa.segmentation.NeighborMergeSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.GraphBottomUp.html">mvtsa.segmentation.GraphBottomUp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.ClassifierHomogeneity.html">mvtsa.segmentation.ClassifierHomogeneity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.RegressionHomogeneity.html">mvtsa.segmentation.RegressionHomogeneity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.PredictiveSegmenter.html">mvtsa.segmentation.PredictiveSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.ConsensusSegmenter.html">mvtsa.segmentation.ConsensusSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.StreamSegmenter.html">mvtsa.segmentation.StreamSegmenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.CUSUMDetector.html">mvtsa.segmentation.CUSUMDetector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.get_cost.html">mvtsa.segmentation.get_cost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.bic_penalty.html">mvtsa.segmentation.bic_penalty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.pca_segment_models.html">mvtsa.segmentation.pca_segment_models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.monotone_labels.html">mvtsa.segmentation.monotone_labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.fisher_information.html">mvtsa.segmentation.fisher_information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.oed_criteria.html">mvtsa.segmentation.oed_criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.criterion_series.html">mvtsa.segmentation.criterion_series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.finite_difference_sensitivities.html">mvtsa.segmentation.finite_difference_sensitivities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.arx_sensitivities.html">mvtsa.segmentation.arx_sensitivities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.clasp_profile.html">mvtsa.segmentation.clasp_profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.arc_curve.html">mvtsa.segmentation.arc_curve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.segment_descriptors.html">mvtsa.segmentation.segment_descriptors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.segment_distance_matrix.html">mvtsa.segmentation.segment_distance_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.boundary_agreement.html">mvtsa.segmentation.boundary_agreement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.cost_curve.html">mvtsa.segmentation.cost_curve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.relative_reduction.html">mvtsa.segmentation.relative_reduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.knee_point.html">mvtsa.segmentation.knee_point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.permutation_test_segments.html">mvtsa.segmentation.permutation_test_segments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.select_n_segments.html">mvtsa.segmentation.select_n_segments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.penalty_path.html">mvtsa.segmentation.penalty_path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.segment.html">mvtsa.segmentation.segment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.COSTS.html">mvtsa.segmentation.COSTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.segmentation.SEGMENTERS.html">mvtsa.segmentation.SEGMENTERS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../warping.html">Warping and elastic similarity</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.DTWResult.html">mvtsa.warping.DTWResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.CBDTW.html">mvtsa.warping.CBDTW</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.PLADistance.html">mvtsa.warping.PLADistance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.MixedSegmentDistance.html">mvtsa.warping.MixedSegmentDistance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.SegmentModel.html">mvtsa.warping.SegmentModel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.ElasticEnsemble.html">mvtsa.warping.ElasticEnsemble</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.dtw.html">mvtsa.warping.dtw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.dtw_path.html">mvtsa.warping.dtw_path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.dtw_independent.html">mvtsa.warping.dtw_independent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.ddtw.html">mvtsa.warping.ddtw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.wdtw.html">mvtsa.warping.wdtw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.adtw.html">mvtsa.warping.adtw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.shape_dtw.html">mvtsa.warping.shape_dtw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.fast_dtw.html">mvtsa.warping.fast_dtw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.lb_kim.html">mvtsa.warping.lb_kim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.lb_keogh.html">mvtsa.warping.lb_keogh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.subsequence_dtw.html">mvtsa.warping.subsequence_dtw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.local_cost_matrix.html">mvtsa.warping.local_cost_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.window_mask.html">mvtsa.warping.window_mask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.lcss.html">mvtsa.warping.lcss</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.edr.html">mvtsa.warping.edr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.erp.html">mvtsa.warping.erp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.twed.html">mvtsa.warping.twed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.msm.html">mvtsa.warping.msm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.soft_dtw.html">mvtsa.warping.soft_dtw</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">mvtsa.warping.soft_dtw_alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.soft_dtw_divergence.html">mvtsa.warping.soft_dtw_divergence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.gak.html">mvtsa.warping.gak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.ncc.html">mvtsa.warping.ncc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.sbd.html">mvtsa.warping.sbd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.segment_models.html">mvtsa.warping.segment_models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.segment_local_cost.html">mvtsa.warping.segment_local_cost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.segment_dtw.html">mvtsa.warping.segment_dtw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.segpca_distance.html">mvtsa.warping.segpca_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.align.html">mvtsa.warping.align</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.align_episodes.html">mvtsa.warping.align_episodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.episode_distance.html">mvtsa.warping.episode_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.episode_dtw.html">mvtsa.warping.episode_dtw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.dba.html">mvtsa.warping.dba</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.soft_dtw_barycenter.html">mvtsa.warping.soft_dtw_barycenter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.medoid.html">mvtsa.warping.medoid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.path_statistics.html">mvtsa.warping.path_statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.tightness_of_warping.html">mvtsa.warping.tightness_of_warping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.warping_function.html">mvtsa.warping.warping_function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.loo_1nn_accuracy.html">mvtsa.warping.loo_1nn_accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.learn_window.html">mvtsa.warping.learn_window</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.learn_segment_weights.html">mvtsa.warping.learn_segment_weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.STEP_PATTERNS.html">mvtsa.warping.STEP_PATTERNS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.warping.LOCAL_DISTANCES.html">mvtsa.warping.LOCAL_DISTANCES</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../distances.html">Distances</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.distances.euclidean.html">mvtsa.distances.euclidean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.distances.manhattan.html">mvtsa.distances.manhattan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.distances.chebyshev.html">mvtsa.distances.chebyshev</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.distances.correlation_distance.html">mvtsa.distances.correlation_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.distances.cosine_distance.html">mvtsa.distances.cosine_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.distances.pca_distance.html">mvtsa.distances.pca_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.distances.get_distance.html">mvtsa.distances.get_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.distances.pairwise_distances.html">mvtsa.distances.pairwise_distances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.distances.is_elastic.html">mvtsa.distances.is_elastic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.distances.DISTANCES.html">mvtsa.distances.DISTANCES</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../clustering.html">Clustering</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.TimeSeriesKMeans.html">mvtsa.clustering.TimeSeriesKMeans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.KShape.html">mvtsa.clustering.KShape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.KMedoids.html">mvtsa.clustering.KMedoids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.FuzzyCMedoids.html">mvtsa.clustering.FuzzyCMedoids</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.HierarchicalClustering.html">mvtsa.clustering.HierarchicalClustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.SpectralClustering.html">mvtsa.clustering.SpectralClustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.DensityClustering.html">mvtsa.clustering.DensityClustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.ConsensusClustering.html">mvtsa.clustering.ConsensusClustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.FeatureClustering.html">mvtsa.clustering.FeatureClustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.SegmentClustering.html">mvtsa.clustering.SegmentClustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.TrajectoryClustering.html">mvtsa.clustering.TrajectoryClustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.coassociation_matrix.html">mvtsa.clustering.coassociation_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.clustering.neighborhood_preservation.html">mvtsa.clustering.neighborhood_preservation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../evaluation.html">Evaluation and validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.Benchmark.html">mvtsa.evaluation.Benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.change_point_scores.html">mvtsa.evaluation.change_point_scores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.f1_score_cp.html">mvtsa.evaluation.f1_score_cp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.covering.html">mvtsa.evaluation.covering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.hausdorff.html">mvtsa.evaluation.hausdorff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.annotation_error.html">mvtsa.evaluation.annotation_error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.mean_boundary_error.html">mvtsa.evaluation.mean_boundary_error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.state_scores.html">mvtsa.evaluation.state_scores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.evaluate_segmentation.html">mvtsa.evaluation.evaluate_segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.purity.html">mvtsa.evaluation.purity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.matched_accuracy.html">mvtsa.evaluation.matched_accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.clustering_scores.html">mvtsa.evaluation.clustering_scores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.silhouette.html">mvtsa.evaluation.silhouette</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.dunn_index.html">mvtsa.evaluation.dunn_index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.partition_coefficient.html">mvtsa.evaluation.partition_coefficient</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.partition_entropy.html">mvtsa.evaluation.partition_entropy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.knn_accuracy.html">mvtsa.evaluation.knn_accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.precision_recall_curve_knn.html">mvtsa.evaluation.precision_recall_curve_knn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.mean_average_precision.html">mvtsa.evaluation.mean_average_precision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.segmentation_stability.html">mvtsa.evaluation.segmentation_stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.clustering_stability.html">mvtsa.evaluation.clustering_stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.sensitivity.html">mvtsa.evaluation.sensitivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.friedman_nemenyi.html">mvtsa.evaluation.friedman_nemenyi</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.wilcoxon_holm.html">mvtsa.evaluation.wilcoxon_holm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.evaluation.grid_search_segmenter.html">mvtsa.evaluation.grid_search_segmenter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../simplify.html">Simplification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.simplify.smooth_states.html">mvtsa.simplify.smooth_states</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.simplify.merge_short_segments.html">mvtsa.simplify.merge_short_segments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.simplify.prune_change_points.html">mvtsa.simplify.prune_change_points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.simplify.reduce_segments.html">mvtsa.simplify.reduce_segments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.simplify.simplify_pla.html">mvtsa.simplify.simplify_pla</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.simplify.compression_report.html">mvtsa.simplify.compression_report</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.simplify.reduce_components.html">mvtsa.simplify.reduce_components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.simplify.select_prototypes.html">mvtsa.simplify.select_prototypes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../explain.html">Explanation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.explain.boundary_contributions.html">mvtsa.explain.boundary_contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.explain.describe_segments.html">mvtsa.explain.describe_segments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.explain.explain_states.html">mvtsa.explain.explain_states</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.explain.transition_graph.html">mvtsa.explain.transition_graph</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../mlops.html">Model operations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.AnalysisPipeline.html">mvtsa.mlops.AnalysisPipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.ModelRegistry.html">mvtsa.mlops.ModelRegistry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.ExperimentTracker.html">mvtsa.mlops.ExperimentTracker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.DataContract.html">mvtsa.mlops.DataContract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.DriftMonitor.html">mvtsa.mlops.DriftMonitor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.to_config.html">mvtsa.mlops.to_config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.from_config.html">mvtsa.mlops.from_config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.save_config.html">mvtsa.mlops.save_config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.load_config.html">mvtsa.mlops.load_config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.save_model.html">mvtsa.mlops.save_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.load_model.html">mvtsa.mlops.load_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.data_fingerprint.html">mvtsa.mlops.data_fingerprint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.population_stability_index.html">mvtsa.mlops.population_stability_index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.mlops.model_card.html">mvtsa.mlops.model_card</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../io.html">Import and export</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.io.from_dataframe.html">mvtsa.io.from_dataframe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.io.to_dataframe.html">mvtsa.io.to_dataframe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.io.collection_from_long.html">mvtsa.io.collection_from_long</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.io.to_numpy3d.html">mvtsa.io.to_numpy3d</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.io.from_numpy3d.html">mvtsa.io.from_numpy3d</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.io.save_segmentation.html">mvtsa.io.save_segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.io.load_segmentation.html">mvtsa.io.load_segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.io.from_ruptures.html">mvtsa.io.from_ruptures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.io.to_ruptures.html">mvtsa.io.to_ruptures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.io.ruptures_segment.html">mvtsa.io.ruptures_segment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.io.to_spmviz.html">mvtsa.io.to_spmviz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.io.matrix_profile_stumpy.html">mvtsa.io.matrix_profile_stumpy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../viz.html">Visualization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_series.html">mvtsa.viz.plot_series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_segmentation.html">mvtsa.viz.plot_segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_fuzzy_segmentation.html">mvtsa.viz.plot_fuzzy_segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_states.html">mvtsa.viz.plot_states</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_profile.html">mvtsa.viz.plot_profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_run_length.html">mvtsa.viz.plot_run_length</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_cost_curve.html">mvtsa.viz.plot_cost_curve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_segmentogram.html">mvtsa.viz.plot_segmentogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_boundary_agreement.html">mvtsa.viz.plot_boundary_agreement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_pca_statistics.html">mvtsa.viz.plot_pca_statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_segment_loadings.html">mvtsa.viz.plot_segment_loadings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_contributions.html">mvtsa.viz.plot_contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_transition_graph.html">mvtsa.viz.plot_transition_graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_alignment.html">mvtsa.viz.plot_alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_cost_matrix.html">mvtsa.viz.plot_cost_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_alignment_uncertainty.html">mvtsa.viz.plot_alignment_uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_warping_function.html">mvtsa.viz.plot_warping_function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_segment_alignment.html">mvtsa.viz.plot_segment_alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_average.html">mvtsa.viz.plot_average</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.sammon.html">mvtsa.viz.sammon</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.fuzzy_sammon.html">mvtsa.viz.fuzzy_sammon</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_dendrogram.html">mvtsa.viz.plot_dendrogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_cluster_prototypes.html">mvtsa.viz.plot_cluster_prototypes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_distance_matrix.html">mvtsa.viz.plot_distance_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_embedding.html">mvtsa.viz.plot_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_pla.html">mvtsa.viz.plot_pla</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_sax.html">mvtsa.viz.plot_sax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_episodes.html">mvtsa.viz.plot_episodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_recurrence.html">mvtsa.viz.plot_recurrence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_visibility_graph.html">mvtsa.viz.plot_visibility_graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_critical_difference.html">mvtsa.viz.plot_critical_difference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_precision_recall.html">mvtsa.viz.plot_precision_recall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_metric_heatmap.html">mvtsa.viz.plot_metric_heatmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.plot_stability.html">mvtsa.viz.plot_stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.segmentation_dashboard.html">mvtsa.viz.segmentation_dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.BRAND.html">mvtsa.viz.BRAND</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.OKABE_ITO.html">mvtsa.viz.OKABE_ITO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.viz.CATEGORICAL.html">mvtsa.viz.CATEGORICAL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../datasets.html">Data sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.make_piecewise_stationary.html">mvtsa.datasets.make_piecewise_stationary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.make_correlation_switching.html">mvtsa.datasets.make_correlation_switching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.make_dynamic_switching.html">mvtsa.datasets.make_dynamic_switching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.make_regime_process.html">mvtsa.datasets.make_regime_process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.make_energy_process.html">mvtsa.datasets.make_energy_process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.simulate_ph_cstr.html">mvtsa.datasets.simulate_ph_cstr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.simulate_mma_cstr.html">mvtsa.datasets.simulate_mma_cstr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.make_cbf.html">mvtsa.datasets.make_cbf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.make_synthetic_control.html">mvtsa.datasets.make_synthetic_control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.make_signatures.html">mvtsa.datasets.make_signatures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.make_motion_collection.html">mvtsa.datasets.make_motion_collection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.make_correlation_sequences.html">mvtsa.datasets.make_correlation_sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.make_dynamic_sequences.html">mvtsa.datasets.make_dynamic_sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.random_time_warp.html">mvtsa.datasets.random_time_warp</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.load_basic_motions.html">mvtsa.datasets.load_basic_motions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.load_japanese_vowels.html">mvtsa.datasets.load_japanese_vowels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.load_gunpoint.html">mvtsa.datasets.load_gunpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.load_bundled.html">mvtsa.datasets.load_bundled</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.data_home.html">mvtsa.datasets.data_home</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.fetch_ucr_uea.html">mvtsa.datasets.fetch_ucr_uea</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.fetch_tssb.html">mvtsa.datasets.fetch_tssb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.read_ts_file.html">mvtsa.datasets.read_ts_file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvtsa.datasets.MMA_PARAMETERS.html">mvtsa.datasets.MMA_PARAMETERS</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">API reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../warping.html" class="nav-link">Warping and elastic similarity</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">mvtsa.warping.soft_dtw_alignment</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="mvtsa-warping-soft-dtw-alignment">
+<h1>mvtsa.warping.soft_dtw_alignment<a class="headerlink" href="#mvtsa-warping-soft-dtw-alignment" title="Link to this heading">#</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="mvtsa.warping.soft_dtw_alignment">
+<span class="sig-prename descclassname"><span class="pre">mvtsa.warping.</span></span><span class="sig-name descname"><span class="pre">soft_dtw_alignment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metric</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sqeuclidean'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mvtsa/warping/elastic.html#soft_dtw_alignment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mvtsa.warping.soft_dtw_alignment" title="Link to this definition">#</a></dt>
+<dd><p>Soft-DTW value and the expected alignment matrix
+<span class="math notranslate nohighlight">\(E=\nabla_C\,\mathrm{dtw}_\gamma(C)\)</span>: a fuzzy warping path whose
+entries are the probabilities that two samples are aligned under the
+Gibbs distribution over all alignments. It visualizes the uncertainty of
+an alignment (<a class="reference internal" href="mvtsa.viz.plot_alignment_uncertainty.html#mvtsa.viz.plot_alignment_uncertainty" title="mvtsa.viz.plot_alignment_uncertainty"><code class="xref py py-func docutils literal notranslate"><span class="pre">mvtsa.viz.plot_alignment_uncertainty()</span></code></a>).</p>
+</dd></dl>
+
+<section id="examples-using-mvtsa-warping-soft-dtw-alignment">
+<h2>Examples using <code class="docutils literal notranslate"><span class="pre">mvtsa.warping.soft_dtw_alignment</span></code><a class="headerlink" href="#examples-using-mvtsa-warping-soft-dtw-alignment" title="Link to this heading">#</a></h2>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Soft-DTW (Cuturi and Blondel, 2017) replaces the minimum of the DTW recursion by a soft minimum with temperature \gamma. The value is differentiable, its gradient with respect to the cost matrix is the expected alignment -- a probability map that shows how certain the alignment is -- and barycenters can be computed by gradient descent. The soft-DTW divergence (Blondel et al., 2021) is non-negative and zero only for identical series."><img alt="" src="../../_images/sphx_glr_plot_03_soft_dtw_thumb.png" />
+<p><a class="reference internal" href="../../auto_examples/05_warping/plot_03_soft_dtw.html"><span class="doc">Soft-DTW: a differentiable alignment and its uncertainty</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Soft-DTW: a differentiable alignment and its uncertainty</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Warping paths, the accumulated cost and the uncertainty of an alignment explain why two series are similar; maps of a distance matrix show the structure of a whole collection; prototypes summarize the clusters. The example uses GunPoint (two classes of hand movements, UEA &amp; UCR archive)."><img alt="" src="../../_images/sphx_glr_plot_04_warping_maps_thumb.png" />
+<p><a class="reference internal" href="../../auto_examples/09_visualization/plot_04_warping_maps.html"><span class="doc">Looking inside alignments and collections</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Looking inside alignments and collections</div>
+</div></div><div class="clearer"></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="mvtsa.warping.soft_dtw.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">mvtsa.warping.soft_dtw</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="mvtsa.warping.soft_dtw_divergence.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">mvtsa.warping.soft_dtw_divergence</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mvtsa.warping.soft_dtw_alignment"><code class="docutils literal notranslate"><span class="pre">soft_dtw_alignment()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-using-mvtsa-warping-soft-dtw-alignment">Examples using <code class="docutils literal notranslate"><span class="pre">mvtsa.warping.soft_dtw_alignment</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/api/generated/mvtsa.warping.soft_dtw_alignment.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+﻿mvtsa.warping.subsequence\_dtw
+==============================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: subsequence_dtw
+
+.. include:: mvtsa.warping.subsequence_dtw.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

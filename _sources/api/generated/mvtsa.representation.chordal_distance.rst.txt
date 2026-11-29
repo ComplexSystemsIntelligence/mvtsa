@@ -1,0 +1,12 @@
+﻿mvtsa.representation.chordal\_distance
+======================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: chordal_distance
+
+.. include:: mvtsa.representation.chordal_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

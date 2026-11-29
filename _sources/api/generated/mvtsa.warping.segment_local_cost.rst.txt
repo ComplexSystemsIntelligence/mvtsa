@@ -1,0 +1,12 @@
+﻿mvtsa.warping.segment\_local\_cost
+==================================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: segment_local_cost
+
+.. include:: mvtsa.warping.segment_local_cost.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

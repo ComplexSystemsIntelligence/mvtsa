@@ -1,0 +1,12 @@
+﻿mvtsa.segment
+=============
+
+.. currentmodule:: mvtsa
+
+.. autofunction:: segment
+
+.. include:: mvtsa.segment.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

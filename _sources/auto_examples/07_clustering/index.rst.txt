@@ -1,0 +1,120 @@
+
+
+.. _sphx_glr_auto_examples_07_clustering:
+
+Clustering time series, segments and trajectories
+-------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Partitional clustering needs a distance and a notion of a cluster centre. TimeSeriesKMeans averages with the arithmetic mean (Euclidean), DBA (DTW; Petitjean et al., 2011) or the soft-DTW barycenter; k-Shape (Paparrizos and Gravano, 2015) uses the shape-based distance and a centroid computed from the leading eigenvector; k-medoids and fuzzy c-medoids only need a distance matrix, so any elastic measure works. The synthetic control chart data (Alcock and Manolopoulos, 1999) have six classes: normal, cyclic, increasing and decreasing trends, upward and downward shifts.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_clustering/images/thumb/sphx_glr_plot_01_partitional_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_clustering/plot_01_partitional`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Partitional clustering: k-means, k-Shape, k-medoids</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hierarchical clustering of a distance matrix shows the structure of a collection at every level. Sammon mapping (Sammon, 1969) draws the matrix in two dimensions while preserving small distances; the fuzzy Sammon mapping (Feil, Balaskó and Abonyi, 2007) maps the objects relative to the cluster prototypes using the fuzzy memberships, which makes the map of a large collection fast and faithful to the clustering.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_clustering/images/thumb/sphx_glr_plot_02_hierarchical_maps_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_clustering/plot_02_hierarchical_maps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hierarchical clustering and distance maps</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Forty recordings of four activities (standing, walking, running, badminton) from a wrist-worn accelerometer and gyroscope (UEA archive). Elastic measures, correlation-based warping, interpretable features and path signatures (Chen, 1958; Lyons, 2014) are compared as bases for clustering, and consensus clustering combines them.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_clustering/images/thumb/sphx_glr_plot_03_basic_motions_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_clustering/plot_03_basic_motions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Clustering multivariate recordings: BasicMotions</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Instead of clustering whole series, every series is segmented and the segments of all series are clustered. The result is a vocabulary of operating patterns: each series becomes a sequence of pattern labels, and the patterns can be compared across batches, shifts or units.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_clustering/images/thumb/sphx_glr_plot_04_segment_clustering_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_clustering/plot_04_segment_clustering`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Clustering segments: recurring patterns across series</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When many objects (units, sensors, countries, customers) are observed in the same phase space over time, two questions arise: which objects move along similar paths, and which ones stay neighbours over time. The neighbourhood-preservation similarity -- the share of time steps at which two objects are among each other&#x27;s nearest neighbours -- answers the second, and DBSCAN on it yields groups of co-moving objects.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_clustering/images/thumb/sphx_glr_plot_05_trajectories_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_clustering/plot_05_trajectories`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Objects that move together: trajectory clustering</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/07_clustering/plot_01_partitional
+   /auto_examples/07_clustering/plot_02_hierarchical_maps
+   /auto_examples/07_clustering/plot_03_basic_motions
+   /auto_examples/07_clustering/plot_04_segment_clustering
+   /auto_examples/07_clustering/plot_05_trajectories
+

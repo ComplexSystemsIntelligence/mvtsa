@@ -1,0 +1,12 @@
+﻿mvtsa.representation.log\_euclidean\_distance
+=============================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: log_euclidean_distance
+
+.. include:: mvtsa.representation.log_euclidean_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.as\_collection
+====================
+
+.. currentmodule:: mvtsa
+
+.. autofunction:: as_collection
+
+.. include:: mvtsa.as_collection.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.representation.spd\_mean
+==============================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: spd_mean
+
+.. include:: mvtsa.representation.spd_mean.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

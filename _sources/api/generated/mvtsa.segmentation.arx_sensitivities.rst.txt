@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.arx\_sensitivities
+=====================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: arx_sensitivities
+
+.. include:: mvtsa.segmentation.arx_sensitivities.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

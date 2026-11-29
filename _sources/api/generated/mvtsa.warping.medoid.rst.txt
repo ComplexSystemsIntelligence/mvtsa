@@ -1,0 +1,12 @@
+﻿mvtsa.warping.medoid
+====================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: medoid
+
+.. include:: mvtsa.warping.medoid.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

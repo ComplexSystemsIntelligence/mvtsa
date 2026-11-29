@@ -1,0 +1,12 @@
+﻿mvtsa.warping.tightness\_of\_warping
+====================================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: tightness_of_warping
+
+.. include:: mvtsa.warping.tightness_of_warping.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

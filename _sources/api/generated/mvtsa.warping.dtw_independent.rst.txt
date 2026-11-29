@@ -1,0 +1,12 @@
+﻿mvtsa.warping.dtw\_independent
+==============================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: dtw_independent
+
+.. include:: mvtsa.warping.dtw_independent.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.viz.segmentation\_dashboard
+=================================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: segmentation_dashboard
+
+.. include:: mvtsa.viz.segmentation_dashboard.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

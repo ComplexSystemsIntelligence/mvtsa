@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>7 Elastic similarity · Segmentation, Warping and Clustering of Multivariate Time Series in Python</title>
+<meta name="description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/mvtsa/book/07-elastic-similarity.html" />
+<meta property="og:title" content="7 Elastic similarity · Segmentation, Warping and Clustering of Multivariate Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/mvtsa/book/07-elastic-similarity.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/mvtsa/book/cover.png" />
+<meta property="og:description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Segmentation, Warping and Clustering of Multivariate Time Series in Python</b><small>The mvtsa toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../mvtsa-book.pdf'>PDF</a><a href='../mvtsa-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-representations.html'><span class='num'>3</span>Representations</a></li><li><a href='04-cost-based-segmentation.html'><span class='num'>4</span>Cost-based segmentation</a></li><li><a href='05-latent-variable-segmentation.html'><span class='num'>5</span>Latent-variable segmentation</a></li><li><a href='06-probabilistic-profile-based-and-state.html'><span class='num'>6</span>Probabilistic, profile-based and state segmentation</a></li><li class='current'><a href='07-elastic-similarity.html'><span class='num'>7</span>Elastic similarity</a></li><li><a href='08-correlation-based-and-segment-level.html'><span class='num'>8</span>Correlation-based and segment-level warping</a></li><li><a href='09-clustering.html'><span class='num'>9</span>Clustering</a></li><li><a href='10-evaluation-and-validation.html'><span class='num'>10</span>Evaluation and validation</a></li><li><a href='11-visualization-and-explanation.html'><span class='num'>11</span>Visualization and explanation</a></li><li><a href='12-model-operations.html'><span class='num'>12</span>Model operations</a></li><li><a href='13-case-studies.html'><span class='num'>13</span>Case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="exampleswarpingplotdiagnosticslearningpy"></span><span id="exampleswarpingplotsoftdtwpy"></span><span id="exampleswarpingplotdtwvariantspy"></span><span id="exampleswarpingplotdtwbasicspy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="elastic-similarity"><span class="titlemark">Chapter 7</span><br/> <a id="x9-580007"></a>Elastic similarity</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   Two series that follow the same pattern at different speeds are far apart in
+the Euclidean sense and close in any sensible one. This chapter develops the
+family of elastic measures that compensate time distortions: dynamic
+time warping with its constraints, step patterns and lower bounds; its
+variants for derivatives, phase penalties, local shape and multivariate
+data; the edit-type measures; the soft, differentiable relatives with their
+expected alignments; and the averaging, diagnosis and learning of warping.
+Chapter <a href="08-correlation-based-and-segment-level.html#correlationbased-and-segmentlevel-warping">8</a> builds on these tools to warp sequences of segments instead of
+samples.
+</p>
+</div>
+<h3 class="sectionHead" id="dynamic-time-warping1"><span class="titlemark">7.1   </span> <a id="x9-590007.1"></a>Dynamic time warping</h3>
+<!-- l. 9 --><p class="noindent">The recursion (<a href="02-foundations.html#x4-19001r2">2.2<!-- tex4ht:ref: eq:found:dtw  --></a>) defines DTW [<a id="x9-59001"></a><a id="page.141"></a><a href="#X0-sakoe1978">40</a>]; three choices refine it. The <span class="ec-lmri-10x-x-109">step pattern </span>fixes
+the allowed steps and their weights: in the symmetric pattern of type I every step
+costs <!-- l. 9 --><math display="inline"><msub><mrow>c</mrow><mrow>ij</mrow></msub></math>,
+in the symmetric type II a diagonal step costs
+<!-- l. 9 --><math display="inline"><mrow>2<msub><mrow>c</mrow><mrow>ij</mrow></msub></mrow></math> so that all paths have
+the same total weight <!-- l. 9 --><math display="inline"><mrow><msub><mrow>T</mrow><mrow>x</mrow></msub> + <msub><mrow>T</mrow><mrow>y</mrow></msub></mrow></math>
+and the distance can be normalized by it, and the asymmetric pattern lets only one of
+the series be stretched [<a id="x9-59002"></a><a href="#X0-rabiner1993">98</a>, <a id="x9-59003"></a><a href="#X0-giorgino2009dtw">99</a>]. A <span class="ec-lmri-10x-x-109">penalty </span>added to every non-diagonal step discourages
+pathological warping. A <span class="ec-lmri-10x-x-109">global constraint </span>restricts the path to the Sakoe–Chiba
+band <!-- l. 9 --><math display="inline">|i −j|≤w</math>
+[<a href="#X0-sakoe1978">40</a>] or to the Itakura parallelogram [<a id="x9-59004"></a><a href="#X0-itakura1975">41</a>]; besides speed, a band of a few
+per cent of the length often improves nearest-neighbour accuracy
+[<a id="x9-59005"></a><a href="#X0-ratanamahatana2004window">100</a>, <a id="x9-59006"></a><a href="#X0-ratanamahatana2005myths">101</a>]. <span class="ec-lmtt-10x-x-109">dtw </span>returns the distance, <span class="ec-lmtt-10x-x-109">dtw_path </span>the full result with the
+path and the matrices; <span class="ec-lmtt-10x-x-109">window_mask </span>builds the constraints (integer
+half-width, fraction of the length, or <span class="ec-lmtt-10x-x-109">("itakura", s) </span>with maximal slope
+<!-- l. 9 --><math display="inline">s</math>).
+</p>
+<!-- l. 11 --><pre class="lstinputlisting" id="listing-25"><span class="label"><a id="x9-59007r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= wp.dtw_path(x, y)</span> 
+</span><span class="label"><a id="x9-59008r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x9-59009r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Euclidean</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{np.linalg.norm(x - y) ** 2:.2f} | DTW {res.distance:.2f} "</span> 
+</span><span class="label"><a id="x9-59010r38"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">|</span></span><span style="color:#008662"> <span class="ec-lmtt-9">path length {len(res.path)}"</span> 
+</span><span class="label"><a id="x9-59011r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 13 --><p class="noindent" id="a-dtw-alignment"><img alt="Figure 7.1" class="exfig" src="figures/05_warping/plot_01_dtw_basics_1.png"/> <a id="x9-59014r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.1.   </span></span><span class="content"><span class="ec-lmr-10">A   DTW   alignment   of   two   warped   copies   of   a   two-bump
+signal;   every   third   pair   of   matched   samples   is   connected.   Produced   by
+</span><span class="ec-lmtt-10">examples/05_warping/plot_01_dtw_basics.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-59014r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/05_warping/plot_01_dtw_basics.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_warping/plot_01_dtw_basics.html" target="_blank" rel="noopener">Example <code>plot_01_dtw_basics.py</code> in the gallery</a></p></figure>
+<!-- l. 15 --><p class="noindent"><span class="paragraphHead" id="lower-bounds"> <a id="x9-60000"></a><span class="ec-lmbx-10x-x-109">Lower bounds.</span></span>
+   Nearest-neighbour search under DTW is accelerated by lower bounds that are
+cheaper than DTW and discard most candidates. LB_Kim compares the
+first, last, largest and smallest values [<a id="x9-60001"></a><a id="page.145"></a><a href="#X0-kim2001lb">102</a>]; LB_Keogh compares the
+query with the envelope of the candidate under a band of half-width
+<!-- l. 15 --><math display="inline">r</math> and
+lower-bounds the constrained DTW [<a id="x9-60002"></a><a href="#X0-keogh2005lb">103</a>]. <span class="ec-lmtt-10x-x-109">subsequence_dtw </span>finds the best match
+of a short query anywhere in a long series by an open-begin, open-end recursion;
+<span class="ec-lmtt-10x-x-109">fast_dtw </span>approximates DTW in linear time by refining a coarse path
+[<a id="x9-60003"></a><a href="#X0-salvador2007fastdtw">104</a>].
+</p>
+<!-- l. 17 --><pre class="lstinputlisting" id="listing-26"><span class="label"><a id="x9-60004r65"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x9-60005r66"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">LB_Kim</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{wp.lb_kim(x, y):.3f} &lt;= LB_Keogh {wp.lb_keogh(x, y, radius=12):.3f} "</span> 
+</span><span class="label"><a id="x9-60006r67"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">&lt;=</span></span><span style="color:#008662"> <span class="ec-lmtt-9">DTW(window=12) {wp.dtw(x, y, window=12):.3f}"</span> 
+</span><span class="label"><a id="x9-60007r68"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<h3 class="sectionHead" id="variants"><span class="titlemark">7.2   </span> <a id="x9-610007.2"></a>Variants</h3>
+<!-- l. 21 --><p class="noindent"><span class="paragraphHead" id="derivative-dtw"> <a id="x9-62000"></a><span class="ec-lmbx-10x-x-109">Derivative DTW</span></span>
+   aligns the estimated derivatives instead of the values, which matches shapes
+rather than levels and avoids the singularities of DTW on series with different
+offsets [<a id="x9-62001"></a><a href="#X0-keogh2001ddtw">105</a>] (<span class="ec-lmtt-10x-x-109">ddtw</span>).
+</p>
+<!-- l. 21 --><p class="noindent"><span class="paragraphHead" id="weighted-dtw"> <a id="x9-63000"></a><span class="ec-lmbx-10x-x-109">Weighted DTW</span></span>
+   multiplies the local cost by a logistic function of the phase difference,
+<!-- l. 21 --><math display="inline"><mrow>w(|i −j|) = <msub><mrow>w</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub>∕(1 + <mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(−g(|i −j|−m∕2)))</mrow></math>, a
+soft band [<a id="x9-63001"></a><a href="#X0-jeong2011wdtw">106</a>] (<span class="ec-lmtt-10x-x-109">wdtw</span>).
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 21 --><p class="noindent"><span class="paragraphHead" id="amerced-dtw"> <a id="x9-64000"></a><span class="ec-lmbx-10x-x-109">Amerced DTW</span></span>
+   adds a constant penalty <!-- l. 21 --><math display="inline">ω</math> to
+every non-diagonal step; small <!-- l. 21 --><math display="inline">ω</math>
+gives DTW, large <!-- l. 21 --><math display="inline">ω</math>
+the Euclidean distance, and the penalty is easier to tune than a window [<a id="x9-64001"></a><a id="page.146"></a><a href="#X0-herrmann2023adtw">107</a>]
+(<span class="ec-lmtt-10x-x-109">adtw</span>).
+</p>
+<!-- l. 21 --><p class="noindent"><span class="paragraphHead" id="shapedtw"> <a id="x9-65000"></a><span class="ec-lmbx-10x-x-109">shapeDTW</span></span>
+   aligns local shape descriptors (raw subsequences, slopes, PAA) of a window
+around every sample [<a id="x9-65001"></a><a href="#X0-zhao2018shapedtw">108</a>] (<span class="ec-lmtt-10x-x-109">shape_dtw</span>).
+</p>
+<!-- l. 21 --><p class="noindent"><span class="paragraphHead" id="multivariate-dtw"> <a id="x9-66000"></a><span class="ec-lmbx-10x-x-109">Multivariate DTW</span></span>
+   has two strategies: the dependent one uses the squared Euclidean distance of
+the sample vectors as local cost (one path for all variables, <span class="ec-lmtt-10x-x-109">dtw</span>), the independent
+one warps every variable separately and sums the distances (<span class="ec-lmtt-10x-x-109">dtw_independent</span>);
+neither dominates [<a id="x9-66001"></a><a href="#X0-shokoohi2017dtwd">109</a>], and both extend to the other elastic measures
+[<a id="x9-66002"></a><a href="#X0-shifaz2023elastic">110</a>].
+   
+</p>
+<h3 class="sectionHead" id="edittype-measures"><span class="titlemark">7.3   </span> <a id="x9-670007.3"></a>Edit-type measures</h3>
+<!-- l. 25 --><p class="noindent">Edit distances count the cost of transforming one series
+into the other. LCSS matches samples within a tolerance
+<!-- l. 25 --><math display="inline">𝜀</math> and a time
+window <!-- l. 25 --><math display="inline">δ</math>
+and counts the length of the longest common subsequence, ignoring
+outliers [<a id="x9-67001"></a><a href="#X0-vlachos2002lcss">111</a>]; EDR counts the edits needed under the same
+tolerance [<a id="x9-67002"></a><a href="#X0-chen2005edr">112</a>]. ERP charges gaps against a constant reference value
+<!-- l. 25 --><math display="inline">g</math> and
+is a metric [<a id="x9-67003"></a><a href="#X0-chen2004erp">113</a>]. TWED combines edit operations with a stiffness parameter
+<!-- l. 25 --><math display="inline">ν</math> that penalizes time
+differences and a constant <!-- l. 25 --><math display="inline">λ</math>
+for deletions, also a metric [<a id="x9-67004"></a><a href="#X0-marteau2009twed">114</a>]. MSM transforms one series
+                                                                     
+
+                                                                     
+into the other by move, split and merge operations with a cost
+<!-- l. 25 --><math display="inline">c</math>
+for splits and merges [<a id="x9-67005"></a><a href="#X0-stefan2013msm">115</a>]. All are dynamic programs with the same
+<!-- l. 25 --><math display="inline"><mrow>O(<msub><mrow>T</mrow><mrow>x</mrow></msub><msub><mrow>T</mrow><mrow>y</mrow></msub>)</mrow></math>
+structure as DTW and run in the same compiled kernels. Figure <a href="#elastic-measures-on-cylinderbellfunnel">7.2</a> compares
+the measures on the Cylinder–Bell–Funnel problem [<a id="x9-67006"></a><a href="#X0-saito1994cbf">116</a>], the classic test of
+elastic similarity: the three classes differ in shape, but the onsets and lengths of
+the events vary.
+</p>
+<!-- l. 27 --><pre class="lstinputlisting" id="listing-27"><span class="label"><a id="x9-67007r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">measures</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x9-67008r29"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">euclidean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{},</span> 
+</span><span class="label"><a id="x9-67009r30"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">dtw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{},</span> 
+</span><span class="label"><a id="x9-67010r31"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">dtw</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(10% band)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">metric</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">dtw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">window</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.1},</span> 
+</span><span class="label"><a id="x9-67011r32"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ddtw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{},</span> 
+</span><span class="label"><a id="x9-67012r33"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">wdtw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">g</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.05},</span> 
+</span><span class="label"><a id="x9-67013r34"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">adtw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">penalty</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.5},</span> 
+</span><span class="label"><a id="x9-67014r35"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">shape_dtw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">width</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">9},</span> 
+</span><span class="label"><a id="x9-67015r36"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lcss</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">epsilon</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.5,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">delta</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">10},</span> 
+</span><span class="label"><a id="x9-67016r37"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">edr</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">epsilon</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.25},</span> 
+</span><span class="label"><a id="x9-67017r38"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">erp</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{},</span> 
+</span><span class="label"><a id="x9-67018r39"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">twed</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{},</span> 
+</span><span class="label"><a id="x9-67019r40"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">msm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">c</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.5},</span> 
+</span><span class="label"><a id="x9-67020r41"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sbd</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{},</span> 
+</span><span class="label"><a id="x9-67021r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x9-67022r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x9-67023r44"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, kw</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">measures.items():</span> 
+</span><span class="label"><a id="x9-67024r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">kw =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">kw</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-67025r46"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">metric = kw.pop(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">metric</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name)</span> 
+</span><span class="label"><a id="x9-67026r47"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">t0 = time.perf_counter()</span> 
+</span><span class="label"><a id="x9-67027r48"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">D = pairwise_distances(C, metric=metric, **kw)</span> 
+</span><span class="label"><a id="x9-67028r49"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append(</span> 
+</span><span class="label"><a id="x9-67029r50"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">{</span> 
+</span><span class="label"><a id="x9-67030r51"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">measure</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name,</span> 
+</span><span class="label"><a id="x9-67031r52"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1-</span></span><span style="color:#008662"><span class="ec-lmtt-9">NN</span></span><span style="color:#008662"> <span class="ec-lmtt-9">accuracy"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">knn_accuracy(D, y),</span> 
+</span><span class="label"><a id="x9-67032r53"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">seconds</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">time.perf_counter() - t0,</span> 
+</span><span class="label"><a id="x9-67033r54"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x9-67034r55"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x9-67035r56"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(rows).sort_values(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1-</span></span><span style="color:#008662"><span class="ec-lmtt-9">NN</span></span><span style="color:#008662"> <span class="ec-lmtt-9">accuracy"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ascending=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-67036r57"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 29 --><p class="noindent" id="elastic-measures-on-cylinderbellfunnel"><img alt="Figure 7.2" class="exfig" src="figures/05_warping/plot_02_dtw_variants_2.png"/> <a id="x9-67039r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.2.   </span></span><span class="content"><span class="ec-lmr-10">Leave-one-out   1-NN   accuracy   of   thirteen   measures   on   45
+Cylinder–Bell–Funnel  series.  All  elastic  measures  beat  the  Euclidean  distance;
+derivative   DTW   suffers   from   the   noise   of   the   derivatives.   Produced   by
+</span><span class="ec-lmtt-10">examples/05_warping/plot_02_dtw_variants.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-67039r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/05_warping/plot_02_dtw_variants.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_warping/plot_02_dtw_variants.html" target="_blank" rel="noopener">Example <code>plot_02_dtw_variants.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="soft-alignment"><span class="titlemark">7.4   </span> <a id="x9-680007.4"></a>Soft alignment</h3>
+<!-- l. 33 --><p class="noindent">DTW is not differentiable: its minimum switches between paths. Soft-DTW
+replaces the minimum of the recursion by the soft minimum </p><table class="equation"><tr><td>
+<!-- l. 34 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-68001r1"></mstyle><!-- endlabel --><msup><mrow>min<!-- nolimits --></mrow><mrow>γ</mrow></msup>(<msub><mrow>a</mrow><mrow>
+1</mrow></msub>,…,<msub><mrow>a</mrow><mrow>k</mrow></msub>) = −γ<mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><munderover accent="false" accentunder="false"><mrow>∑
+  </mrow><mrow>i=1</mrow><mrow>k</mrow></munderover><msup><mrow>e</mrow><mrow>−<msub><mrow>a</mrow><mrow>i</mrow></msub>∕γ</mrow></msup>,
+</mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
+<!-- l. 36 --><p class="noindent">which tends to the minimum as <!-- l. 37 --><math display="inline">γ →0</math>
+[<a id="x9-68002"></a><a id="page.150"></a><a href="#X0-cuturi2017softdtw">29</a>]. The resulting value <!-- l. 37 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow>γ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>)</mrow></math>
+is differentiable, and its gradient with respect to the cost matrix is the <span class="ec-lmri-10x-x-109">expected
+alignment </span><!-- l. 37 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐄</mtext></mstyle> = ∂<mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow>γ</mrow></msub>∕∂<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle></mrow></math>:
+the probability, under a Gibbs distribution over all paths, that
+<!-- l. 37 --><math display="inline">(i,j)</math> are
+aligned. A backward recursion computes it at the cost of the forward pass. The
+expected alignment shows how certain an alignment is: a sharp ridge where the
+series match unambiguously, a diffuse band where they do not (fig. <a href="#expected-alignments-of-softdtw">7.3</a>). Because
+<!-- l. 37 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow>γ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>) &lt; 0</mrow></math>,
+soft-DTW is not a proper dissimilarity; the soft-DTW divergence </p><table class="equation"><tr><td>
+<!-- l. 38 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-68003r2"></mstyle><!-- endlabel --><msub><mrow>D</mrow><mrow>γ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>) =<msub><mrow> <mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow>γ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>) −<mstyle displaystyle="false"><mfrac><mrow>1
+</mrow><mrow>2</mrow></mfrac></mstyle><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow>γ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>) −<mstyle displaystyle="false"><mfrac><mrow>1
+</mrow><mrow>2</mrow></mfrac></mstyle><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sdtw</mtext></mstyle></mrow><mrow>γ</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>)
+</mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
+<!-- l. 40 --><p class="noindent">is non-negative and zero only for identical series [<a id="x9-68004"></a><a id="page.151"></a><a href="#X0-blondel2021divergence">117</a>]. The global alignment
+kernel sums the exponentiated similarities of all paths and is positive definite,
+which makes it usable in kernel methods such as spectral clustering [<a id="x9-68005"></a><a href="#X0-cuturi2007ga">118</a>, <a id="x9-68006"></a><a href="#X0-cuturi2011gak">119</a>]
+(<span class="ec-lmtt-10x-x-109">gak</span>). The shape-based distance SBD is one minus the maximal normalized
+cross-correlation over all shifts, computed with the fast Fourier transform [<a id="x9-68007"></a><a href="#X0-paparrizos2015kshape">30</a>]
+(<span class="ec-lmtt-10x-x-109">sbd</span>).
+</p>
+<!-- l. 43 --><pre class="lstinputlisting" id="listing-28"><span class="label"><a id="x9-68008r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">axes = plt.subplots(1, 3, figsize=(9, 3.2))</span> 
+</span><span class="label"><a id="x9-68009r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ax, g</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">axes</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(0.01, 0.1, 1.0), strict=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x9-68010r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">value, E = wp.soft_dtw_alignment(x, y, gamma=g)</span> 
+</span><span class="label"><a id="x9-68011r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">viz.plot_alignment_uncertainty(E, path=wp.dtw_path(x, y).path, ax=ax)</span> 
+</span><span class="label"><a id="x9-68012r33"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ax.set_title(f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">$</span></span><span style="color:#008662"><span class="ec-lmtt-9">\\</span></span><span style="color:#008662"><span class="ec-lmtt-9">gamma$</span></span><span style="color:#008662"><span class="ec-lmtt-9">={</span></span><span style="color:#008662"><span class="ec-lmtt-9">g</span></span><span style="color:#008662"><span class="ec-lmtt-9">},</span></span><span style="color:#008662"> <span class="ec-lmtt-9">soft-DTW={value:.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 45 --><p class="noindent" id="expected-alignments-of-softdtw"><img alt="Figure 7.3" class="exfig" src="figures/05_warping/plot_03_soft_dtw_1.png"/> <a id="x9-68015r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.3. </span></span><span class="content"><span class="ec-lmr-10">Expected alignments of soft-DTW for three temperatures, with the
+hard                            DTW                            path.                            At</span>
+<!-- l. 45 --><math display="inline">γ = 0.01</math>
+<span class="ec-lmr-10">the       expectation       concentrates       on       the       DTW       path;       at</span>
+<!-- l. 45 --><math display="inline">γ = 1</math>
+<span class="ec-lmr-10">it       spreads       over       many       plausible       paths.       Produced       by
+</span><span class="ec-lmtt-10">examples/05_warping/plot_03_soft_dtw.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-68015r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/05_warping/plot_03_soft_dtw.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_warping/plot_03_soft_dtw.html" target="_blank" rel="noopener">Example <code>plot_03_soft_dtw.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="averaging"><span class="titlemark">7.5   </span> <a id="x9-690007.5"></a>Averaging</h3>
+<!-- l. 49 --><p class="noindent">The arithmetic mean of warped series blurs their features. DTW barycenter
+averaging (DBA) iterates two steps: align every series to the current
+average with DTW, then replace every sample of the average by the
+mean of the samples aligned to it [<a id="x9-69001"></a><a id="page.154"></a><a href="#X0-petitjean2011dba">33</a>] (algorithm <a href="#x9-69003r1">7.1</a>). The soft-DTW
+barycenter minimizes the sum of soft-DTW values to the series by
+gradient descent [<a id="x9-69002"></a><a href="#X0-cuturi2017softdtw">29</a>]. The medoid – the member with the smallest
+total distance – is the robust alternative. Averages are the centres of
+<!-- l. 49 --><math display="inline">k</math>-means
+clustering under DTW (chapter <a href="09-clustering.html#clustering1">9</a>).
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web11x.svg"/><a id="x9-69003r1"></a><a id="x9-69004r4"></a><a id="x9-69005r1"></a><a id="x9-69006r2"></a><a id="x9-69007r3"></a><a id="x9-69008r4"></a><a id="x9-69009r5"></a>
+</p><figure class="figure">
+<!-- l. 60 --><p class="noindent" id="arithmetic-mean-dba-and-softdtw-barycenter"><img alt="Figure 7.4" class="exfig" src="figures/05_warping/plot_03_soft_dtw_2.png"/> <a id="x9-69010r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.4. </span></span><span class="content"><span class="ec-lmr-10">Twelve warped noisy copies of a damped oscillation (grey) and three
+averages:                        the                        arithmetic                        mean
+blurs the oscillation, DBA and the soft-DTW barycenter keep its shape. Produced
+by </span><span class="ec-lmtt-10">examples/05_warping/plot_03_soft_dtw.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-69010r4  -->
+</figure>
+<h3 class="sectionHead" id="diagnosing-and-learning-warping"><span class="titlemark">7.6   </span> <a id="x9-700007.6"></a>Diagnosing and learning warping</h3>
+<!-- l. 64 --><p class="noindent">How much warping does a data set need? A warping path is summarized
+by its length relative to the series, the share of non-diagonal steps,
+the longest horizontal and vertical runs and the area between the
+path and the diagonal (<span class="ec-lmtt-10x-x-109">path_statistics</span>); the warping function
+<!-- l. 64 --><math display="inline">ϕ(i)</math>, the average
+aligned index of <!-- l. 64 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle></math>
+for every index of <!-- l. 64 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></math>,
+shows the distortion directly. The tightness of warping (ToW) of Bankó
+and Abonyi, the average path length relative to the number of aligned
+elements over many pairs, compares how much different measures warp
+[<a id="x9-70001"></a><a id="page.157"></a><a href="#X0-banko2015mdpla">7</a>] (<span class="ec-lmtt-10x-x-109">tightness_of_warping</span>, section <a href="08-correlation-based-and-segment-level.html#warping-piecewise-linear-approximations">8.4</a>). A window can be learned by
+maximizing the leave-one-out 1-NN accuracy over candidate widths [<a id="x9-70002"></a><a href="#X0-ratanamahatana2004window">100</a>]
+(<span class="ec-lmtt-10x-x-109">learn_window</span>), and the elastic ensemble lets several measures vote, each with a
+weight equal to its leave-one-out accuracy on the training collection [<a id="x9-70003"></a><a href="#X0-lines2015ee">120</a>]
+(<span class="ec-lmtt-10x-x-109">ElasticEnsemble</span>).
+</p>
+<!-- l. 66 --><pre class="lstinputlisting" id="listing-29"><span class="label"><a id="x9-70004r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">best</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">scores = wp.learn_window(</span> 
+</span><span class="label"><a id="x9-70005r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">C, y, candidates=(0.0, 0.02, 0.05, 0.1, 0.2,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-70006r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-70007r39"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x9-70008r40"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">accuracy</span></span><span style="color:#008662"> <span class="ec-lmtt-9">by window:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x9-70009r41"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">str</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">k</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">scores.items()},</span> 
+</span><span class="label"><a id="x9-70010r42"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-&gt;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">best"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x9-70011r43"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">best,</span> 
+</span><span class="label"><a id="x9-70012r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<div class="box summarybox">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Elastic similarity</span>
+</p><!-- l. 69 --><p class="indent">   DTW aligns two series by a monotone path of minimal cost; step patterns,
+penalties and Sakoe–Chiba or Itakura windows shape the path, and LB_Kim
+and LB_Keogh accelerate searches. Derivative, weighted, amerced and shape
+DTW change what is aligned or how warping is penalized; the dependent and
+independent strategies extend DTW to many variables. LCSS, EDR, ERP,
+TWED and MSM count edits; soft-DTW makes alignment differentiable and
+yields expected alignments, its divergence a proper dissimilarity; GAK is a
+positive definite kernel, SBD a fast shape distance. DBA and the soft-DTW
+barycenter average warped series. Path statistics, the tightness of warping,
+                                                                     
+
+                                                                     
+window learning and the elastic ensemble diagnose and tune warping. In <span class="ec-lmtt-10x-x-109">mvtsa</span>:
+<span class="ec-lmtt-10x-x-109">dtw</span>, <span class="ec-lmtt-10x-x-109">dtw_path</span>, <span class="ec-lmtt-10x-x-109">window_mask</span>, <span class="ec-lmtt-10x-x-109">lb_keogh</span>, <span class="ec-lmtt-10x-x-109">ddtw</span>, <span class="ec-lmtt-10x-x-109">wdtw</span>, <span class="ec-lmtt-10x-x-109">adtw</span>, <span class="ec-lmtt-10x-x-109">shape_dtw</span>, <span class="ec-lmtt-10x-x-109">lcss</span>,
+<span class="ec-lmtt-10x-x-109">edr</span>, <span class="ec-lmtt-10x-x-109">erp</span>, <span class="ec-lmtt-10x-x-109">twed</span>, <span class="ec-lmtt-10x-x-109">msm</span>, <span class="ec-lmtt-10x-x-109">soft_dtw</span>, <span class="ec-lmtt-10x-x-109">soft_dtw_alignment</span>, <span class="ec-lmtt-10x-x-109">gak</span>, <span class="ec-lmtt-10x-x-109">sbd</span>, <span class="ec-lmtt-10x-x-109">dba</span>,
+<span class="ec-lmtt-10x-x-109">pairwise_distances</span>.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch7.html"></a> </p>
+<nav class='pager'><a class='prev' href='06-probabilistic-profile-based-and-state.html'><small>Previous</small>Probabilistic, profile-based and state segmentation</a><a class='next' href='08-correlation-based-and-segment-level.html'><small>Next</small>Correlation-based and segment-level warping</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x9-590007.1'>7.1 Dynamic time warping</a></li><li><a href='#x9-610007.2'>7.2 Variants</a></li><li><a href='#x9-670007.3'>7.3 Edit-type measures</a></li><li><a href='#x9-680007.4'>7.4 Soft alignment</a></li><li><a href='#x9-690007.5'>7.5 Averaging</a></li><li><a href='#x9-700007.6'>7.6 Diagnosing and learning warping</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../mvtsa-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">mvtsa</a> (MIT) · <code>pip install mvtsa</code></footer>
+</body>
+</html>

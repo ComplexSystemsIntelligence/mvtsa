@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_alignment\_uncertainty
+======================================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_alignment_uncertainty
+
+.. include:: mvtsa.viz.plot_alignment_uncertainty.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

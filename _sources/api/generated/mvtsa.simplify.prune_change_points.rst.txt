@@ -1,0 +1,12 @@
+﻿mvtsa.simplify.prune\_change\_points
+====================================
+
+.. currentmodule:: mvtsa.simplify
+
+.. autofunction:: prune_change_points
+
+.. include:: mvtsa.simplify.prune_change_points.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

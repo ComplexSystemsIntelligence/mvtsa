@@ -1,0 +1,12 @@
+﻿mvtsa.warping.dtw\_path
+=======================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: dtw_path
+
+.. include:: mvtsa.warping.dtw_path.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.warping.segment\_dtw
+==========================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: segment_dtw
+
+.. include:: mvtsa.warping.segment_dtw.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

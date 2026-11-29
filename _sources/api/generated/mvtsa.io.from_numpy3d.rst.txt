@@ -1,0 +1,12 @@
+﻿mvtsa.io.from\_numpy3d
+======================
+
+.. currentmodule:: mvtsa.io
+
+.. autofunction:: from_numpy3d
+
+.. include:: mvtsa.io.from_numpy3d.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

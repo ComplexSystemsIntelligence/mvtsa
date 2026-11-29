@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.partition\_coefficient
+=======================================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: partition_coefficient
+
+.. include:: mvtsa.evaluation.partition_coefficient.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

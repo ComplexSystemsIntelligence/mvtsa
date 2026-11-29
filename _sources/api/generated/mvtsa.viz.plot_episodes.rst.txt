@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_episodes
+========================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_episodes
+
+.. include:: mvtsa.viz.plot_episodes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

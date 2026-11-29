@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_run\_length
+===========================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_run_length
+
+.. include:: mvtsa.viz.plot_run_length.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

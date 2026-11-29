@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>6 Probabilistic, profile-based and state segmentation · Segmentation, Warping and Clustering of Multivariate Time Series in Python</title>
+<meta name="description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/mvtsa/book/06-probabilistic-profile-based-and-state.html" />
+<meta property="og:title" content="6 Probabilistic, profile-based and state segmentation · Segmentation, Warping and Clustering of Multivariate Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/mvtsa/book/06-probabilistic-profile-based-and-state.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/mvtsa/book/cover.png" />
+<meta property="og:description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Segmentation, Warping and Clustering of Multivariate Time Series in Python</b><small>The mvtsa toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../mvtsa-book.pdf'>PDF</a><a href='../mvtsa-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-representations.html'><span class='num'>3</span>Representations</a></li><li><a href='04-cost-based-segmentation.html'><span class='num'>4</span>Cost-based segmentation</a></li><li><a href='05-latent-variable-segmentation.html'><span class='num'>5</span>Latent-variable segmentation</a></li><li class='current'><a href='06-probabilistic-profile-based-and-state.html'><span class='num'>6</span>Probabilistic, profile-based and state segmentation</a></li><li><a href='07-elastic-similarity.html'><span class='num'>7</span>Elastic similarity</a></li><li><a href='08-correlation-based-and-segment-level.html'><span class='num'>8</span>Correlation-based and segment-level warping</a></li><li><a href='09-clustering.html'><span class='num'>9</span>Clustering</a></li><li><a href='10-evaluation-and-validation.html'><span class='num'>10</span>Evaluation and validation</a></li><li><a href='11-visualization-and-explanation.html'><span class='num'>11</span>Visualization and explanation</a></li><li><a href='12-model-operations.html'><span class='num'>12</span>Model operations</a></li><li><a href='13-case-studies.html'><span class='num'>13</span>Case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesmodernsegmentationplotstreamingpy"></span><span id="examplesmodernsegmentationplotconsensuspy"></span><span id="examplesmodernsegmentationplotpredictivepy"></span><span id="examplesmodernsegmentationplotclaspflusspy"></span><span id="examplesmodernsegmentationplotstatespy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="probabilistic-profilebased-and-state-segmentation"><span class="titlemark">Chapter 6</span><br/> <a id="x8-480006"></a>Probabilistic, profile-based and state segmentation</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   Not every segmentation problem fits the cost-and-search form of chapter <a href="04-cost-based-segmentation.html#costbased-segmentation">4</a>.
+This chapter collects the other families: Bayesian on-line detection, which tracks
+the posterior of the time since the last change; hidden Markov and sparse
+Gaussian state models, which give recurring segments the same label;
+segment-then-cluster state detection; profile methods, which find changes of <span class="ec-lmri-10x-x-109">shape</span>
+from nearest-neighbour structure; predictive homogeneity, which lets any
+scikit-learn model judge whether two segments differ; consensus, which combines
+segmenters; and stream processing. Benchmarks find no segmenter that
+dominates on all data [<a id="x8-48001"></a><a id="page.119"></a><a href="#X0-vandenburg2020cpd">31</a>, <a id="x8-48002"></a><a href="#X0-chavelli2026tsbseg">32</a>], so knowing when each family works is as
+important as the algorithms themselves.
+</p>
+</div>
+<h3 class="sectionHead" id="bayesian-online-change-point-detection"><span class="titlemark">6.1   </span> <a id="x8-490006.1"></a>Bayesian on-line change point detection</h3>
+<!-- l. 9 --><p class="noindent">Adams and MacKay track the posterior distribution of the <span class="ec-lmri-10x-x-109">run length</span>
+<!-- l. 9 --><math display="inline"><msub><mrow>r</mrow><mrow>t</mrow></msub></math>, the number
+of samples since the last change, with an exact recursion [<a id="x8-49001"></a><a href="#X0-adams2007bocpd">25</a>]. Within a run the samples
+are independent draws from a model with a conjugate prior; with a constant hazard
+<!-- l. 9 --><math display="inline">H = 1∕λ</math> (the prior expected
+run length is <!-- l. 9 --><math display="inline">λ</math>),
+                                                                     
+
+                                                                     
+</p><!-- tex4ht:inline --><!-- l. 13 --><math display="block"><mtable class="align" columnalign="left" displaystyle="true" rowlines="" style="">
+<mtr><mtd class="align-odd" columnalign="right">P(<msub><mrow>r</mrow><mrow>t</mrow></msub> = r + 1,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>1:t</mrow></msub>)</mtd> <mtd class="align-even"> = P(<msub><mrow>r</mrow><mrow>t−1</mrow></msub> = r,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>1:t−1</mrow></msub>)<mspace class="thickpace" width="0.28em"></mspace><msubsup><mrow>π</mrow><mrow>t</mrow><mrow>(r)</mrow></msubsup><mspace class="thickpace" width="0.28em"></mspace>(1 −H),<mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x8-49002r1"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(6.1)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+</mtd></mtr><mtr><mtd class="align-odd" columnalign="right">P(<msub><mrow>r</mrow><mrow>t</mrow></msub> = 0,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>1:t</mrow></msub>)</mtd> <mtd class="align-even"> =<msub><mrow> ∑
+  </mrow><mrow>r</mrow></msub>P(<msub><mrow>r</mrow><mrow>t−1</mrow></msub> = r,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>1:t−1</mrow></msub>)<mspace class="thickpace" width="0.28em"></mspace><msubsup><mrow>π</mrow><mrow>t</mrow><mrow>(r)</mrow></msubsup><mspace class="thickpace" width="0.28em"></mspace>H,<mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x8-49003r2"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(6.2)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+</mtd></mtr>
+</mtable></math>
+<!-- l. 14 --><p class="noindent">where <!-- l. 14 --><math display="inline"><mrow><msubsup><mrow>π</mrow><mrow>t</mrow><mrow>(r)</mrow></msubsup> = p(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub>∣<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t−r:t−1</mrow></msub>)</mrow></math>
+is the posterior predictive density given the last
+<!-- l. 14 --><math display="inline">r</math> samples – a
+multivariate Student <!-- l. 14 --><math display="inline">t</math>
+for the Normal–inverse-Wishart model of the package (<span class="ec-lmtt-10x-x-109">model="full"</span>), or a product of
+univariate Student densities for independent Normal–Gamma models (<span class="ec-lmtt-10x-x-109">"diag"</span>). The
+run-length posterior is truncated at <span class="ec-lmtt-10x-x-109">max_run</span>. With a constant hazard the probability
+of <!-- l. 14 --><math display="inline"><mrow><msub><mrow>r</mrow><mrow>t</mrow></msub> = 0</mrow></math> equals
+<!-- l. 14 --><math display="inline">H</math> at every step, so the
+evidence for a change at <!-- l. 14 --><math display="inline">t</math>
+is read a few samples later: <span class="ec-lmtt-10x-x-109">change_probability_[t] </span>is the posterior
+probability, after <span class="ec-lmtt-10x-x-109">delay </span>more samples, that a new run started at
+<!-- l. 14 --><math display="inline">t</math>, and
+its peaks above a threshold are the change points. The prior covariance is
+set from a robust estimate of the noise level (the median absolute first
+difference), which makes the detector usable without tuning on standardized
+data.
+</p>
+<!-- l. 16 --><pre class="lstinputlisting" id="listing-19"><span class="label"><a id="x8-49004r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bo</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sg.BOCPD(hazard=150, model=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">full</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-49005r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">seg</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= bo.segment(X)</span> 
+</span><span class="label"><a id="x8-49006r33"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">detected</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">seg.change_points,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">\</span></span><span style="color:#008662"><span class="ec-lmtt-9">ntrue</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662">    <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cps)</span> 
+</span><span class="label"><a id="x8-49007r34"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">evaluate_segmentation</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cps</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">seg,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">margin=10)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">f1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 18 --><p class="noindent" id="bayesian-online-change-point-detection1"><img alt="Figure 6.1" class="exfig" src="figures/04_modern_segmentation/plot_01_bocpd_1.png"/> <a id="x8-49010r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.1.</span>
+</span><span class="content"><span class="ec-lmr-10">Bayesian on-line change point detection with a Normal–inverse-Wishart model.
+From top: the segmented series; the run-length posterior, whose mass falls back
+to zero at every change; the change probability with its threshold. Produced by
+</span><span class="ec-lmtt-10">examples/04_modern_segmentation/plot_01_bocpd.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x8-49010r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/04_modern_segmentation/plot_01_bocpd.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_modern_segmentation/plot_01_bocpd.html" target="_blank" rel="noopener">Example <code>plot_01_bocpd.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="states-segments-that-recur"><span class="titlemark">6.2   </span> <a id="x8-500006.2"></a>States: segments that recur</h3>
+<!-- l. 22 --><p class="noindent">A process that switches among a few operating regimes produces segments that
+<span class="ec-lmri-10x-x-109">recur</span>. State detection gives recurring segments the same label, which is what an
+operator wants to know: not only that the process changed, but into which
+known regime. Three detectors are implemented.
+   
+</p>
+<!-- l. 24 --><p class="noindent"><span class="paragraphHead" id="sticky-hidden-markov-model"> <a id="x8-51000"></a><span class="ec-lmbx-10x-x-109">Sticky hidden Markov model.</span></span>
+   A Gaussian HMM [<a id="x8-51001"></a><a id="page.123"></a><a href="#X0-rabiner1989hmm">91</a>] with full or diagonal covariances is fitted by
+expectation–maximization with a scaled forward–backward recursion, restarted from
+several <!-- l. 24 --><math display="inline">k</math>-means
+initializations. A pseudo-count added to the self-transitions in every M-step (the
+<span class="ec-lmri-10x-x-109">sticky </span>prior, after [<a id="x8-51002"></a><a href="#X0-fox2011sticky">92</a>]) discourages implausibly short visits; after Viterbi
+decoding, runs shorter than <span class="ec-lmtt-10x-x-109">min_duration </span>are absorbed by their neighbours. The
+number of states can be selected by BIC (<span class="ec-lmtt-10x-x-109">n_states="bic"</span>).
+   
+</p>
+<!-- l. 26 --><p class="noindent"><span class="paragraphHead" id="segment-then-cluster"> <a id="x8-52000"></a><span class="ec-lmbx-10x-x-109">Segment, then cluster.</span></span>
+   Any segmenter cuts the series; every segment is described by a local model – a
+Gaussian <!-- l. 26 --><math display="inline"><mrow>(<mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle>,<mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle>)</mrow></math>,
+a PCA model or its mean – and the segment models are clustered hierarchically
+(<span class="ec-lmtt-10x-x-109">StateSegmenter</span>). This is the clustering of multivariate windows by the
+similarity of their PCA models of Singhal and Seborg [<a id="x8-52001"></a><a href="#X0-singhal2005clustering">93</a>], generalized to any
+segmenter, descriptor and distance. The default distance is the 2-Wasserstein
+distance of the Gaussians, </p><table class="equation"><tr><td>
+<!-- l. 27 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-52002r3"></mstyle><!-- endlabel --><msubsup><mrow>W</mrow><mrow>2</mrow><mrow>2</mrow></msubsup>(<mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle>(<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>
+1</mrow></msub>,<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>1</mrow></msub>),<mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle>(<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>2</mrow></msub>,<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>2</mrow></msub>)) = ∥<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>1</mrow></msub>−<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>2</mrow></msub><msup><mrow>∥</mrow><mrow>2</mrow></msup>+tr<!-- nolimits -->(<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>
+1</mrow></msub>+<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>2</mrow></msub>−2<msup><mrow>(<msubsup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>2</mrow><mrow>1∕2</mrow></msubsup><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>
+1</mrow></msub><msubsup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>2</mrow><mrow>1∕2</mrow></msubsup>)</mrow><mrow>1∕2</mrow></msup>),
+</mrow></math></td><td class="eq-no">(6.3)</td></tr></table>
+<!-- l. 29 --><p class="noindent">which compares level and covariance in one number [<a id="x8-52003"></a><a id="page.124"></a><a href="#X0-bhatia2019bw">94</a>]. Short segments –
+typically transitions – give unreliable models; they are left out of the clustering
+and assigned afterwards to the nearest state.
+   
+</p>
+<!-- l. 32 --><p class="noindent"><span class="paragraphHead" id="sparse-gaussian-states"> <a id="x8-53000"></a><span class="ec-lmbx-10x-x-109">Sparse Gaussian states.</span></span>
+   Every state is a Gaussian on short stacked windows with a
+sparse precision matrix, estimated by the graphical lasso, and the
+state sequence is decoded by dynamic programming with a penalty
+<!-- l. 32 --><math display="inline">β</math> per
+switch (<span class="ec-lmtt-10x-x-109">SparseGaussianStateSegmenter</span>). This is the Toeplitz inverse
+covariance-based clustering of Hallac et al. [<a id="x8-53001"></a><a href="#X0-hallac2017ticc">95</a>] without its block-Toeplitz
+constraint: the sparse precision matrix shows which variables interact in each
+state.
+</p>
+<!-- l. 34 --><pre class="lstinputlisting" id="listing-20"><span class="label"><a id="x8-53002r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">models</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x8-53003r29"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sticky</span></span><span style="color:#008662"> <span class="ec-lmtt-9">HMM"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sg.GaussianHMMSegmenter(</span> 
+</span><span class="label"><a id="x8-53004r30"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">n_states=3, sticky=10, min_duration=10</span> 
+</span><span class="label"><a id="x8-53005r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x8-53006r32"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">segment</span></span><span style="color:#008662"> <span class="ec-lmtt-9">+ cluster"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sg.StateSegmenter(n_states=3),</span> 
+</span><span class="label"><a id="x8-53007r33"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sparse</span></span><span style="color:#008662"> <span class="ec-lmtt-9">Gaussian"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sg.SparseGaussianStateSegmenter(</span> 
+</span><span class="label"><a id="x8-53008r34"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">n_states=3, window=2, beta=40</span> 
+</span><span class="label"><a id="x8-53009r35"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x8-53010r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x8-53011r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x8-53012r38"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">models.items():</span> 
+</span><span class="label"><a id="x8-53013r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">s = m.segment(R)</span> 
+</span><span class="label"><a id="x8-53014r40"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append(</span> 
+</span><span class="label"><a id="x8-53015r41"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">{</span> 
+</span><span class="label"><a id="x8-53016r42"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">method</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name,</span> 
+</span><span class="label"><a id="x8-53017r43"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">**evaluate_segmentation(</span> 
+</span><span class="label"><a id="x8-53018r44"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">cps, s,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">R</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">margin=10, true_states=states</span> 
+</span><span class="label"><a id="x8-53019r45"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x8-53020r46"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x8-53021r47"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x8-53022r48"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">DataFrame</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">method</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">f1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">covering</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">state_ari</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 36 --><p class="noindent" id="recurring-operating-states"><img alt="Figure 6.2" class="exfig" src="figures/04_modern_segmentation/plot_02_states_1.png"/> <a id="x8-53025r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.2. </span></span><span class="content"><span class="ec-lmr-10">Recurring operating states of a process with three regimes, found
+by segment-then-cluster: the segmentation (top) and the state timeline (bottom).
+The  three  detectors  of  section </span><a href="#states-segments-that-recur"><span class="ec-lmr-10">6.2</span></a> <span class="ec-lmr-10">reach  state  ARI  above  0.96.  Produced  by
+</span><span class="ec-lmtt-10">examples/04_modern_segmentation/plot_02_states.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x8-53025r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/04_modern_segmentation/plot_02_states.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_modern_segmentation/plot_02_states.html" target="_blank" rel="noopener">Example <code>plot_02_states.py</code> in the gallery</a></p></figure>
+<!-- l. 38 --><p class="indent">   The BIC of the HMM on these data asks for four states rather than three: the
+fourth state collects the few samples of the smooth transitions, which none of the
+regime models explains. Information criteria count such systematic deviations as
+structure – a reminder that a selected number of states is a property of the model
+as much as of the process.
+   
+</p>
+<h3 class="sectionHead" id="changes-of-shape-clasp-and-fluss"><span class="titlemark">6.3   </span> <a id="x8-540006.3"></a>Changes of shape: ClaSP and FLUSS</h3>
+<!-- l. 42 --><p class="noindent">When segments differ in the <span class="ec-lmri-10x-x-109">shape </span>of repeating patterns rather than in their
+statistics – a gait changing from walking to running, a machine cycle changing its
+profile – subsequence methods work best. FLUSS [<a id="x8-54001"></a><a id="page.127"></a><a href="#X0-gharghabi2017fluss">27</a>] draws an arc from
+every subsequence to its nearest neighbour (the matrix-profile index,
+section <a href="03-representations.html#matrix-profiles">3.6</a>) and counts the arcs crossing every position; few crossings,
+relative to the count expected without regimes, mark a boundary.
+ClaSP [<a id="x8-54002"></a><a href="#X0-ermshaus2023clasp">28</a>] labels the subsequences left of a candidate split 0 and those
+right of it 1, and scores the split by the cross-validated accuracy of a
+<!-- l. 42 --><math display="inline">k</math>-nearest-neighbour
+classifier; the split with the highest score is accepted if the score is high enough, and the
+halves are segmented recursively. The package computes the classification profile of all
+splits in <!-- l. 42 --><math display="inline"><mrow>O(N<mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->N)</mrow></math> from
+a single <!-- l. 42 --><math display="inline">k</math>-NN
+profile, by counting for every subsequence the largest split at which the majority
+of its neighbours lies to its right.
+</p><!-- l. 44 --><p class="indent">   Both profiles score splits between <span class="ec-lmri-10x-x-109">subsequences</span>: a subsequence that starts at
+index <!-- l. 44 --><math display="inline">i</math>
+covers <!-- l. 44 --><math display="inline">[i,i + w)</math>,
+so the index of the best split lies about half a window before the change in
+sample time. <span class="ec-lmtt-10x-x-109">mvtsa </span>moves the reported change point and the profile by
+<!-- l. 44 --><math display="inline">w∕2</math> by
+default (<span class="ec-lmtt-10x-x-109">center=True</span>), which removes this systematic bias; the original
+convention is available with <span class="ec-lmtt-10x-x-109">center=False</span>. The z-normalized profiles see only
+shape; <span class="ec-lmtt-10x-x-109">normalize=False </span>makes them sensitive to level and amplitude as
+well.
+</p>
+<!-- l. 46 --><pre class="lstinputlisting" id="listing-21"><span class="label"><a id="x8-54003r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">clasp</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sg.ClaSPSegmenter(width=40, n_segments=3)</span> 
+</span><span class="label"><a id="x8-54004r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">seg</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= clasp.segment(x)</span> 
+</span><span class="label"><a id="x8-54005r37"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ClaSP</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">seg.change_points,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">|</span></span><span style="color:#008662"> <span class="ec-lmtt-9">width"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">clasp.width_)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 48 --><p class="noindent" id="clasp-and-fluss"><img alt="Figure 6.3" class="exfig" src="figures/04_modern_segmentation/plot_03_clasp_fluss_1.png"/> <a id="x8-54008r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.3. </span></span><span class="content"><span class="ec-lmr-10">A signal that changes from a sine to a sawtooth to a square wave
+of the same period. From top: the ClaSP segmentation; the classification score
+profile; the corrected arc curve of FLUSS. Both find the shape changes. Produced
+by </span><span class="ec-lmtt-10">examples/04_modern_segmentation/plot_03_clasp_fluss.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x8-54008r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/04_modern_segmentation/plot_03_clasp_fluss.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_modern_segmentation/plot_03_clasp_fluss.html" target="_blank" rel="noopener">Example <code>plot_03_clasp_fluss.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="predictive-homogeneity"><span class="titlemark">6.4   </span> <a id="x8-550006.4"></a>Predictive homogeneity</h3>
+<!-- l. 52 --><p class="noindent">Two adjacent segments belong together if no learning machine can tell their
+samples apart. This is the classifier two-sample test of Lopez-Paz and Oquab [<a id="x8-55001"></a><a id="page.131"></a><a href="#X0-lopezpaz2017c2st">96</a>]:
+train a classifier to predict from which segment a sample comes; if its
+cross-validated accuracy is at chance level, the segments come from the
+same distribution. <span class="ec-lmtt-10x-x-109">mvtsa </span>turns the test into a merging criterion: the
+dissimilarity of two adjacent segments is the balanced accuracy rescaled to
+<!-- l. 52 --><math display="inline">[0,1]</math>,
+<!-- l. 52 --><math display="inline"><mrow>d = max{0,<mspace class="thinspace" width="0.17em"></mspace>2(<mstyle mathvariant="normal"><mtext mathvariant="normal">acc</mtext></mstyle> −<mstyle displaystyle="false"><mfrac><mrow>1
+</mrow><mrow>2</mrow></mfrac></mstyle>)}</mrow></math>, and
+bottom-up merging (<span class="ec-lmtt-10x-x-109">NeighborMergeSegmenter</span>) joins the least distinguishable
+pair first. The classifier is any scikit-learn estimator: a linear model sees level
+shifts, quadratic discriminant analysis also covariance changes, a random forest
+nonlinear differences; stacking short windows instead of single samples (<span class="ec-lmtt-10x-x-109">window</span>)
+lets it see dynamics. A regression variant measures cross-prediction: a model
+fitted on one segment is applied to the other, and the loss relative to its
+cross-validated loss on its own segment is the dissimilarity – for chosen targets
+from chosen inputs, or for every variable from all the others. The batch, merging
+counterpart of the self-supervised idea of ClaSP, predictive homogeneity is the
+most flexible criterion of the package: whatever a model can learn, it can
+segment.
+</p>
+<!-- l. 54 --><pre class="lstinputlisting" id="listing-22"><span class="label"><a id="x8-55002r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x8-55003r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, est</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span> 
+</span><span class="label"><a id="x8-55004r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">logistic</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">LogisticRegression(max_iter=500)),</span> 
+</span><span class="label"><a id="x8-55005r38"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">QDA</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">QuadraticDiscriminantAnalysis()),</span> 
+</span><span class="label"><a id="x8-55006r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"> <span class="ec-lmtt-9">forest"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">RandomForestClassifier(n_estimators=60, random_state=0)),</span> 
+</span><span class="label"><a id="x8-55007r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span> 
+<span class="label"><a id="x8-55008r41"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">s = sg.PredictiveSegmenter(</span> 
+</span><span class="label"><a id="x8-55009r42"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">classifier</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">estimator=est, n_segments=4, initial_size=30</span> 
+</span><span class="label"><a id="x8-55010r43"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">).segment(X)</span> 
+</span><span class="label"><a id="x8-55011r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append(</span> 
+</span><span class="label"><a id="x8-55012r45"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">estimator</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, **evaluate_segmentation(cps, s,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">margin=15)}</span> 
+</span><span class="label"><a id="x8-55013r46"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x8-55014r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">DataFrame</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">estimator</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">f1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">covering</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 56 --><p class="noindent" id="predictive-homogeneity1"><img alt="Figure 6.4" class="exfig" src="figures/04_modern_segmentation/plot_04_predictive_1.png"/> <a id="x8-55017r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.4. </span></span><span class="content"><span class="ec-lmr-10">Segmentation by predictive homogeneity with quadratic discriminant
+analysis on a series with changes of the level, the variance and the correlation.
+Produced by </span><span class="ec-lmtt-10">examples/04_modern_segmentation/plot_04_predictive.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x8-55017r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/04_modern_segmentation/plot_04_predictive.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_modern_segmentation/plot_04_predictive.html" target="_blank" rel="noopener">Example <code>plot_04_predictive.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="consensus-segmentation"><span class="titlemark">6.5   </span> <a id="x8-560006.5"></a>Consensus segmentation</h3>
+<!-- l. 60 --><p class="noindent">Different costs, searches and parameters make different mistakes. A
+consensus of several segmenters is more robust than any of them,
+and it quantifies the uncertainty of every boundary. Every member
+<!-- l. 60 --><math display="inline">m</math> with change
+points <!-- l. 60 --><math display="inline"><msub><mrow>C</mrow><mrow>m</mrow></msub></math> and weight
+<!-- l. 60 --><math display="inline"><msub><mrow>w</mrow><mrow>m</mrow></msub></math> votes with a Gaussian
+kernel of bandwidth <!-- l. 60 --><math display="inline">h</math>;
+the <span class="ec-lmri-10x-x-109">boundary agreement</span> </p><table class="equation"><tr><td>
+<!-- l. 61 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-56001r4"></mstyle><!-- endlabel -->a(t) =      <mfrac><mrow>1</mrow>
+<mrow><msub><mrow>∑
+  </mrow><mrow>m</mrow></msub><msub><mrow>w</mrow><mrow>m</mrow></msub></mrow></mfrac><msub><mrow> ∑
+   </mrow><mrow>m</mrow></msub><msub><mrow>w</mrow><mrow>m</mrow></msub><msub><mrow> max </mrow><mrow>c∈<msub><mrow>C</mrow><mrow>m</mrow></msub></mrow></msub> <mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mspace class="negthinspace" width="-0.17em"></mspace> <mrow><mo fence="true" form="prefix">(</mo><mrow>−<mfrac><mrow><msup><mrow>(t −c)</mrow><mrow>2</mrow></msup></mrow>
+<mrow>2<msup><mrow>h</mrow><mrow>2</mrow></msup></mrow></mfrac> </mrow><mo fence="true" form="postfix">)</mo></mrow>
+</mrow></math></td><td class="eq-no">(6.4)</td></tr></table>
+<!-- l. 63 --><p class="noindent">is the weighted fraction of members that place a change point near
+<!-- l. 64 --><math display="inline">t</math>, and
+its peaks above a threshold (one half by default) are the consensus change points
+(<span class="ec-lmtt-10x-x-109">ConsensusSegmenter</span>, fig. <a href="#consensus-of-five-segmenters">6.5</a>). The same profile, computed over perturbed
+copies of the data instead of over different methods, measures stability
+(section <a href="10-evaluation-and-validation.html#stability">10.4</a>).
+</p>
+<!-- l. 66 --><pre class="lstinputlisting" id="listing-23"><span class="label"><a id="x8-56002r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">members</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span> 
+</span><span class="label"><a id="x8-56003r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sg.BottomUp(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">normal</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_segments=5, initial_size=10),</span> 
+</span><span class="label"><a id="x8-56004r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sg.PELT(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">normal</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">penalty=200, jump=5, min_size=20),</span> 
+</span><span class="label"><a id="x8-56005r33"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sg.TopDown(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kernel</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_segments=5, jump=5),</span> 
+</span><span class="label"><a id="x8-56006r34"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sg.BOCPD(hazard=150),</span> 
+</span><span class="label"><a id="x8-56007r35"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sg.WindowDiscrepancy(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">normal</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">width=40, n_segments=5),</span> 
+</span><span class="label"><a id="x8-56008r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x8-56009r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cons</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sg.ConsensusSegmenter(members, threshold=0.5)</span> 
+</span><span class="label"><a id="x8-56010r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">seg</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= cons.segment(X)</span> 
+</span><span class="label"><a id="x8-56011r39"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m, s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x8-56012r40"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">up</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PELT</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">top</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">down</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">BOCPD</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">window</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x8-56013r41"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">cons.members_,</span> 
+</span><span class="label"><a id="x8-56014r42"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">strict=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x8-56015r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x8-56016r44"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">m</span></span><span style="color:#008662"><span class="ec-lmtt-9">:9</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{s.change_points}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-56017r45"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">consensus</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">seg.change_points,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">|</span></span><span style="color:#008662"> <span class="ec-lmtt-9">true"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cps)</span> 
+</span><span class="label"><a id="x8-56018r46"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">evaluate_segmentation</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cps</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">seg,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">margin=10)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">f1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 68 --><p class="noindent" id="consensus-of-five-segmenters"><img alt="Figure 6.5" class="exfig" src="figures/04_modern_segmentation/plot_05_consensus_1.png"/> <a id="x8-56021r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.5. </span></span><span class="content"><span class="ec-lmr-10">Consensus of five segmenters: the change points of every member
+(rows), the boundary agreement profile and the consensus change points. Produced
+by </span><span class="ec-lmtt-10">examples/04_modern_segmentation/plot_05_consensus.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x8-56021r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/04_modern_segmentation/plot_05_consensus.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_modern_segmentation/plot_05_consensus.html" target="_blank" rel="noopener">Example <code>plot_05_consensus.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="streams"><span class="titlemark">6.6   </span> <a id="x8-570006.6"></a>Streams</h3>
+<!-- l. 72 --><p class="noindent">Three detectors process data sample by sample. Recursive PCA
+(section <a href="05-latent-variable-segmentation.html#online-segmentation-with-recursive-pca">5.3</a>) and BOCPD have their own on-line recursions. A
+multivariate CUSUM chart [<a id="x8-57001"></a><a id="page.137"></a><a href="#X0-page1954cusum">97</a>] accumulates the excess of the squared
+Mahalanobis distance of new samples from a reference distribution,
+<!-- l. 72 --><math display="inline"><mrow><msub><mrow>S</mrow><mrow>t</mrow></msub> = max(0,<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>S</mrow><mrow>t−1</mrow></msub> + <msub><mrow>m</mrow><mrow>t</mrow></msub> −n −k)</mrow></math>, signals
+when <!-- l. 72 --><math display="inline"><msub><mrow>S</mrow><mrow>t</mrow></msub></math>
+exceeds <!-- l. 72 --><math display="inline">h</math>,
+and re-estimates the reference from the next samples (<span class="ec-lmtt-10x-x-109">CUSUMDetector</span>). Finally,
+<span class="ec-lmtt-10x-x-109">StreamSegmenter </span>applies <span class="ec-lmri-10x-x-109">any </span>batch segmenter to a sliding buffer and
+reports a change point once it lies far enough from the end of the buffer to
+be stable; the reporting delay is the price of using a batch method on
+line.
+</p>
+<!-- l. 74 --><pre class="lstinputlisting" id="listing-24"><span class="label"><a id="x8-57002r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">stream</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sg.StreamSegmenter(</span> 
+</span><span class="label"><a id="x8-57003r25"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sg.PELT(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">l2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">jump=5), window=300, step=25, guard=20</span> 
+</span><span class="label"><a id="x8-57004r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-57005r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">reported</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x8-57006r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t, x</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">enumerate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x8-57007r29"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">stream.partial_fit(x):</span> 
+</span><span class="label"><a id="x8-57008r30"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">reported.append((t, c))</span> 
+</span><span class="label"><a id="x8-57009r31"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t, c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">reported:</span> 
+</span><span class="label"><a id="x8-57010r32"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">at</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sample {t:5d}: change point {c} (delay {t - c})"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<div class="box summarybox">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Probabilistic, profile-based and state segmentation</span>
+</p><!-- l. 77 --><p class="indent">   BOCPD tracks the run-length posterior exactly with conjugate Gaussian
+models and reads the change evidence with a short delay. Sticky HMMs,
+segment-then-cluster with Wasserstein distances and sparse Gaussian states
+label recurring regimes. ClaSP and FLUSS find changes of shape from
+nearest-neighbour structure; centring their profiles removes a half-window bias.
+Predictive homogeneity turns any scikit-learn classifier or regressor into a
+bottom-up merging criterion. Consensus combines segmenters by boundary
+agreement. CUSUM, recursive PCA, BOCPD and a buffered wrapper of
+batch methods handle streams. In <span class="ec-lmtt-10x-x-109">mvtsa</span>: <span class="ec-lmtt-10x-x-109">BOCPD</span>, <span class="ec-lmtt-10x-x-109">GaussianHMMSegmenter</span>,
+<span class="ec-lmtt-10x-x-109">StateSegmenter</span>, <span class="ec-lmtt-10x-x-109">SparseGaussianStateSegmenter</span>, <span class="ec-lmtt-10x-x-109">ClaSPSegmenter</span>,
+<span class="ec-lmtt-10x-x-109">FLUSSSegmenter</span>, <span class="ec-lmtt-10x-x-109">PredictiveSegmenter</span>, <span class="ec-lmtt-10x-x-109">ConsensusSegmenter</span>, <span class="ec-lmtt-10x-x-109">CUSUMDetector</span>,
+<span class="ec-lmtt-10x-x-109">StreamSegmenter</span>.
+                                                                     
+
+                                                                     
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch6.html"></a> </p>
+<nav class='pager'><a class='prev' href='05-latent-variable-segmentation.html'><small>Previous</small>Latent-variable segmentation</a><a class='next' href='07-elastic-similarity.html'><small>Next</small>Elastic similarity</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x8-490006.1'>6.1 Bayesian on-line change point detection</a></li><li><a href='#x8-500006.2'>6.2 States: segments that recur</a></li><li><a href='#x8-540006.3'>6.3 Changes of shape: ClaSP and FLUSS</a></li><li><a href='#x8-550006.4'>6.4 Predictive homogeneity</a></li><li><a href='#x8-560006.5'>6.5 Consensus segmentation</a></li><li><a href='#x8-570006.6'>6.6 Streams</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../mvtsa-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">mvtsa</a> (MIT) · <code>pip install mvtsa</code></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿mvtsa.warping.soft\_dtw
+=======================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: soft_dtw
+
+.. include:: mvtsa.warping.soft_dtw.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,102 @@
+
+
+.. _sphx_glr_auto_examples_05_warping:
+
+Elastic similarity: DTW and its relatives
+-----------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="DTW (Sakoe and Chiba, 1978) aligns two series by a monotone warping path that minimizes the accumulated local cost. Global constraints -- the Sakoe--Chiba band or the Itakura parallelogram -- limit how far the path may leave the diagonal: they speed up the computation and prevent pathological alignments. Lower bounds (Kim et al., 2001; Keogh, 2002) prune nearest-neighbour searches.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_warping/images/thumb/sphx_glr_plot_01_dtw_basics_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_warping/plot_01_dtw_basics`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dynamic time warping and global constraints</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The CBF problem (Saito, 1994) is the classic test of elastic measures: the three classes differ in shape, but the onset and length of the events vary. The leave-one-out 1-nearest-neighbour accuracy compares Euclidean distance, DTW and its variants (derivative, weighted, amerced, shape-based) and the edit-type measures (LCSS, EDR, ERP, TWED, MSM).">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_warping/images/thumb/sphx_glr_plot_02_dtw_variants_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_warping/plot_02_dtw_variants`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A family of elastic measures on Cylinder--Bell--Funnel</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Soft-DTW (Cuturi and Blondel, 2017) replaces the minimum of the DTW recursion by a soft minimum with temperature \gamma. The value is differentiable, its gradient with respect to the cost matrix is the expected alignment -- a probability map that shows how certain the alignment is -- and barycenters can be computed by gradient descent. The soft-DTW divergence (Blondel et al., 2021) is non-negative and zero only for identical series.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_warping/images/thumb/sphx_glr_plot_03_soft_dtw_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_warping/plot_03_soft_dtw`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Soft-DTW: a differentiable alignment and its uncertainty</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How much warping does a data set need? Path statistics (the share of diagonal steps, the longest horizontal or vertical run, the area between the path and the diagonal) and the tightness of warping (ToW) describe the alignments; the window that maximizes the leave-one-out accuracy can be learned (Ratanamahatana and Keogh, 2004); and an elastic ensemble (Lines and Bagnall, 2015) combines several measures.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_warping/images/thumb/sphx_glr_plot_04_diagnostics_learning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_warping/plot_04_diagnostics_learning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Diagnosing and tuning warping</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/05_warping/plot_01_dtw_basics
+   /auto_examples/05_warping/plot_02_dtw_variants
+   /auto_examples/05_warping/plot_03_soft_dtw
+   /auto_examples/05_warping/plot_04_diagnostics_learning
+

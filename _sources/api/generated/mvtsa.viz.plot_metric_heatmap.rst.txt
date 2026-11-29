@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_metric\_heatmap
+===============================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_metric_heatmap
+
+.. include:: mvtsa.viz.plot_metric_heatmap.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

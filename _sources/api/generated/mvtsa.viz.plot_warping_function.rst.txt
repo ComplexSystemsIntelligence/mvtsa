@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_warping\_function
+=================================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_warping_function
+
+.. include:: mvtsa.viz.plot_warping_function.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

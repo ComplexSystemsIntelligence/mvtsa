@@ -1,0 +1,12 @@
+﻿mvtsa.representation.sax
+========================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: sax
+
+.. include:: mvtsa.representation.sax.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

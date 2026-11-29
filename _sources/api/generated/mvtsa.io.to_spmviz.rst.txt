@@ -1,0 +1,12 @@
+﻿mvtsa.io.to\_spmviz
+===================
+
+.. currentmodule:: mvtsa.io
+
+.. autofunction:: to_spmviz
+
+.. include:: mvtsa.io.to_spmviz.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

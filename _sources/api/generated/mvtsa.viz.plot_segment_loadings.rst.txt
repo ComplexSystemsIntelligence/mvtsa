@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_segment\_loadings
+=================================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_segment_loadings
+
+.. include:: mvtsa.viz.plot_segment_loadings.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

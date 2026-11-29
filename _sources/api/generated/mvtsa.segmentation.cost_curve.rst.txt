@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.cost\_curve
+==============================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: cost_curve
+
+.. include:: mvtsa.segmentation.cost_curve.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

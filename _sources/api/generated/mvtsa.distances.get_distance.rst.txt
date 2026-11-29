@@ -1,0 +1,12 @@
+﻿mvtsa.distances.get\_distance
+=============================
+
+.. currentmodule:: mvtsa.distances
+
+.. autofunction:: get_distance
+
+.. include:: mvtsa.distances.get_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

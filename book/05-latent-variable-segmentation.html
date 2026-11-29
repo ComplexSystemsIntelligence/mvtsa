@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>5 Latent-variable segmentation · Segmentation, Warping and Clustering of Multivariate Time Series in Python</title>
+<meta name="description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/mvtsa/book/05-latent-variable-segmentation.html" />
+<meta property="og:title" content="5 Latent-variable segmentation · Segmentation, Warping and Clustering of Multivariate Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/mvtsa/book/05-latent-variable-segmentation.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/mvtsa/book/cover.png" />
+<meta property="og:description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Segmentation, Warping and Clustering of Multivariate Time Series in Python</b><small>The mvtsa toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../mvtsa-book.pdf'>PDF</a><a href='../mvtsa-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-representations.html'><span class='num'>3</span>Representations</a></li><li><a href='04-cost-based-segmentation.html'><span class='num'>4</span>Cost-based segmentation</a></li><li class='current'><a href='05-latent-variable-segmentation.html'><span class='num'>5</span>Latent-variable segmentation</a></li><li><a href='06-probabilistic-profile-based-and-state.html'><span class='num'>6</span>Probabilistic, profile-based and state segmentation</a></li><li><a href='07-elastic-similarity.html'><span class='num'>7</span>Elastic similarity</a></li><li><a href='08-correlation-based-and-segment-level.html'><span class='num'>8</span>Correlation-based and segment-level warping</a></li><li><a href='09-clustering.html'><span class='num'>9</span>Clustering</a></li><li><a href='10-evaluation-and-validation.html'><span class='num'>10</span>Evaluation and validation</a></li><li><a href='11-visualization-and-explanation.html'><span class='num'>11</span>Visualization and explanation</a></li><li><a href='12-model-operations.html'><span class='num'>12</span>Model operations</a></li><li><a href='13-case-studies.html'><span class='num'>13</span>Case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="exampleslatentsegmentationplotenergyregressionpy"></span><span id="exampleslatentsegmentationplotfishermmapy"></span><span id="exampleslatentsegmentationplotfuzzysegmentationpy"></span><span id="exampleslatentsegmentationplotrecursivepcapy"></span><span id="exampleslatentsegmentationplotdynamicpcapy1"></span><span id="exampleslatentsegmentationplotdynamicpcapy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="latentvariable-segmentation"><span class="titlemark">Chapter 5</span><br/> <a id="x7-410005"></a>Latent-variable segmentation</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   This chapter is the core of the group’s contribution to segmentation. A
+segment is homogeneous if one latent-variable model – a PCA model, a dynamic
+PCA model of the lagged variables, or a probabilistic PCA model inside a fuzzy
+cluster – describes all of its samples. We start with the PCA costs of
+bottom-up segmentation, extend them to dynamics with dynamic PCA, run
+them on line with recursive PCA and a variable forgetting factor, make
+the segments fuzzy with the modified Gath–Geva algorithm, and finally
+segment historical data by the information they carry for parameter
+estimation. Each method answers a question that the costs of chapter <a href="04-cost-based-segmentation.html#costbased-segmentation">4</a>
+cannot.
+</p>
+</div>
+<h3 class="sectionHead" id="pca-segmentation"><span class="titlemark">5.1   </span> <a id="x7-420005.1"></a>PCA segmentation</h3>
+<!-- l. 9 --><p class="noindent">Abonyi, Feil, Németh and Árva observed that the homogeneity of a
+segment of process data is best measured by the hidden structure of the
+variables rather than by their means [<a id="x7-42001"></a><a id="page.87"></a><a href="#X0-abonyi2003ida">1</a>, <a id="x7-42002"></a><a href="#X0-abonyi2005mgg">2</a>]: a segment is homogeneous if a
+PCA model with few components reconstructs its samples well. Bankó
+made this the cost of bottom-up segmentation [<a id="x7-42003"></a><a href="#X0-banko2015phd">8</a>]. For a segment
+<!-- l. 9 --><math display="inline">S</math> with covariance
+eigenvalues <!-- l. 9 --><math display="inline"><mrow><msub><mrow>λ</mrow><mrow>1</mrow></msub> ≥⋯ ≥<msub><mrow>λ</mrow><mrow>n</mrow></msub></mrow></math> and a
+local PCA model of <!-- l. 9 --><math display="inline">p</math>
+components, </p><table class="equation"><tr><td>
+<!-- l. 10 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-42004r1"></mstyle><!-- endlabel --><msub><mrow>ℓ</mrow><mrow>Q</mrow></msub>(S) =<msub><mrow> ∑
+   </mrow><mrow>t∈S</mrow></msub><msub><mrow>Q</mrow><mrow>t</mrow></msub> = |S|<munderover accent="false" accentunder="false"><mrow>∑
+  </mrow><mrow>i=p+1</mrow><mrow>n</mrow></munderover><msub><mrow>λ</mrow><mrow>
+i</mrow></msub>,<mspace class="qquad" width="2em"></mspace><msub><mrow>ℓ</mrow><mrow>T2</mrow></msub>(S) =<msub><mrow> ∑
+   </mrow><mrow>t∈S</mrow></msub><msubsup><mrow><mover accent="true"><mrow>T</mrow><mo accent="true">~</mo></mover></mrow><mrow>t</mrow><mrow>2</mrow></msubsup> = |S|<munderover accent="false" accentunder="false"><mrow>∑</mrow><mrow>
+i=1</mrow><mrow>p</mrow></munderover><msub><mrow>λ</mrow><mrow>
+i</mrow></msub>,
+</mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
+<!-- l. 13 --><p class="noindent">where <!-- l. 14 --><math display="inline"><mrow><msubsup><mrow><mover accent="true"><mrow>T</mrow><mo accent="true">~</mo></mover></mrow><mrow>t</mrow><mrow>2</mrow></msubsup> = ∥<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>t</mrow></msub><msup><mrow>∥</mrow><mrow>2</mrow></msup></mrow></math> is
+the unscaled Hotelling statistic used by Bankó, the variation inside the model.
+The <!-- l. 14 --><math display="inline">Q</math>
+cost reacts to changes of the correlation structure, the
+<!-- l. 14 --><math display="inline">T2</math> cost to
+drifts within it, and their sum is the L2 cost (fig. <a href="#the-two-pca-costs-of-a-segment">5.1</a>). The aggregate can be the
+sum (long segments weigh more) or the mean (segments compete on equal terms).
+With cumulative outer-product sums, the covariance of any segment is available
+in <!-- l. 14 --><math display="inline"><mrow>O(<msup><mrow>n</mrow><mrow>2</mrow></msup>)</mrow></math>
+and the cost of a merge in one eigendecomposition. The number of components is
+a fixed integer or a fraction of explained variance, resolved once on the whole
+series and then kept fixed, so that all segments are compared with models of
+equal size.
+</p>
+<figure class="figure">
+<!-- l. 17 --><p class="noindent" id="the-two-pca-costs-of-a-segment"><img alt="Figure 5.1" src="main_web8x.svg"/>
+<a id="x7-42005r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.1.     </span></span><span class="content"><span class="ec-lmr-10">The     two     PCA     costs     of     a     segment     are     sums
+of      the      eigenvalues      of      its      covariance:      those      outside      the</span>
+<!-- l. 31 --><math display="inline">p</math><span class="ec-lmr-10">-dimensional
+model (</span><!-- l. 31 --><math display="inline"><msub><mrow>ℓ</mrow><mrow>Q</mrow></msub></math><span class="ec-lmr-10">)
+and those inside (</span><!-- l. 31 --><math display="inline"><msub><mrow>ℓ</mrow><mrow>T2</mrow></msub></math><span class="ec-lmr-10">).
+Their sum is the L2 cost.</span>
+</span></figcaption><!-- tex4ht:label?: x7-42005r1  -->
+</figure>
+<!-- l. 35 --><pre class="lstinputlisting" id="listing-12"><span class="label"><a id="x7-42006r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x7-42007r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">stat</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Q</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">both</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x7-42008r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">seg = sg.PCASegmenter(</span> 
+</span><span class="label"><a id="x7-42009r32"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">n_segments=5, n_components=1, statistic=stat</span> 
+</span><span class="label"><a id="x7-42010r33"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">).segment(X)</span> 
+</span><span class="label"><a id="x7-42011r34"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append(</span> 
+</span><span class="label"><a id="x7-42012r35"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">{</span> 
+</span><span class="label"><a id="x7-42013r36"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">statistic</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">stat,</span> 
+</span><span class="label"><a id="x7-42014r37"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">**evaluate_segmentation(cps, seg,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">margin=6),</span> 
+</span><span class="label"><a id="x7-42015r38"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x7-42016r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x7-42017r40"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">DataFrame</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">statistic</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">f1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">covering</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hausdorff</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]])</span></span>
+   </pre><p>
+   A closely related criterion compares adjacent segments directly
+instead of costing them one by one: <span class="ec-lmtt-10x-x-109">KrzanowskiSegmenter</span>
+merges neighbouring segments in the order of the dissimilarity
+<!-- l. 37 --><math display="inline"><mrow>1 −s<mstyle mathvariant="normal"><mtext mathvariant="normal">PCA</mtext></mstyle></mrow></math> of
+their PCA models, optionally adding a term for the distance of their
+means – the bottom-up form of the similarity-driven merging that
+Dobos and Abonyi used for Fisher matrices (section <a href="#segmentation-by-fisher-information">5.5</a>). On a series
+whose correlation structure switches while the variances stay equal,
+<!-- l. 37 --><math display="inline">Q</math> finds every
+change and <!-- l. 37 --><math display="inline">T2</math>
+none, as expected. The loadings of the segment models (fig. <a href="#loadings-of-the-segment-models">5.2</a>) explain the
+segmentation: every segment has its own first principal direction.
+   </p><figure class="figure">
+<!-- l. 39 --><p class="noindent" id="loadings-of-the-segment-models"><img alt="Figure 5.2" class="exfig" src="figures/03_latent_segmentation/plot_01_pca_t2_q_2.png"/> <a id="x7-42020r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.2. </span></span><span class="content"><span class="ec-lmr-10">First principal direction of the PCA model of every segment found
+by                                                                                                     the</span>
+<!-- l. 39 --><math display="inline">Q</math>
+<span class="ec-lmr-10">cost. The segments differ in how the four variables load on the common latent
+factor. Produced by </span><span class="ec-lmtt-10">examples/03_latent_segmentation/plot_01_pca_t2_q.py</span><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x7-42020r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/03_latent_segmentation/plot_01_pca_t2_q.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_latent_segmentation/plot_01_pca_t2_q.html" target="_blank" rel="noopener">Example <code>plot_01_pca_t2_q.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="dynamic-pca-segmentation"><span class="titlemark">5.2   </span> <a id="x7-430005.2"></a>Dynamic PCA segmentation</h3>
+<!-- l. 43 --><p class="noindent">When segments differ in their <span class="ec-lmri-10x-x-109">dynamics </span>– a time constant, a damping, a dead time –
+while their static correlations stay similar, a static PCA model sees little. Dynamic
+PCA [<a id="x7-43001"></a><a id="page.94"></a><a href="#X0-ku1995dpca">46</a>] fits the PCA model to the lag matrix (<a href="02-foundations.html#x4-23001r5">2.5<!-- tex4ht:ref: eq:found:lag  --></a>): an exact dynamic relation such
+as <!-- l. 43 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>k</mrow></msub> = <msub><mrow>a</mrow><mrow>1</mrow></msub><msub><mrow>y</mrow><mrow>k−1</mrow></msub> + <msub><mrow>a</mrow><mrow>2</mrow></msub><msub><mrow>y</mrow><mrow>k−2</mrow></msub> + b<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>u</mrow><mrow>k−1</mrow></msub></mrow></math>
+becomes a static relation among the columns of
+<!-- l. 43 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow>L</mrow></msub></math>,
+i.e. a direction of (near-)zero variance, and a change of the parameters
+rotates this direction. Segmenting with the PCA costs of the lag
+matrix detects changes of the dynamics [<a id="x7-43002"></a><a href="#X0-banko2011dpca">6</a>, <a id="x7-43003"></a><a href="#X0-dobos2012ces">13</a>]. Two details matter in
+practice. First, the initial segments must be long enough for a model of
+<!-- l. 43 --><math display="inline">n(L + 1)</math> variables; the package
+enforces at least <!-- l. 43 --><math display="inline">5n(L + 1)</math>
+samples. Second, the number of lags must be chosen. Ku, Storer and Georgakis
+count the near-zero eigenvalues of the lag-matrix covariance and increase
+<!-- l. 43 --><math display="inline">L</math>
+until no new linear relation appears; slow dynamics and step-like inputs
+create approximate relations to which this count is sensitive. The package
+therefore also offers a criterion based on the smallest eigenvalue: the ratio
+<!-- l. 43 --><math display="inline"><mrow><msub><mrow>λ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub>∕<msub><mrow>λ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></math> drops
+by orders of magnitude at the lag that completes a dynamic relation and only
+slightly at superfluous lags, and the selected lag is the last drop larger than a
+factor (<span class="ec-lmtt-10x-x-109">select_dpca_lag</span>; default factor 8).
+</p>
+<!-- l. 45 --><pre class="lstinputlisting" id="listing-13"><span class="label"><a id="x7-43004r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">static</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sg.PCASegmenter(n_segments=3, n_components=1).segment(Y)</span> 
+</span><span class="label"><a id="x7-43005r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dynamic</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sg.DPCASegmenter(n_segments=3, lags=2, n_components=5).segment(Y)</span> 
+</span><span class="label"><a id="x7-43006r34"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PCA</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">static), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">DPCA</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">dynamic)]:</span> 
+</span><span class="label"><a id="x7-43007r35"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x7-43008r36"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:5</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-43009r37"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">s.change_points,</span> 
+</span><span class="label"><a id="x7-43010r38"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">evaluate_segmentation(cps, s,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">margin=15)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">f1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x7-43011r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 47 --><pre class="lstinputlisting" id="listing-14"><span class="label"><a id="x7-43014r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y1</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_, _ = mv.datasets.make_dynamic_switching(</span> 
+</span><span class="label"><a id="x7-43015r50"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">order=1, n_segments=3, length=300, random_state=0</span> 
+</span><span class="label"><a id="x7-43016r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-43017r52"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">selected</span></span><span style="color:#008662"> <span class="ec-lmtt-9">lag, first-order system: "</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">select_dpca_lag(Y1))</span> 
+</span><span class="label"><a id="x7-43018r53"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">selected</span></span><span style="color:#008662"> <span class="ec-lmtt-9">lag, second-order system:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">select_dpca_lag(Y))</span> 
+</span><span class="label"><a id="x7-43019r54"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x7-43020r55"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Ku</span></span><span style="color:#008662"> <span class="ec-lmtt-9">et al. (1995) count of relations:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-43021r56"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">select_dpca_lag(Y1, method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ku</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-43022r57"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">select_dpca_lag(Y, method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ku</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-43023r58"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 49 --><p class="noindent" id="dynamic-pca-segmentation-of-a-secondorder-system"><img alt="Figure 5.3" class="exfig" src="figures/03_latent_segmentation/plot_02_dynamic_pca_1.png"/> <a id="x7-43026r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.3. </span></span><span class="content"><span class="ec-lmr-10">A second-order system whose damping changes twice while its static
+gain stays one. Static PCA misses the changes; dynamic PCA with two lags finds
+both                         exactly.                          Produced                         by
+</span><span class="ec-lmtt-10">examples/03_latent_segmentation/plot_02_dynamic_pca.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x7-43026r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/03_latent_segmentation/plot_02_dynamic_pca.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_latent_segmentation/plot_02_dynamic_pca.html" target="_blank" rel="noopener">Example <code>plot_02_dynamic_pca.py</code> in the gallery</a></p></figure>
+<!-- l. 51 --><p class="indent">   The pH neutralization process [<a id="x7-43027"></a><a id="page.98"></a><a href="#X0-mcavoy1972ph">80</a>] is the classical test of this idea, used by
+Bankó, Dobos and Abonyi [<a id="x7-43028"></a><a href="#X0-banko2011dpca">6</a>]: the titration curve makes the process gain change
+by orders of magnitude around neutrality, so the local dynamics differ between
+operating ranges (fig. <a href="#dynamic-pca-segmentation-of-the-ph-process">5.4</a>). Section <a href="13-case-studies.html#operating-regions-of-a-ph-process">13.2</a> uses the same segmentation to identify
+local models.
+</p>
+<figure class="figure">
+<!-- l. 53 --><p class="noindent" id="dynamic-pca-segmentation-of-the-ph-process"><img alt="Figure 5.4" class="exfig" src="figures/03_latent_segmentation/plot_02_dynamic_pca_2.png"/> <a id="x7-43029r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.4.</span>
+</span><span class="content"><span class="ec-lmr-10">Dynamic PCA segmentation of the simulated pH neutralization process (base flow
+and pH). The segments follow the operating ranges of the titration curve. Produced
+by </span><span class="ec-lmtt-10">examples/03_latent_segmentation/plot_02_dynamic_pca.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x7-43029r4  -->
+</figure>
+<h3 class="sectionHead" id="online-segmentation-with-recursive-pca"><span class="titlemark">5.3   </span> <a id="x7-440005.3"></a>On-line segmentation with recursive PCA</h3>
+<!-- l. 57 --><p class="noindent">Batch segmentation needs the whole record. Dobos and Abonyi developed an
+on-line version for monitoring [<a id="x7-44001"></a><a id="page.101"></a><a href="#X0-dobos2012ces">13</a>]: a recursive (dynamic) PCA model is
+updated with every sample, and the Krzanowski similarity between the
+running model and the model of the current segment signals a change. The
+recursive update of the mean and the covariance with a forgetting factor
+<!-- l. 57 --><math display="inline">λ</math> [<a id="x7-44002"></a><a href="#X0-li2000rpca">81</a>]
+is </p><table class="equation"><tr><td>
+<!-- l. 58 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-44003r2"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>t</mrow></msub> =<msub><mrow> <mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>t−1</mrow></msub> + (1 −<msub><mrow>λ</mrow><mrow>t</mrow></msub>)<mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow>t</mrow></msub>,<mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>t</mrow></msub> = <msub><mrow>λ</mrow><mrow>t</mrow></msub>(<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>t−1</mrow></msub> + (1 −<msub><mrow>λ</mrow><mrow>t</mrow></msub>)<mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow>t</mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow>t</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup>),<mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow>
+t</mrow></msub> =<msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow></msub> −<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>t−1</mrow></msub>.
+</mrow></math></td><td class="eq-no">(5.2)</td></tr></table>
+<!-- l. 61 --><p class="noindent">A constant <!-- l. 62 --><math display="inline">λ</math>
+trades tracking speed against noise. A variable forgetting factor in the spirit of Fortescue,
+Kershenbaum and Ydstie [<a id="x7-44004"></a><a href="#X0-fortescue1981">82</a>] shortens the memory when a sample is poorly explained: with
+<!-- l. 62 --><math display="inline"><msub><mrow>m</mrow><mrow>t</mrow></msub></math> the Mahalanobis
+distance of <!-- l. 62 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow><mrow>t</mrow></msub></math>
+under <!-- l. 62 --><math display="inline"><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow>t−1</mrow></msub></math>,
+</p><table class="equation"><tr><td>
+<!-- l. 63 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-44005r3"></mstyle><!-- endlabel --><msub><mrow>λ</mrow><mrow>t</mrow></msub> = clip<!-- nolimits -->(1 −(1 −<msub><mrow>λ</mrow><mrow>0</mrow></msub>)<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>m</mrow><mrow>t</mrow></msub>∕n,<mspace class="thickpace" width="0.28em"></mspace><msub><mrow>λ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub>,<mspace class="thickpace" width="0.28em"></mspace><msub><mrow>λ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub>).
+</mrow></math></td><td class="eq-no">(5.3)</td></tr></table>
+<!-- l. 65 --><p class="noindent">Algorithm <a href="#x7-44006r1">5.1</a> states the detector. Because the recursive model needs some
+samples to follow a change, the detection comes with a delay; the package
+optionally removes it by a retrospective search for the best two-segment split of
+the samples of the closing segment, which places the reported change point where
+the change happened rather than where it was noticed.
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web9x.svg"/><a id="x7-44006r1"></a><a id="x7-44007r2"></a><a id="x7-44008r1"></a><a id="x7-44009r2"></a><a id="x7-44010r3"></a><a id="x7-44011r4"></a><a id="x7-44012r5"></a><a id="x7-44013r6"></a><a id="x7-44014r7"></a>
+<!-- l. 81 --></p><pre class="lstinputlisting" id="listing-15"><span class="label"><a id="x7-44015r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">stream</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sg.RecursivePCASegmenter(</span> 
+</span><span class="label"><a id="x7-44016r54"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">threshold=0.7,</span> 
+</span><span class="label"><a id="x7-44017r55"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">n_components=1,</span> 
+</span><span class="label"><a id="x7-44018r56"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">forgetting=0.97,</span> 
+</span><span class="label"><a id="x7-44019r57"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">warmup=60,</span> 
+</span><span class="label"><a id="x7-44020r58"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">patience=8,</span> 
+</span><span class="label"><a id="x7-44021r59"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">scale=(X[:200].mean(0), X[:200].std(0)),</span> 
+</span><span class="label"><a id="x7-44022r60"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-44023r61"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t, x</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">enumerate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x7-44024r62"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">stream.partial_fit(x):</span> 
+</span><span class="label"><a id="x7-44025r63"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sample</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{t}: change declared at {stream.change_points_[-1]}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 83 --><p class="noindent" id="online-segmentation-with-recursive-pca1"><img alt="Figure 5.5" class="exfig" src="figures/03_latent_segmentation/plot_03_recursive_pca_1.png"/> <a id="x7-44028r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.5.  </span></span><span class="content"><span class="ec-lmr-10">On-line  segmentation  with  recursive  PCA.  Top:  detected  (lines)
+and   true   (marks)   change   points;   middle:   Krzanowski   similarity   of   the
+running   model   to   the   segment   model   with   the   threshold;   bottom:   the
+variable   forgetting   factor,   which   drops   after   every   change.   Produced   by
+</span><span class="ec-lmtt-10">examples/03_latent_segmentation/plot_03_recursive_pca.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x7-44028r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/03_latent_segmentation/plot_03_recursive_pca.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_latent_segmentation/plot_03_recursive_pca.html" target="_blank" rel="noopener">Example <code>plot_03_recursive_pca.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="fuzzy-segmentation"><span class="titlemark">5.4   </span> <a id="x7-450005.4"></a>Fuzzy segmentation</h3>
+<!-- l. 87 --><p class="noindent">Transitions between operating regimes are rarely abrupt. The modified
+Gath–Geva algorithm of Abonyi, Feil, Németh and Árva treats
+segmentation as fuzzy clustering of the time-extended samples
+<!-- l. 87 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow>t</mrow></msub> = <msup><mrow>[t,<msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>t</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup>]</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup></mrow></math> [<a id="x7-45001"></a><a id="page.105"></a><a href="#X0-abonyi2003ida">1</a>, <a id="x7-45002"></a><a href="#X0-abonyi2005mgg">2</a>, <a id="x7-45003"></a><a href="#X0-gath1989">83</a>].
+Every cluster <!-- l. 87 --><math display="inline">i</math>
+is the product of a Gaussian in time, which keeps the cluster contiguous and
+defines a fuzzy set of the segment on the time axis, and a probabilistic PCA
+model of the variables [<a id="x7-45004"></a><a href="#X0-tipping1999ppca">84</a>, <a id="x7-45005"></a><a href="#X0-tipping1999mppca">85</a>], which measures the homogeneity of the segment
+by its latent structure: </p><table class="equation"><tr><td>
+<!-- l. 88 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-45006r4"></mstyle><!-- endlabel -->p(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow>t</mrow></msub>∣<msub><mrow>η</mrow><mrow>i</mrow></msub>) = <mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle><mspace class="negthinspace" width="-0.17em"></mspace>(t∣<msubsup><mrow>v</mrow><mrow>i</mrow><mrow>t</mrow></msubsup>,<msubsup><mrow>σ</mrow><mrow>
+i</mrow><mrow>2</mrow></msubsup>)<mspace class="thickpace" width="0.28em"></mspace><mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle><mspace class="negthinspace" width="-0.17em"></mspace>(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>
+t</mrow></msub>∣<msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛍</mtext></mstyle></mstyle></mrow><mrow>i</mrow></msub>,<mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow>i</mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow>i</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup> + <msubsup><mrow>σ</mrow><mrow>
+x,i</mrow><mrow>2</mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle>).
+</mrow></math></td><td class="eq-no">(5.4)</td></tr></table>
+<!-- l. 90 --><p class="noindent">The memberships follow the Gath–Geva (fuzzy maximum likelihood) iteration with
+distances <!-- l. 91 --><math display="inline"><mrow><msubsup><mrow>D</mrow><mrow>it</mrow><mrow>2</mrow></msubsup> = 1∕(<msub><mrow>α</mrow><mrow>i</mrow></msub><mspace class="thinspace" width="0.17em"></mspace>p(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow>t</mrow></msub>∣<msub><mrow>η</mrow><mrow>i</mrow></msub>))</mrow></math>,
+where <!-- l. 91 --><math display="inline"><msub><mrow>α</mrow><mrow>i</mrow></msub></math>
+are the cluster priors. The number of segments is chosen by compatible cluster
+merging: adjacent clusters with similar PPCA subspaces and overlapping time
+fuzzy sets are merged (algorithm <a href="#x7-45007r2">5.2</a>). The package adds two safeguards learned
+from practice: clusters with negligible total membership are pruned before
+merging, and the crisp segmentation is read off the memberships by a dynamic
+program that enforces a monotone sequence of labels, which removes the flicker of
+the raw maximum-membership labels at the boundaries. With <span class="ec-lmtt-10x-x-109">lags &gt; 0 </span>the
+PPCA models use lag-extended samples, which combines the fuzzy segmentation
+with dynamic PCA.
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web10x.svg"/><a id="x7-45007r2"></a><a id="x7-45008r3"></a><a id="x7-45009r1"></a><a id="x7-45010r2"></a><a id="x7-45011r3"></a><a id="x7-45012r4"></a><a id="x7-45013r5"></a><a id="x7-45014r6"></a><a id="x7-45015r7"></a><a id="x7-45016r8"></a><a id="x7-45017r9"></a>
+<!-- l. 105 --></p><pre class="lstinputlisting" id="listing-16"><span class="label"><a id="x7-45018r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">gg</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sg.GGSegmenter(</span> 
+</span><span class="label"><a id="x7-45019r27"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">n_segments=6, n_components=1</span> 
+</span><span class="label"><a id="x7-45020r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">start with more clusters than needed</span> 
+</span><span class="label"><a id="x7-45021r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">seg</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= gg.segment(X)</span> 
+</span><span class="label"><a id="x7-45022r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x7-45023r31"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">clusters</span></span><span style="color:#008662"> <span class="ec-lmtt-9">after merging:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-45024r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">seg.n_segments,</span> 
+</span><span class="label"><a id="x7-45025r33"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">|</span></span><span style="color:#008662"> <span class="ec-lmtt-9">change points:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-45026r34"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">seg.change_points,</span> 
+</span><span class="label"><a id="x7-45027r35"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">|</span></span><span style="color:#008662"> <span class="ec-lmtt-9">true:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-45028r36"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">cps,</span> 
+</span><span class="label"><a id="x7-45029r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-45030r38"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">evaluate_segmentation</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cps</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">seg,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">margin=10)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">f1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 107 --><p class="noindent" id="fuzzy-segmentation-with-the-modified-gathgeva-algorithm"><img alt="Figure 5.6" class="exfig" src="figures/03_latent_segmentation/plot_04_fuzzy_segmentation_1.png"/> <a id="x7-45033r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.6.  </span></span><span class="content"><span class="ec-lmr-10">Fuzzy  segmentation  with  the  modified  Gath–Geva  algorithm,
+started  with  six  clusters.  Top:  the  series  with  the  crisp  segments;  bottom:
+the  fuzzy  memberships,  which  overlap  at  the  transitions.  Compatible  cluster
+merging reduces the six initial clusters to the four true segments. Produced by
+</span><span class="ec-lmtt-10">examples/03_latent_segmentation/plot_04_fuzzy_segmentation.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x7-45033r6  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/03_latent_segmentation/plot_04_fuzzy_segmentation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_latent_segmentation/plot_04_fuzzy_segmentation.html" target="_blank" rel="noopener">Example <code>plot_04_fuzzy_segmentation.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="segmentation-by-fisher-information"><span class="titlemark">5.5   </span> <a id="x7-460005.5"></a>Segmentation by Fisher information</h3>
+<!-- l. 111 --><p class="noindent">When the purpose of an analysis is to identify a process model, the useful
+parts of a historical record are those that carry information on the model
+parameters. Optimal experiment design measures this information by the Fisher
+information matrix [<a id="x7-46001"></a><a id="page.109"></a><a href="#X0-franceschini2008">86</a>]; Dobos, Bankó and Abonyi turned it into a
+segmentation criterion [<a id="x7-46002"></a><a href="#X0-dobos2009ishr">11</a>, <a id="x7-46003"></a><a href="#X0-dobos2010acta">12</a>, <a id="x7-46004"></a><a href="#X0-dobos2013ces">14</a>, <a id="x7-46005"></a><a href="#X0-dobos2010sami">87</a>, <a id="x7-46006"></a><a href="#X0-dobos2011escape">88</a>]. With the output sensitivities
+<!-- l. 111 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>t</mrow></msub> = ∂<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>t</mrow></msub>∕∂<mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow></math>
+computed along the measured inputs, the information of a segment is
+</p><table class="equation"><tr><td>
+<!-- l. 112 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-46007r5"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle>(a,b) =    <mfrac><mrow>1</mrow>
+<mrow>b −a</mrow></mfrac><munderover accent="false" accentunder="false"><mrow>∑
+  </mrow><mrow>t=a</mrow><mrow>b−1</mrow></munderover><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>
+t</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐐</mtext></mstyle><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>
+t</mrow></msub>,
+</mrow></math></td><td class="eq-no">(5.5)</td></tr></table>
+<!-- l. 114 --><p class="noindent">where <!-- l. 115 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐐</mtext></mstyle></math> is
+the inverse covariance of the measurement errors. Scalar OED criteria summarize it:
+<!-- l. 115 --><math display="inline"><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->det<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow></math> (D-criterion),
+the trace of <!-- l. 115 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow><mrow>−1</mrow></msup></math>
+(A), the smallest eigenvalue, and the condition number
+<!-- l. 115 --><math display="inline"><mrow><msub><mrow>λ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub>∕<msub><mrow>λ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></mrow></math>, the
+modified E-criterion of Bernaerts et al. [<a id="x7-46008"></a><a href="#X0-bernaerts2002">89</a>]. Two segmentation principles are
+implemented (<span class="ec-lmtt-10x-x-109">FisherSegmenter</span>). The <span class="ec-lmri-10x-x-109">criterion </span>method computes a criterion in
+a moving window – the “evaluating time series” of Dobos et al. – and segments it
+with a univariate method (bottom-up L2 or PAA); the segments are then ranked
+by their information content. The <span class="ec-lmri-10x-x-109">eigen </span>method compares the <span class="ec-lmri-10x-x-109">directions </span>of
+the information: neighbouring segments are merged in the order of the
+Krzanowski similarity of the leading eigenvectors of their Fisher matrices,
+so that the final segments are informative about different parameter
+                                                                     
+
+                                                                     
+combinations [<a href="#X0-dobos2013ces">14</a>]. Sensitivities come from the model by finite differences
+(<span class="ec-lmtt-10x-x-109">finite_difference_sensitivities</span>) or, for ARX models, analytically
+(<span class="ec-lmtt-10x-x-109">arx_sensitivities</span>).
+</p>
+<!-- l. 117 --><pre class="lstinputlisting" id="listing-17"><span class="label"><a id="x7-46009r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">names</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kp</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kfm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-46010r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">p0</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([MMA_PARAMETERS[k]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">names])</span> 
+</span><span class="label"><a id="x7-46011r41"></a></span> 
+<span class="label"><a id="x7-46012r42"></a></span> 
+<span class="label"><a id="x7-46013r43"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">simulate(p):</span> 
+</span><span class="label"><a id="x7-46014r44"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">simulate_mma_cstr(FI, params=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">names</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">p, strict=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-46015r45"></a></span> 
+<span class="label"><a id="x7-46016r46"></a></span> 
+<span class="label"><a id="x7-46017r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">S</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sg.finite_difference_sensitivities(</span> 
+</span><span class="label"><a id="x7-46018r48"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">simulate, p0, rel_step=1e-4</span> 
+</span><span class="label"><a id="x7-46019r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">(T, 1, 3), scaled</span> 
+</span><span class="label"><a id="x7-46020r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sg.FisherSegmenter(</span> 
+</span><span class="label"><a id="x7-46021r51"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">n_segments=5, criterion=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">logD</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">window=20, initial_size=10</span> 
+</span><span class="label"><a id="x7-46022r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">S</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-46023r53"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">fs</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">segmentation_</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">change_points</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-46024r54"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">fs</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">ranking_</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">segment</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">stop</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">logD</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">E</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 119 --><p class="noindent" id="informative-segments-of-a-polymerization-record"><img alt="Figure 5.7" class="exfig" src="figures/03_latent_segmentation/plot_05_fisher_mma_1.png"/> <a id="x7-46027r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.7.    </span></span><span class="content"><span class="ec-lmr-10">Segmentation    of    an    operating    record    of    the    methyl
+methacrylate   polymerization   reactor   [</span><a href="#X0-doyle1995mma"><span class="ec-lmr-10">90</span></a><span class="ec-lmr-10">]   by   Fisher   information.   From
+top:   initiator   flow,   number-average   molecular   weight,   and   the   windowed</span>
+<!-- l. 119 --><math display="inline"><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->det<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐅</mtext></mstyle></mrow></math>
+<span class="ec-lmr-10">of the kinetic parameters </span><!-- l. 119 --><math display="inline"><mrow><msub><mrow>k</mrow><mrow>p</mrow></msub>,<msub><mrow>k</mrow><mrow>I</mrow></msub>,<msub><mrow>k</mrow><mrow>fm</mrow></msub></mrow></math><span class="ec-lmr-10">.
+The     excitation     period     and     the     grade     transition     carry     the
+information;    constant    operation    adds    almost    nothing.    Produced    by
+</span><span class="ec-lmtt-10">examples/03_latent_segmentation/plot_05_fisher_mma.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x7-46027r7  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/03_latent_segmentation/plot_05_fisher_mma.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_latent_segmentation/plot_05_fisher_mma.html" target="_blank" rel="noopener">Example <code>plot_05_fisher_mma.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="modelbased-segmentation-of-energy-indicators"><span class="titlemark">5.6   </span> <a id="x7-470005.6"></a>Model-based segmentation of energy indicators</h3>
+<!-- l. 123 --><p class="noindent">The last latent-variable cost is a plain regression: a segment is homogeneous if
+one linear model predicts the target from the other variables. Abonyi, Kulcsár,
+Balaton and Nagy used it to segment energy monitoring data, so that every
+segment yields a targeting model of the key energy indicator for one operating
+range [<a id="x7-47001"></a><a id="page.113"></a><a href="#X0-abonyi2013energy">16</a>] (<span class="ec-lmtt-10x-x-109">CostRegression</span>). On data whose coefficients change while every
+variable moves smoothly, the segments coincide with the operating ranges,
+and the local models are the targets (fig. <a href="#modelbased-segmentation-of-an-energy-indicator">5.8</a>). Kalman filtering of noisy
+measurements before segmentation [<a id="x7-47002"></a><a href="#X0-feil2005kalman">3</a>] combines with any of the costs of this
+chapter through <span class="ec-lmtt-10x-x-109">preprocessing.kalman_smoother</span>.
+</p>
+<!-- l. 125 --><pre class="lstinputlisting" id="listing-18"><span class="label"><a id="x7-47003r50"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">a, b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">reg.segments:</span> 
+</span><span class="label"><a id="x7-47004r51"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">A = np.c_[np.ones(b - a), X[a:b, 1:]]</span> 
+</span><span class="label"><a id="x7-47005r52"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">coef = np.linalg.lstsq(A, X[a:b, 0], rcond=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0]</span></span> 
+<span class="label"><a id="x7-47006r53"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x7-47007r54"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">[{</span></span><span style="color:#008662"><span class="ec-lmtt-9">a</span></span><span style="color:#008662"><span class="ec-lmtt-9">:4</span></span><span style="color:#008662"><span class="ec-lmtt-9">d</span></span><span style="color:#008662"><span class="ec-lmtt-9">},{</span></span><span style="color:#008662"><span class="ec-lmtt-9">b</span></span><span style="color:#008662"><span class="ec-lmtt-9">:4</span></span><span style="color:#008662"><span class="ec-lmtt-9">d</span></span><span style="color:#008662"><span class="ec-lmtt-9">})</span></span><span style="color:#008662">  <span class="ec-lmtt-9">KEI = {coef[0]:6.2f} {coef[1]:+.3f}*load {coef[2]:+.3f}*feed"</span> 
+</span><span class="label"><a id="x7-47008r55"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 127 --><p class="noindent" id="modelbased-segmentation-of-an-energy-indicator"><img alt="Figure 5.8" class="exfig" src="figures/03_latent_segmentation/plot_06_energy_regression_1.png"/> <a id="x7-47011r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.8. </span></span><span class="content"><span class="ec-lmr-10">Model-based segmentation of energy monitoring data: the key energy
+indicator
+(top) depends linearly on the load and the feed temperature with coefficients that
+change between operating ranges; the regression cost recovers the ranges. Produced
+by </span><span class="ec-lmtt-10">examples/03_latent_segmentation/plot_06_energy_regression.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x7-47011r8  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/03_latent_segmentation/plot_06_energy_regression.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_latent_segmentation/plot_06_energy_regression.html" target="_blank" rel="noopener">Example <code>plot_06_energy_regression.py</code> in the gallery</a></p></figure>
+<div class="box summarybox">
+<!-- l. 129 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Latent-variable segmentation</span>
+</p><!-- l. 130 --><p class="indent">   A segment is homogeneous if one latent-variable model
+describes it. The PCA costs sum the eigenvalues outside
+(<!-- l. 130 --><math display="inline">Q</math>, correlation
+structure) or inside (<!-- l. 130 --><math display="inline">T2</math>,
+drift) a <!-- l. 130 --><math display="inline">p</math>-component
+model; on the lag matrix they detect changes of the dynamics, with the lag
+chosen from the smallest eigenvalue. Recursive PCA with a variable forgetting
+factor and the Krzanowski similarity segments a stream on line, and a
+retrospective split removes the detection delay. The modified Gath–Geva
+algorithm makes segments fuzzy by combining Gaussian memberships in time
+with PPCA models and merges compatible clusters. Fisher information segments
+historical data by what they say about model parameters; a regression cost
+by the validity of one input–output model. In <span class="ec-lmtt-10x-x-109">mvtsa</span>: <span class="ec-lmtt-10x-x-109">PCASegmenter</span>,
+<span class="ec-lmtt-10x-x-109">DPCASegmenter</span>, <span class="ec-lmtt-10x-x-109">select_dpca_lag</span>, <span class="ec-lmtt-10x-x-109">RecursivePCASegmenter</span>, <span class="ec-lmtt-10x-x-109">GGSegmenter</span>,
+<span class="ec-lmtt-10x-x-109">FisherSegmenter</span>, <span class="ec-lmtt-10x-x-109">CostRegression</span>, <span class="ec-lmtt-10x-x-109">KrzanowskiSegmenter</span>.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch5.html"></a> </p>
+<nav class='pager'><a class='prev' href='04-cost-based-segmentation.html'><small>Previous</small>Cost-based segmentation</a><a class='next' href='06-probabilistic-profile-based-and-state.html'><small>Next</small>Probabilistic, profile-based and state segmentation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x7-420005.1'>5.1 PCA segmentation</a></li><li><a href='#x7-430005.2'>5.2 Dynamic PCA segmentation</a></li><li><a href='#x7-440005.3'>5.3 On-line segmentation with recursive PCA</a></li><li><a href='#x7-450005.4'>5.4 Fuzzy segmentation</a></li><li><a href='#x7-460005.5'>5.5 Segmentation by Fisher information</a></li><li><a href='#x7-470005.6'>5.6 Model-based segmentation of energy indicators</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../mvtsa-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">mvtsa</a> (MIT) · <code>pip install mvtsa</code></footer>
+</body>
+</html>

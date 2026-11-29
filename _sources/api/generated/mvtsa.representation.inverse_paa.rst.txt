@@ -1,0 +1,12 @@
+﻿mvtsa.representation.inverse\_paa
+=================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: inverse_paa
+
+.. include:: mvtsa.representation.inverse_paa.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

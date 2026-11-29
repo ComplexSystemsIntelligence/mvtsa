@@ -1,0 +1,12 @@
+﻿mvtsa.mlops.save\_config
+========================
+
+.. currentmodule:: mvtsa.mlops
+
+.. autofunction:: save_config
+
+.. include:: mvtsa.mlops.save_config.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

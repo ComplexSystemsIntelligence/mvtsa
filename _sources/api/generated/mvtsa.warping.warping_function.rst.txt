@@ -1,0 +1,12 @@
+﻿mvtsa.warping.warping\_function
+===============================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: warping_function
+
+.. include:: mvtsa.warping.warping_function.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

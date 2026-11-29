@@ -1,0 +1,156 @@
+
+
+.. _sphx_glr_auto_examples_06_correlation_warping:
+
+Correlation-based and segment-level warping
+-------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bankó and Abonyi (2012) compare multivariate series by the sequence of their correlation structures: every series is segmented bottom-up so that the segments are homogeneous in the PCA sense, and DTW aligns the segment sequences with the local dissimilarity 1-s_{PCA} (Krzanowski). The warping runs over a few dozen segments instead of hundreds of samples, so it is fast, and it ignores differences that do not change the correlation of the variables. The example uses synthetic on-line signatures (pen position, pressure and angles).">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_01_cbdtw_signatures_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_01_cbdtw_signatures`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Correlation-based dynamic time warping</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The classes of this collection share the same pool of correlation structures and differ only in their order; the means and variances are the same everywhere and the noise is strong. Sample-level DTW sees mostly noise, while CBDTW compares the latent structures directly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_02_correlation_sequences_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_02_correlation_sequences`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">When the information is in the correlation structure</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bankó&#x27;s second thesis extends CBDTW with dynamic PCA: the segments are homogeneous in their dynamics, and the segment models are built on lag-augmented data, so that series are compared by the sequence of their input--output behaviour. Here the classes differ only in the order in which the time constant of a first-order system changes; every series has three regimes, so three segments are used.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_03_dynamic_cbdtw_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_03_dynamic_cbdtw`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Process-dynamics-aware warping: DPCA-CBDTW</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Twelve LPC cepstrum coefficients of nine speakers uttering the vowel pair /ae/ (Kudo, Toyama and Shimbo, 1999; UEA archive). The series are short (7 to 29 frames), so a segment carries few samples. The correlation structure alone (Krzanowski) separates the speakers poorly; local dissimilarities that compare whole Gaussian segment models -- mean and covariance -- work as well as sample-level DTW at a fraction of the cost.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_04_japanese_vowels_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_04_japanese_vowels`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Real data: Japanese vowels and Riemannian local distances</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bankó and Abonyi (2015) warp piecewise linear approximations. A segment is described by its mean and by the angle of its slope; MPLA compares means, SPLA the slope angles, and the mixed MDPLA measure their weighted sum. The tightness of warping (ToW) -- the average warping path length relative to the segment count -- shows that the mixed measure warps less, i.e. its alignments are more natural.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_05_pla_mdpla_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_05_pla_mdpla`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Piecewise linear warping: MPLA, SPLA and MDPLA</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="MixedSegmentDistance generalizes MDPLA to multivariate segment models: the dissimilarity of two segments is a weighted sum of the differences of their levels, trends, correlation structures, scales and durations. The weights are learned by leave-one-out accuracy on a simplex grid. The example uses the BasicMotions recordings (accelerometer and gyroscope, UEA archive).">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_06_mixed_segments_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_06_mixed_segments`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A multivariate mixed segment distance</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Balaskó, Bankó and Abonyi (2007) describe a signal by its sequence of triangular episodes (concave/convex increase and decrease, steady and linear parts) and compare two signals by aligning their episode strings with the Needleman--Wunsch algorithm and a primitive substitution table. Weighting the episodes by their size makes small wiggles count less. The alignment works on a handful of symbols, so it is fast and insensitive to the time scale.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_07_episodes_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_07_episodes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Comparing qualitative trends: episode alignment</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/06_correlation_warping/plot_01_cbdtw_signatures
+   /auto_examples/06_correlation_warping/plot_02_correlation_sequences
+   /auto_examples/06_correlation_warping/plot_03_dynamic_cbdtw
+   /auto_examples/06_correlation_warping/plot_04_japanese_vowels
+   /auto_examples/06_correlation_warping/plot_05_pla_mdpla
+   /auto_examples/06_correlation_warping/plot_06_mixed_segments
+   /auto_examples/06_correlation_warping/plot_07_episodes
+

@@ -1,0 +1,12 @@
+﻿mvtsa.viz.sammon
+================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: sammon
+
+.. include:: mvtsa.viz.sammon.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

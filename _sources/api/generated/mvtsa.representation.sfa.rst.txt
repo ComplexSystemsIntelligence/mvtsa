@@ -1,0 +1,12 @@
+﻿mvtsa.representation.sfa
+========================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: sfa
+
+.. include:: mvtsa.representation.sfa.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

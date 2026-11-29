@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.make\_signatures
+===============================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: make_signatures
+
+.. include:: mvtsa.datasets.make_signatures.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

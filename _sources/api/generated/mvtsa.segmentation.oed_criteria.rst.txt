@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.oed\_criteria
+================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: oed_criteria
+
+.. include:: mvtsa.segmentation.oed_criteria.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

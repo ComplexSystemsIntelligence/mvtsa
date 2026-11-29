@@ -1,0 +1,12 @@
+﻿mvtsa.explain.boundary\_contributions
+=====================================
+
+.. currentmodule:: mvtsa.explain
+
+.. autofunction:: boundary_contributions
+
+.. include:: mvtsa.explain.boundary_contributions.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

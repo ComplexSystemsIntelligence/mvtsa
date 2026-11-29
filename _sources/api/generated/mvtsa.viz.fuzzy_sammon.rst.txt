@@ -1,0 +1,12 @@
+﻿mvtsa.viz.fuzzy\_sammon
+=======================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: fuzzy_sammon
+
+.. include:: mvtsa.viz.fuzzy_sammon.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

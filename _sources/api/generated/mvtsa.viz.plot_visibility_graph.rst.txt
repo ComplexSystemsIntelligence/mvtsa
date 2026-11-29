@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_visibility\_graph
+=================================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_visibility_graph
+
+.. include:: mvtsa.viz.plot_visibility_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

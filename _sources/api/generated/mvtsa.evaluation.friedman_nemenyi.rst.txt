@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.friedman\_nemenyi
+==================================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: friedman_nemenyi
+
+.. include:: mvtsa.evaluation.friedman_nemenyi.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

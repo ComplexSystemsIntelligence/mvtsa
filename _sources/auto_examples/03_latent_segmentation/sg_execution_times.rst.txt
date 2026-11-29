@@ -1,0 +1,52 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_03_latent_segmentation_sg_execution_times:
+
+
+Computation times
+=================
+**00:01.498** total execution time for 6 files **from auto_examples/03_latent_segmentation**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_03_latent_segmentation_plot_04_fuzzy_segmentation.py` (``plot_04_fuzzy_segmentation.py``)
+     - 00:00.575
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_latent_segmentation_plot_03_recursive_pca.py` (``plot_03_recursive_pca.py``)
+     - 00:00.329
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_latent_segmentation_plot_05_fisher_mma.py` (``plot_05_fisher_mma.py``)
+     - 00:00.273
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_latent_segmentation_plot_02_dynamic_pca.py` (``plot_02_dynamic_pca.py``)
+     - 00:00.139
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_latent_segmentation_plot_01_pca_t2_q.py` (``plot_01_pca_t2_q.py``)
+     - 00:00.135
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_latent_segmentation_plot_06_energy_regression.py` (``plot_06_energy_regression.py``)
+     - 00:00.048
+     - 0.0

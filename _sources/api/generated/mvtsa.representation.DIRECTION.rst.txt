@@ -1,0 +1,6 @@
+﻿mvtsa.representation.DIRECTION
+==============================
+
+.. currentmodule:: mvtsa.representation
+
+.. autodata:: DIRECTION

@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_pla
+===================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_pla
+
+.. include:: mvtsa.viz.plot_pla.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.representation.affine\_invariant\_distance
+================================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: affine_invariant_distance
+
+.. include:: mvtsa.representation.affine_invariant_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

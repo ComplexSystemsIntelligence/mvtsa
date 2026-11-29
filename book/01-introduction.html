@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1 Introduction · Segmentation, Warping and Clustering of Multivariate Time Series in Python</title>
+<meta name="description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/mvtsa/book/01-introduction.html" />
+<meta property="og:title" content="1 Introduction · Segmentation, Warping and Clustering of Multivariate Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/mvtsa/book/01-introduction.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/mvtsa/book/cover.png" />
+<meta property="og:description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Segmentation, Warping and Clustering of Multivariate Time Series in Python</b><small>The mvtsa toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../mvtsa-book.pdf'>PDF</a><a href='../mvtsa-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-representations.html'><span class='num'>3</span>Representations</a></li><li><a href='04-cost-based-segmentation.html'><span class='num'>4</span>Cost-based segmentation</a></li><li><a href='05-latent-variable-segmentation.html'><span class='num'>5</span>Latent-variable segmentation</a></li><li><a href='06-probabilistic-profile-based-and-state.html'><span class='num'>6</span>Probabilistic, profile-based and state segmentation</a></li><li><a href='07-elastic-similarity.html'><span class='num'>7</span>Elastic similarity</a></li><li><a href='08-correlation-based-and-segment-level.html'><span class='num'>8</span>Correlation-based and segment-level warping</a></li><li><a href='09-clustering.html'><span class='num'>9</span>Clustering</a></li><li><a href='10-evaluation-and-validation.html'><span class='num'>10</span>Evaluation and validation</a></li><li><a href='11-visualization-and-explanation.html'><span class='num'>11</span>Visualization and explanation</a></li><li><a href='12-model-operations.html'><span class='num'>12</span>Model operations</a></li><li><a href='13-case-studies.html'><span class='num'>13</span>Case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesbasicsplotfirststepspy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="introduction"><span class="titlemark">Chapter 1</span><br/> <a id="x3-50001"></a>Introduction</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   This chapter states the three questions the book is about – where a
+multivariate time series changes, how similar two series are when their time axes
+do not agree, and which series belong together – and explains why the answers
+have to look at how the variables move <span class="ec-lmri-10x-x-109">together</span>. It then traces the methods of
+the book back to their origins, introduces the structure of the <span class="ec-lmtt-10x-x-109">mvtsa </span>package,
+and walks through a first session.
+</p>
+</div>
+<h3 class="sectionHead" id="three-questions-about-multivariate-time-series"><span class="titlemark">1.1   </span> <a id="x3-60001.1"></a>Three questions about multivariate time series</h3>
+<!-- l. 9 --><p class="noindent">A multivariate time series is a matrix
+<!-- l. 9 --><math display="inline"><mrow><mstyle mathvariant="bold"><mi>𝐗</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo><msup><mrow><mi>ℝ</mi></mrow><mrow><mi>T</mi><mo class="MathClass-bin" stretchy="false">×</mo><mi>n</mi></mrow></msup></mrow></math> whose row
+<!-- l. 9 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mi>𝐱</mi></mstyle></mrow><mrow><mi>t</mi></mrow></msub></math> holds the values
+of <!-- l. 9 --><math display="inline"><mi>n</mi></math> variables
+at time <!-- l. 9 --><math display="inline"><mi>t</mi></math>.
+Process historians, sensor networks, wearable devices and pen tablets produce
+such matrices in large numbers. Whatever the domain, three tasks recur
+(fig. <a href="#the-three-questions-of-the-book">1.1</a>).
+   
+</p>
+<!-- l. 11 --><p class="noindent"><span class="paragraphHead" id="segmentation"> <a id="x3-7000"></a><span class="ec-lmbx-10x-x-109">Segmentation.</span></span>
+   Where does the behaviour change? A segmentation cuts
+<!-- l. 11 --><math display="inline"><mstyle mathvariant="bold"><mi>𝐗</mi></mstyle></math> into
+contiguous pieces that are internally homogeneous: an operating regime, a
+product grade, an activity, a stroke of a signature. Segmentation compresses
+a long record into a short sequence of interpretable episodes, localizes
+faults and transitions, and selects the parts of a record that are worth
+modelling.
+   
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 13 --><p class="noindent"><span class="paragraphHead" id="warping"> <a id="x3-8000"></a><span class="ec-lmbx-10x-x-109">Warping.</span></span>
+   How similar are two series whose time axes do not agree? Two batches of the
+same recipe, two signatures of the same writer or two utterances of the same
+word follow the same pattern at different speeds. An elastic measure aligns them
+before comparing them; the alignment itself – the warping path – tells which
+phases correspond.
+   
+</p>
+<!-- l. 15 --><p class="noindent"><span class="paragraphHead" id="clustering"> <a id="x3-9000"></a><span class="ec-lmbx-10x-x-109">Clustering.</span></span>
+   Which series, segments or objects belong together? Grouping records reveals
+recurring operating modes, typical batch trajectories, classes of motion and
+groups of units that behave alike.
+</p><!-- l. 17 --><p class="indent">   The three tasks support each other. Segments are the natural units of
+comparison, so segmentation makes warping faster and more robust; warping
+distances are the input of clustering; clustering the segments of many
+series yields a vocabulary of recurring regimes, which in turn labels new
+data. The methods of this book therefore form one toolbox rather than
+three.
+</p>
+<figure class="figure" id="x3-9001r1"><span id="the-three-questions-of-the-book"></span>
+<div class="adjustbox" id="adjustbox-1">
+<img alt="Figure 1.1" src="main_web0x.svg"/></div>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.1. </span></span><span class="content"><span class="ec-lmr-10">The three questions of the book. (a) A segmentation cuts a series
+into homogeneous pieces; here the correlation of the three variables changes in the
+middle segment while their levels stay the same. (b) An elastic measure aligns two
+series that follow the same pattern at different speeds before comparing them. (c)
+Clustering groups series (or segments) by a distance.</span> </span></figcaption><!-- tex4ht:label?: x3-9001r1  -->
+</figure>
+<h3 class="sectionHead" id="why-the-variables-have-to-be-analysed-together"><span class="titlemark">1.2   </span> <a id="x3-100001.2"></a>Why the variables have to be analysed together</h3>
+<!-- l. 57 --><p class="noindent">The most common way to segment, compare or cluster multivariate series is to
+treat the variables one by one, or to stack them into a long vector and use the
+Euclidean distance. Both ignore what is often the most informative property of
+process data: the <span class="ec-lmri-10x-x-109">correlation </span>of the variables. A heat exchanger whose fouling
+changes, a reactor that switches between product grades, a control loop
+whose tuning changes – all of these alter how the variables move together,
+sometimes without moving any of their means or variances. Principal
+component analysis (PCA) is the classical tool to describe this structure: a
+PCA model of a segment is a low-dimensional subspace in which the
+samples live, and two segments differ if their subspaces differ [<a id="x3-10001"></a><a id="page.15"></a><a href="#X0-krzanowski1979">21</a>, <a id="x3-10002"></a><a href="#X0-jackson1991">22</a>,
+<a id="x3-10003"></a><a href="#X0-kourti2005">23</a>].
+</p><!-- l. 59 --><p class="indent">   Figure <a href="#a-first-segmentation">1.4</a> shows the simplest example. Three variables share one latent
+factor whose loadings change three times; the levels and the variances stay the
+same. A segmentation by the means sees nothing but noise, while a segmentation
+by the reconstruction error of local PCA models finds the four regimes exactly.
+This observation is the starting point of the latent-variable methods of chapter <a href="05-latent-variable-segmentation.html#latentvariable-segmentation">5</a>
+and of correlation-based warping in chapter <a href="08-correlation-based-and-segment-level.html#correlationbased-and-segmentlevel-warping">8</a>. It does not make the other
+methods obsolete: when the information lies in levels, shapes or recurring
+patterns, the costs of chapter <a href="04-cost-based-segmentation.html#costbased-segmentation">4</a>, the subsequence methods of chapter <a href="06-probabilistic-profile-based-and-state.html#probabilistic-profilebased-and-state-segmentation">6</a> and the
+elastic measures of chapter <a href="07-elastic-similarity.html#elastic-similarity">7</a> are the better tools, and the package treats all of
+them alike.
+   
+</p>
+<h3 class="sectionHead" id="two-decades-of-methods"><span class="titlemark">1.3   </span> <a id="x3-110001.3"></a>Two decades of methods</h3>
+<!-- l. 63 --><p class="noindent">Figure <a href="#methods-of-the-group-and-milestones-of-the-literature">1.2</a> places the methods developed by the group (right) among
+milestones of the literature (left). The first line of work, fuzzy and PCA-based
+segmentation of process data [<a id="x3-11001"></a><a href="#X0-abonyi2003ida">1</a>, <a id="x3-11002"></a><a href="#X0-abonyi2005mgg">2</a>, <a id="x3-11003"></a><a href="#X0-feil2005kalman">3</a>], produced two branches: correlation-based
+warping and its extensions in the doctoral work of Zoltán Bankó [<a id="x3-11004"></a><a href="#X0-banko2007cbdtw">4</a>, <a id="x3-11005"></a><a href="#X0-banko2012cbdtw">5</a>, <a id="x3-11006"></a><a href="#X0-banko2011dpca">6</a>,
+<a id="x3-11007"></a><a href="#X0-banko2015mdpla">7</a>, <a id="x3-11008"></a><a href="#X0-banko2015phd">8</a>], and on-line and information-driven segmentation in the work of
+László Dobos [<a id="x3-11009"></a><a href="#X0-dobos2009ishr">11</a>, <a id="x3-11010"></a><a href="#X0-dobos2010acta">12</a>, <a id="x3-11011"></a><a href="#X0-dobos2012ces">13</a>, <a id="x3-11012"></a><a href="#X0-dobos2013ces">14</a>]. Qualitative episodes [<a id="x3-11013"></a><a href="#X0-balasko2007med">9</a>], decision-tree
+                                                                     
+
+                                                                     
+descriptions of operating regimes [<a id="x3-11014"></a><a href="#X0-varga2007regimes">17</a>], model-based segmentation for energy
+monitoring [<a id="x3-11015"></a><a href="#X0-abonyi2013energy">16</a>], trajectory clustering [<a id="x3-11016"></a><a href="#X0-tarcsay2025traj">19</a>] and zone-labelled visibility
+graphs [<a id="x3-11017"></a><a href="#X0-ferenczi2026sixsigma">20</a>] complete the picture. Over the same period, the literature
+brought exact penalized segmentation [<a id="x3-11018"></a><a href="#X0-killick2012pelt">24</a>], Bayesian on-line change point
+detection [<a id="x3-11019"></a><a href="#X0-adams2007bocpd">25</a>], the matrix profile and self-supervised segmentation [<a id="x3-11020"></a><a href="#X0-yeh2016mp">26</a>, <a id="x3-11021"></a><a href="#X0-gharghabi2017fluss">27</a>,
+<a id="x3-11022"></a><a href="#X0-ermshaus2023clasp">28</a>], differentiable alignment [<a id="x3-11023"></a><a href="#X0-cuturi2017softdtw">29</a>] and shape-based clustering [<a id="x3-11024"></a><a href="#X0-paparrizos2015kshape">30</a>]. Recent
+benchmarks agree that no segmenter dominates on all kinds of data [<a id="x3-11025"></a><a href="#X0-vandenburg2020cpd">31</a>, <a id="x3-11026"></a><a href="#X0-chavelli2026tsbseg">32</a>]; a
+toolbox therefore has to offer several, and the means to choose among
+them.
+</p>
+<figure class="figure">
+<!-- l. 66 --><p class="noindent" id="methods-of-the-group-and-milestones-of-the-literature"><img alt="Figure 1.2" src="main_web1x.svg"/>
+<a id="x3-11050r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.2. </span></span><span class="content"><span class="ec-lmr-10">Methods developed by the group (blue, right) and milestones of the
+literature (vermilion, left). All are implemented in </span><span class="ec-lmtt-10">mvtsa</span><span class="ec-lmr-10">; chapter </span><a href="c-method-index-and-migration.html#method-index-and-migration"><span class="ec-lmr-10">C</span></a> <span class="ec-lmr-10">lists them with
+their references.</span>
+</span></figcaption><!-- tex4ht:label?: x3-11050r2  -->
+</figure>
+<h3 class="sectionHead" id="the-package"><span class="titlemark">1.4   </span> <a id="x3-120001.4"></a>The package</h3>
+<!-- l. 97 --><p class="noindent"><span class="ec-lmtt-10x-x-109">mvtsa </span>is organized by task (fig. <a href="#structure-of-the-package">1.3</a>). The core objects are deliberately few: a series is a NumPy
+array of shape <!-- l. 97 --><math display="inline">(T,n)</math>,
+a collection is a list of such arrays of possibly different lengths, and every
+segmenter returns a <span class="ec-lmtt-10x-x-109">Segmentation </span>– the change points, optionally state labels,
+memberships and scores, with conversions to labels, tables and the formats of
+other libraries. Segmenters, warping models and clusterers follow the conventions
+of scikit-learn [<a id="x3-12001"></a><a id="page.19"></a><a href="#X0-pedregosa2011sklearn">34</a>]: parameters are set in the constructor, <span class="ec-lmtt-10x-x-109">fit </span>learns, fitted
+attributes end with an underscore, and <span class="ec-lmtt-10x-x-109">get_params</span>/<span class="ec-lmtt-10x-x-109">set_params </span>make every
+object configurable. A segmentation cost can be combined with any search
+strategy, a distance registry makes every elastic measure available to every
+clusterer, and every object can be written to a configuration file and rebuilt
+from it. The compute-heavy dynamic programs run as compiled kernels
+when Numba [<a id="x3-12002"></a><a href="#X0-lam2015numba">35</a>] is installed and fall back to identical pure-Python code
+otherwise.
+</p>
+<figure class="figure" id="x3-12003r3"><span id="structure-of-the-package"></span>
+<div class="adjustbox" id="adjustbox-2">
+<img alt="Figure 1.3" src="main_web2x.svg"/></div>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.3. </span></span><span class="content"><span class="ec-lmr-10">Structure of the package. Data are preprocessed and represented;
+segmentation,  warping  and  clustering  use  each  other  (segment  models  are
+the   units   of   correlation-based   warping,   distances   feed   every   clusterer);
+evaluation, explanation, simplification and visualization act on their results; the
+model-operations layer makes analyses reproducible and deployable.</span> </span></figcaption><!-- tex4ht:label?: x3-12003r3  -->
+</figure>
+<h3 class="sectionHead" id="a-first-session"><span class="titlemark">1.5   </span> <a id="x3-130001.5"></a>A first session</h3>
+<!-- l. 125 --><p class="noindent">The example behind fig. <a href="#a-first-segmentation">1.4</a> generates a series whose correlation structure
+switches three times, segments it with PCA models and evaluates the result
+against the known change points:
+</p>
+<!-- l. 127 --><pre class="lstinputlisting" id="listing-1"><span class="label"><a id="x3-13001r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">true_cps, states = mv.datasets.make_correlation_switching(</span> 
+</span><span class="label"><a id="x3-13002r21"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">n_segments=4, length=150, random_state=0</span> 
+</span><span class="label"><a id="x3-13003r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-13004r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">seg</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= mv.segment(</span> 
+</span><span class="label"><a id="x3-13005r24"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">X,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pca</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_segments=4, n_components=1</span> 
+</span><span class="label"><a id="x3-13006r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">Q-statistic cost, bottom-up search</span> 
+</span><span class="label"><a id="x3-13007r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">seg</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-13008r27"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">evaluate_segmentation</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">true_cps</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">seg,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">margin=5))</span></span>
+   </pre><p>
+   The one-line function <span class="ec-lmtt-10x-x-109">segment </span>looks the method up in a registry; the same result
+comes from <span class="ec-lmtt-10x-x-109">PCASegmenter(n_segments=4, n_components=1).segment(X)</span>.
+<span class="ec-lmtt-10x-x-109">evaluate_segmentation </span>returns the metrics of chapter <a href="10-evaluation-and-validation.html#evaluation-and-validation">10</a>: the F1 score of the
+detected change points within a margin, the covering of the true segments, the
+Hausdorff distance of the boundaries and others. A segmentation by the means,
+in contrast, misses the changes:
+   <!-- l. 131 --></p><pre class="lstinputlisting" id="listing-2"><span class="label"><a id="x3-13011r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">seg_l2</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= mv.segment(X,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bottomup</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cost=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">l2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_segments=4)</span> 
+</span><span class="label"><a id="x3-13012r43"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x3-13013r44"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">L2</span></span><span style="color:#008662"> <span class="ec-lmtt-9">change points:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x3-13014r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">seg_l2.change_points,</span> 
+</span><span class="label"><a id="x3-13015r46"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">PCA change points:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x3-13016r47"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">seg.change_points,</span> 
+</span><span class="label"><a id="x3-13017r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 133 --><p class="noindent" id="a-first-segmentation"><img alt="Figure 1.4" class="exfig" src="figures/01_basics/plot_01_first_steps_1.png"/> <a id="x3-13020r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.4.  </span></span><span class="content"><span class="ec-lmr-10">A  first  segmentation.  Three  variables  share  one  latent  factor
+whose   loadings   switch   three   times   while   the   levels   and   variances   stay
+the   same.   The   PCA   segmentation   (blue   lines,   shaded   segments)   finds
+the  true  change  points  (orange  marks  at  the  top)  exactly.  Produced  by
+</span><span class="ec-lmtt-10">examples/01_basics/plot_01_first_steps.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x3-13020r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/01_basics/plot_01_first_steps.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_01_first_steps.html" target="_blank" rel="noopener">Example <code>plot_01_first_steps.py</code> in the gallery</a></p></figure>
+<!-- l. 135 --><p class="noindent">The figures of the book, like fig. <a href="#a-first-segmentation">1.4</a>, come from such scripts; each ends with a
+short study of its main parameter, so that the reader sees not only that a method
+works but also when it stops working.
+   
+</p>
+<h3 class="sectionHead" id="related-software"><span class="titlemark">1.6   </span> <a id="x3-140001.6"></a>Related software</h3>
+<!-- l. 139 --><p class="noindent">Several Python libraries cover parts of the field. <span class="ec-lmtt-10x-x-109">ruptures </span>implements the
+cost-and-search framework of offline change point detection reviewed by Truong,
+Oudre and Vayatis [<a id="x3-14001"></a><a id="page.25"></a><a href="#X0-truong2020review">36</a>]; <span class="ec-lmtt-10x-x-109">tslearn </span>[<a id="x3-14002"></a><a href="#X0-tavenard2020tslearn">37</a>] and <span class="ec-lmtt-10x-x-109">aeon </span>[<a id="x3-14003"></a><a href="#X0-middlehurst2024aeon">38</a>] provide elastic distances,
+barycenters and clustering; <span class="ec-lmtt-10x-x-109">stumpy </span>[<a id="x3-14004"></a><a href="#X0-law2019stumpy">39</a>] computes matrix profiles. <span class="ec-lmtt-10x-x-109">mvtsa</span>
+differs in three ways: it implements the latent-variable segmentation and
+correlation-based warping methods that are not available elsewhere, it
+treats segmentation, warping and clustering as one connected toolbox
+with a shared segmentation object and distance registry, and it adds the
+evaluation, explanation and operation layers that turn an analysis into a
+maintained model. Segmentations convert to and from the formats of
+<span class="ec-lmtt-10x-x-109">ruptures</span>, and the optional <span class="ec-lmtt-10x-x-109">interop </span>extra installs these libraries for
+comparison.
+</p>
+<div class="box summarybox">
+<!-- l. 141 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: The book in one paragraph</span>
+</p><!-- l. 142 --><p class="indent">   Multivariate time series carry their information in how the variables move
+together. The book answers three questions about them – where they change
+(segmentation), how similar they are under time distortions (warping) and which
+belong together (clustering) – with methods developed at the University of
+Pannonia and the best methods of the literature, all implemented in <span class="ec-lmtt-10x-x-109">mvtsa</span>
+with a shared <span class="ec-lmtt-10x-x-109">Segmentation </span>object, interchangeable costs and searches,
+a distance registry, and layers for evaluation, explanation and model
+operations.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-foundations.html'><small>Next</small>Foundations</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-60001.1'>1.1 Three questions about multivariate time series</a></li><li><a href='#x3-100001.2'>1.2 Why the variables have to be analysed together</a></li><li><a href='#x3-110001.3'>1.3 Two decades of methods</a></li><li><a href='#x3-120001.4'>1.4 The package</a></li><li><a href='#x3-130001.5'>1.5 A first session</a></li><li><a href='#x3-140001.6'>1.6 Related software</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../mvtsa-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">mvtsa</a> (MIT) · <code>pip install mvtsa</code></footer>
+</body>
+</html>

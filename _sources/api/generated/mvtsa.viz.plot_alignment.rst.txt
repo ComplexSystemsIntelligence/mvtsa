@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_alignment
+=========================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_alignment
+
+.. include:: mvtsa.viz.plot_alignment.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

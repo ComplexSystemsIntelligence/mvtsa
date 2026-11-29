@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_contributions
+=============================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_contributions
+
+.. include:: mvtsa.viz.plot_contributions.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

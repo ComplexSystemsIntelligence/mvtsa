@@ -1,0 +1,6 @@
+﻿mvtsa.viz.BRAND
+===============
+
+.. currentmodule:: mvtsa.viz
+
+.. autodata:: BRAND

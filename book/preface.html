@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preface · Segmentation, Warping and Clustering of Multivariate Time Series in Python</title>
+<meta name="description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/mvtsa/book/preface.html" />
+<meta property="og:title" content="Preface · Segmentation, Warping and Clustering of Multivariate Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/mvtsa/book/preface.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/mvtsa/book/cover.png" />
+<meta property="og:description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Segmentation, Warping and Clustering of Multivariate Time Series in Python</b><small>The mvtsa toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../mvtsa-book.pdf'>PDF</a><a href='../mvtsa-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li class='current'><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-representations.html'><span class='num'>3</span>Representations</a></li><li><a href='04-cost-based-segmentation.html'><span class='num'>4</span>Cost-based segmentation</a></li><li><a href='05-latent-variable-segmentation.html'><span class='num'>5</span>Latent-variable segmentation</a></li><li><a href='06-probabilistic-profile-based-and-state.html'><span class='num'>6</span>Probabilistic, profile-based and state segmentation</a></li><li><a href='07-elastic-similarity.html'><span class='num'>7</span>Elastic similarity</a></li><li><a href='08-correlation-based-and-segment-level.html'><span class='num'>8</span>Correlation-based and segment-level warping</a></li><li><a href='09-clustering.html'><span class='num'>9</span>Clustering</a></li><li><a href='10-evaluation-and-validation.html'><span class='num'>10</span>Evaluation and validation</a></li><li><a href='11-visualization-and-explanation.html'><span class='num'>11</span>Visualization and explanation</a></li><li><a href='12-model-operations.html'><span class='num'>12</span>Model operations</a></li><li><a href='13-case-studies.html'><span class='num'>13</span>Case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="likechapterHead" id="preface"> <a id="x2-1000"></a>Preface</h2>
+<p id="preface1"><a id="Q1-2-2"></a>
+<!-- l. 5 --></p><p class="noindent">Most of the data that a chemical plant, a power station or a production line
+records are multivariate time series: dozens or hundreds of variables sampled
+every second, minute or hour for years. The information an engineer needs is
+rarely in a single variable. It is in how the variables move <span class="ec-lmri-10x-x-109">together</span>: a feed and a
+temperature that stop following each other, a correlation structure that changes
+when the reactor switches to a new product grade, a sequence of operating
+regimes that repeats every campaign. Three questions return again and again.
+Where does the behaviour of the process change? How similar are two records
+whose time axes do not agree? Which records, segments or units belong
+together?
+</p><!-- l. 7 --><p class="indent">   This book and the <span class="ec-lmtt-10x-x-109">mvtsa </span>package answer these questions. They grew out of
+two decades of work of my group at the University of Pannonia (University of
+Veszprém until 2006). It started with the observation that segmenting a
+multivariate series is a constrained clustering problem, and that principal
+component models measure the homogeneity of a segment much better than the
+means of the variables: a segment is homogeneous if one PCA model describes all
+of its samples. The fuzzy segmentation algorithm built on this idea, a
+modified Gath–Geva clustering with probabilistic PCA models and Gaussian
+memberships in time, was published with Balázs Feil, Sándor Németh and
+Péter Árva [<a id="x2-1001"></a><a id="page.7"></a><a href="#X0-abonyi2003ida">1</a>, <a id="x2-1002"></a><a href="#X0-abonyi2005mgg">2</a>]; Kalman filtering made it applicable to noisy process
+transitions [<a id="x2-1003"></a><a href="#X0-feil2005kalman">3</a>]. Zoltán Bankó turned the PCA costs into a bottom-up
+segmentation and, from there, into correlation-based dynamic time warping,
+which compares multivariate series by the sequence of their correlation
+structures [<a id="x2-1004"></a><a href="#X0-banko2007cbdtw">4</a>, <a id="x2-1005"></a><a href="#X0-banko2012cbdtw">5</a>]; his doctoral work added dynamic PCA, a mixed dissimilarity
+measure for piecewise linear approximations and the tightness of warping
+[<a id="x2-1006"></a><a href="#X0-banko2011dpca">6</a>, <a id="x2-1007"></a><a href="#X0-banko2015mdpla">7</a>, <a id="x2-1008"></a><a href="#X0-banko2015phd">8</a>]. Balázs Balaskó compared process trends by aligning their
+qualitative episodes [<a id="x2-1009"></a><a href="#X0-balasko2007med">9</a>, <a id="x2-1010"></a><a href="#X0-balasko2007aak">10</a>]. László Dobos developed the on-line, recursive
+dynamic-PCA segmentation and the segmentation of historical data by the
+Fisher information they carry for parameter estimation [<a id="x2-1011"></a><a href="#X0-dobos2009ishr">11</a>, <a id="x2-1012"></a><a href="#X0-dobos2010acta">12</a>, <a id="x2-1013"></a><a href="#X0-dobos2012ces">13</a>, <a id="x2-1014"></a><a href="#X0-dobos2013ces">14</a>,
+<a id="x2-1015"></a><a href="#X0-dobos2015phd">15</a>]. Model-based segmentation found its way into energy monitoring
+[<a id="x2-1016"></a><a href="#X0-abonyi2013energy">16</a>], decision trees into the description of operating regimes [<a id="x2-1017"></a><a href="#X0-varga2007regimes">17</a>], fuzzy
+Sammon mapping into the visualization of clusters of trajectories [<a id="x2-1018"></a><a href="#X0-feil2007fuzzsam">18</a>]; more
+recent work clusters trajectories by neighbourhood preservation [<a id="x2-1019"></a><a href="#X0-tarcsay2025traj">19</a>] and
+gives visibility graphs the meaning of statistical process control zones
+[<a id="x2-1020"></a><a href="#X0-ferenczi2026sixsigma">20</a>].
+</p><!-- l. 9 --><p class="indent">   These methods were published in journals and conference proceedings and
+implemented in MATLAB. The field around them has grown enormously in
+                                                                     
+
+                                                                     
+the meantime: exact penalized change point detection, Bayesian on-line
+detection, self-supervised segmentation, soft and differentiable alignment,
+shape-based clustering, large benchmarks and statistical comparison
+protocols. This book places our methods among the best of these, implements
+them all in one Python package, and adds what a practitioner needs
+around them: evaluation, validation, explanation, simplification and the
+operation of the models in production. Several methods are new: merge
+persistence and the segmentogram of the bottom-up hierarchy, predictive
+homogeneity with any scikit-learn model, consensus segmentation, Riemannian
+and mixed local distances for correlation-based warping, and episode
+warping.
+   
+</p>
+<!-- l. 11 --><p class="noindent"><span class="paragraphHead" id="how-the-book-is-organized"> <a id="x2-2000"></a><span class="ec-lmbx-10x-x-109">How the book is organized.</span></span>
+   Chapters <a href="01-introduction.html#introduction">1</a> and <a href="02-foundations.html#foundations">2</a> introduce the questions, the package and the common
+foundations: notation, segmentations as partitions, warping paths, PCA models
+and their statistics. Chapter <a href="03-representations.html#representations">3</a> collects the representations that the later methods
+build on. Chapters 4 to 6 are about segmentation: cost-based methods and their
+search strategies, latent-variable methods – the core of our own work – and
+the probabilistic, profile-based and state models of the recent literature.
+Chapters <a href="07-elastic-similarity.html#elastic-similarity">7</a> and <a href="08-correlation-based-and-segment-level.html#correlationbased-and-segmentlevel-warping">8</a> are about warping: the family of elastic measures, then
+correlation-based and segment-level warping. Chapter <a href="09-clustering.html#clustering1">9</a> groups series,
+segments and trajectories. Chapters 10 to 12 turn methods into trustworthy
+tools: evaluation and validation, visualization and explanation, model
+operations. Chapter <a href="13-case-studies.html#case-studies">13</a> brings everything together in three case studies. The
+appendices list the API, the example scripts, and every method with its
+origin.
+   
+</p>
+<!-- l. 13 --><p class="noindent"><span class="paragraphHead" id="how-to-read-it"> <a id="x2-3000"></a><span class="ec-lmbx-10x-x-109">How to read it.</span></span>
+   Every chapter starts with a short roadmap and ends its theory sections with a
+summary box; algorithms are stated in boxes, concepts are drawn as diagrams.
+Every figure that shows a computed result is produced by one of the forty-eight
+example scripts of the package, and the code printed in the book is cut from
+these scripts, so what you read is what runs. The scripts are also available as
+Jupyter notebooks in the online documentation. A reader interested in a single
+method can go directly to its section and its example; the notation is the same
+                                                                     
+
+                                                                     
+everywhere (table <a href="02-foundations.html#notation-of-the-book-and-the-package">2.1</a>).
+   
+</p>
+<!-- l. 15 --><p class="noindent"><span class="paragraphHead" id="acknowledgements"> <a id="x2-4000"></a><span class="ec-lmbx-10x-x-109">Acknowledgements.</span></span>
+   The methods of this book are the work of many people. I am grateful to my
+former and present doctoral students and co-authors – Zoltán Bankó,
+Balázs Feil, Balázs Balaskó, László Dobos, Sándor Németh,
+Péter Árva, Ferenc Szeifert, Tamás Varga, Tibor Kulcsár, Bálint
+Levente Tarcsay, Martin Ferenczi and Alex Kummer – for the ideas,
+the experiments and the many discussions behind them. The research
+summarized in this book was supported by the National Research, Development
+and Innovation Office of Hungary (NKFIH) through the OTKA 143482
+project.
+</p><!-- l. 18 --><p class="noindent">Veszprém, November 2026                                                     János
+Abonyi
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webli1.html"></a> </p>
+<nav class='pager'><a class='prev' href='index.html'><small>Previous</small>Title page</a><a class='next' href='01-introduction.html'><small>Next</small>Introduction</a></nav>
+</main>
+<aside class="right"></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../mvtsa-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">mvtsa</a> (MIT) · <code>pip install mvtsa</code></footer>
+</body>
+</html>

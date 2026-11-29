@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.knn\_accuracy
+==============================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: knn_accuracy
+
+.. include:: mvtsa.evaluation.knn_accuracy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

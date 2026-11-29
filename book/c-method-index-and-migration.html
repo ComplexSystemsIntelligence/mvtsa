@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C Method index and migration · Segmentation, Warping and Clustering of Multivariate Time Series in Python</title>
+<meta name="description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/mvtsa/book/c-method-index-and-migration.html" />
+<meta property="og:title" content="C Method index and migration · Segmentation, Warping and Clustering of Multivariate Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/mvtsa/book/c-method-index-and-migration.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/mvtsa/book/cover.png" />
+<meta property="og:description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Segmentation, Warping and Clustering of Multivariate Time Series in Python</b><small>The mvtsa toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../mvtsa-book.pdf'>PDF</a><a href='../mvtsa-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-representations.html'><span class='num'>3</span>Representations</a></li><li><a href='04-cost-based-segmentation.html'><span class='num'>4</span>Cost-based segmentation</a></li><li><a href='05-latent-variable-segmentation.html'><span class='num'>5</span>Latent-variable segmentation</a></li><li><a href='06-probabilistic-profile-based-and-state.html'><span class='num'>6</span>Probabilistic, profile-based and state segmentation</a></li><li><a href='07-elastic-similarity.html'><span class='num'>7</span>Elastic similarity</a></li><li><a href='08-correlation-based-and-segment-level.html'><span class='num'>8</span>Correlation-based and segment-level warping</a></li><li><a href='09-clustering.html'><span class='num'>9</span>Clustering</a></li><li><a href='10-evaluation-and-validation.html'><span class='num'>10</span>Evaluation and validation</a></li><li><a href='11-visualization-and-explanation.html'><span class='num'>11</span>Visualization and explanation</a></li><li><a href='12-model-operations.html'><span class='num'>12</span>Model operations</a></li><li><a href='13-case-studies.html'><span class='num'>13</span>Case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li class='current'><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!--l. 1-->
+<h2 class="appendixHead"><span class="titlemark">Appendix C</span><br/> <a id="x18-144000C"></a>Method index and migration</h2>
+<!--l. 3--><p class="noindent">This appendix lists the methods of the book with their classes or functions in
+<span class="ec-lmtt-10x-x-109">mvtsa </span>and their origins, and explains how to move from the group’s earlier
+MATLAB implementations to the package. <span class="ec-lmri-10x-x-109">Group </span>marks methods developed at
+the University of Pannonia, <span class="ec-lmri-10x-x-109">new </span>methods introduced in this book; the others
+implement methods of the literature.
+<a id="x18-144001r1"></a></p> <!--l. 7--><div class="longtable"> <table class="longtable" id="TBL-33"><colgroup id="TBL-33-1g"><col id="TBL-33-1"/><col id="TBL-33-2"/><col id="TBL-33-3"/></colgroup>
+<tr id="TBL-33-1-"><td class="td01" colspan="3" id="TBL-33-1-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-33-2-"><td class="td01" id="TBL-33-2-1" style="text-align:left;">
+<!--l. 7--><p class="noindent"><span class="ec-lmr-10">Method</span> </p></td><td class="td11" id="TBL-33-2-2" style="text-align:left;">
+<!--l. 7--><p class="noindent"><span class="ec-lmr-10">API</span> </p></td><td class="td10" id="TBL-33-2-3" style="text-align:left;">
+<!--l. 7--><p class="noindent"><span class="ec-lmr-10">Origin</span> </p></td>
+</tr><tr id="TBL-33-3-"><td class="td01" colspan="3" id="TBL-33-3-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-33-4-"><td class="td01" id="TBL-33-4-1" style="text-align:left;"><!--l. 7--><p class="noindent"> </p></td>
+</tr><tr id="TBL-33-5-"><td class="td01" id="TBL-33-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-33-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-33-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-33-14-"><td class="td01" colspan="3" id="TBL-33-14-1" style="text-align:left;"><div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">Segmentation</span></div>
+</td></tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-15-"><td class="td01" id="TBL-33-15-1" style="text-align:left;">
+<!--l. 11--><p class="noindent"><span class="ec-lmr-10">PCA</span>
+<span class="ec-lmr-10">segmentation,</span>
+<!--l. 11--><math display="inline">T2</math>
+<span class="ec-lmr-10">and</span>
+<!--l. 11--><math display="inline">Q</math>
+<span class="ec-lmr-10">costs</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-15-2" style="text-align:left;">
+<!--l. 11--><p class="noindent"><span class="ec-lmtt-10">PCASegmenter</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">CostPCA</span> </p></td><td class="td10" id="TBL-33-15-3" style="text-align:left;">
+<!--l. 11--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144002"></a><a id="page.383"></a><a href="#X0-abonyi2003ida"><span class="ec-lmr-10">1</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144003"></a><a href="#X0-abonyi2005mgg"><span class="ec-lmr-10">2</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144004"></a><a href="#X0-banko2015phd"><span class="ec-lmr-10">8</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-16-"><td class="td01" id="TBL-33-16-1" style="text-align:left;">
+<!--l. 12--><p class="noindent"><span class="ec-lmr-10">Modified</span>
+<span class="ec-lmr-10">Gath–Geva</span>
+<span class="ec-lmr-10">fuzzy</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-16-2" style="text-align:left;">
+<!--l. 12--><p class="noindent"><span class="ec-lmtt-10">GGSegmenter</span> </p></td><td class="td10" id="TBL-33-16-3" style="text-align:left;">
+<!--l. 12--><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-abonyi2005mgg"><span class="ec-lmr-10">2</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-17-"><td class="td01" id="TBL-33-17-1" style="text-align:left;">
+<!--l. 13--><p class="noindent"><span class="ec-lmr-10">Kalman</span>
+<span class="ec-lmr-10">filtering</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-17-2" style="text-align:left;">
+<!--l. 13--><p class="noindent"><span class="ec-lmtt-10">kalman_smoother</span>
+<span class="ec-lmr-10">+</span>
+<span class="ec-lmr-10">any</span>
+<span class="ec-lmr-10">segmenter</span> </p></td><td class="td10" id="TBL-33-17-3" style="text-align:left;">
+<!--l. 13--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144005"></a><a href="#X0-feil2005kalman"><span class="ec-lmr-10">3</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-18-"><td class="td01" id="TBL-33-18-1" style="text-align:left;">
+<!--l. 14--><p class="noindent"><span class="ec-lmr-10">Dynamic-PCA</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-18-2" style="text-align:left;">
+<!--l. 14--><p class="noindent"><span class="ec-lmtt-10">DPCASegmenter</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">select_dpca_lag</span> </p></td><td class="td10" id="TBL-33-18-3" style="text-align:left;">
+<!--l. 14--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144006"></a><a href="#X0-banko2011dpca"><span class="ec-lmr-10">6</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144007"></a><a href="#X0-ku1995dpca"><span class="ec-lmr-10">46</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-19-"><td class="td01" id="TBL-33-19-1" style="text-align:left;">
+<!--l. 15--><p class="noindent"><span class="ec-lmr-10">Recursive-PCA</span>
+<span class="ec-lmr-10">on-line</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-19-2" style="text-align:left;">
+<!--l. 15--><p class="noindent"><span class="ec-lmtt-10">RecursivePCASegmenter</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">RecursivePCA</span> </p></td><td class="td10" id="TBL-33-19-3" style="text-align:left;">
+<!--l. 15--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144008"></a><a href="#X0-dobos2012ces"><span class="ec-lmr-10">13</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144009"></a><a href="#X0-li2000rpca"><span class="ec-lmr-10">81</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144010"></a><a href="#X0-fortescue1981"><span class="ec-lmr-10">82</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-20-"><td class="td01" id="TBL-33-20-1" style="text-align:left;">
+<!--l. 16--><p class="noindent"><span class="ec-lmr-10">Fisher-information</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-20-2" style="text-align:left;">
+<!--l. 16--><p class="noindent"><span class="ec-lmtt-10">FisherSegmenter</span> </p></td><td class="td10" id="TBL-33-20-3" style="text-align:left;">
+<!--l. 16--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144011"></a><a href="#X0-dobos2009ishr"><span class="ec-lmr-10">11</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144012"></a><a href="#X0-dobos2010acta"><span class="ec-lmr-10">12</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144013"></a><a href="#X0-dobos2013ces"><span class="ec-lmr-10">14</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144014"></a><a href="#X0-dobos2011escape"><span class="ec-lmr-10">88</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-21-"><td class="td01" id="TBL-33-21-1" style="text-align:left;">
+<!--l. 17--><p class="noindent"><span class="ec-lmr-10">Model-based</span>
+<span class="ec-lmr-10">energy</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-21-2" style="text-align:left;">
+<!--l. 17--><p class="noindent"><span class="ec-lmtt-10">CostRegression</span> </p></td><td class="td10" id="TBL-33-21-3" style="text-align:left;">
+<!--l. 17--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144015"></a><a href="#X0-abonyi2013energy"><span class="ec-lmr-10">16</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-22-"><td class="td01" id="TBL-33-22-1" style="text-align:left;">
+<!--l. 18--><p class="noindent"><span class="ec-lmr-10">Krzanowski</span>
+<span class="ec-lmr-10">neighbour</span>
+<span class="ec-lmr-10">merging</span> </p></td><td class="td11" id="TBL-33-22-2" style="text-align:left;">
+<!--l. 18--><p class="noindent"><span class="ec-lmtt-10">KrzanowskiSegmenter</span> </p></td><td class="td10" id="TBL-33-22-3" style="text-align:left;">
+<!--l. 18--><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-dobos2013ces"><span class="ec-lmr-10">14</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144016"></a><a href="#X0-krzanowski1979"><span class="ec-lmr-10">21</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-23-"><td class="td01" id="TBL-33-23-1" style="text-align:left;">
+<!--l. 19--><p class="noindent"><span class="ec-lmr-10">Costs</span>
+<span class="ec-lmr-10">L2,</span>
+<span class="ec-lmr-10">L1,</span>
+<span class="ec-lmr-10">Gaussian,</span>
+<span class="ec-lmr-10">linear,</span>
+<span class="ec-lmr-10">AR,</span>
+<span class="ec-lmr-10">kernel</span> </p></td><td class="td11" id="TBL-33-23-2" style="text-align:left;">
+<!--l. 19--><p class="noindent"><span class="ec-lmtt-10">get_cost</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">COSTS</span> </p></td><td class="td10" id="TBL-33-23-3" style="text-align:left;">
+<!--l. 19--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144017"></a><a href="#X0-truong2020review"><span class="ec-lmr-10">36</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144018"></a><a href="#X0-harchaoui2007kernel"><span class="ec-lmr-10">72</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144019"></a><a href="#X0-arlot2019kernel"><span class="ec-lmr-10">73</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-24-"><td class="td01" id="TBL-33-24-1" style="text-align:left;">
+<!--l. 20--><p class="noindent"><span class="ec-lmr-10">Bottom-up,</span>
+<span class="ec-lmr-10">top-down,</span>
+<span class="ec-lmr-10">sliding</span>
+<span class="ec-lmr-10">window,</span>
+<span class="ec-lmr-10">SWAB</span> </p></td><td class="td11" id="TBL-33-24-2" style="text-align:left;">
+<!--l. 20--><p class="noindent"><span class="ec-lmtt-10">BottomUp</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">TopDown</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">SlidingWindow</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">SWAB</span> </p></td><td class="td10" id="TBL-33-24-3" style="text-align:left;">
+<!--l. 20--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144020"></a><a href="#X0-scott1974"><span class="ec-lmr-10">76</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144021"></a><a href="#X0-keogh2001swab"><span class="ec-lmr-10">77</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144022"></a><a href="#X0-himberg2001"><span class="ec-lmr-10">78</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-25-"><td class="td01" id="TBL-33-25-1" style="text-align:left;">
+<!--l. 21--><p class="noindent"><span class="ec-lmr-10">Optimal</span>
+<span class="ec-lmr-10">partitioning,</span>
+<span class="ec-lmr-10">PELT,</span>
+<span class="ec-lmr-10">penalty</span>
+<span class="ec-lmr-10">path</span> </p></td><td class="td11" id="TBL-33-25-2" style="text-align:left;">
+<!--l. 21--><p class="noindent"><span class="ec-lmtt-10">OptimalPartition</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">PELT</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">penalty_path</span> </p></td><td class="td10" id="TBL-33-25-3" style="text-align:left;">
+<!--l. 21--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144023"></a><a href="#X0-killick2012pelt"><span class="ec-lmr-10">24</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144024"></a><a href="#X0-auger1989"><span class="ec-lmr-10">74</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144025"></a><a href="#X0-haynes2017crops"><span class="ec-lmr-10">75</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-26-"><td class="td01" id="TBL-33-26-1" style="text-align:left;">
+<!--l. 22--><p class="noindent"><span class="ec-lmr-10">Merge</span>
+<span class="ec-lmr-10">tree,</span>
+<span class="ec-lmr-10">segmentogram,</span>
+<span class="ec-lmr-10">persistence</span>
+<span class="ec-lmr-10">(new)</span> </p></td><td class="td11" id="TBL-33-26-2" style="text-align:left;">
+<!--l. 22--><p class="noindent"><span class="ec-lmtt-10">MergeTree</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">plot_segmentogram</span> </p></td><td class="td10" id="TBL-33-26-3" style="text-align:left;">
+<!--l. 22--><p class="noindent"><span class="ec-lmr-10">this</span>
+<span class="ec-lmr-10">book</span> </p></td>
+</tr><tr id="TBL-33-27-"><td class="td01" id="TBL-33-27-1" style="text-align:left;">
+<!--l. 23--><p class="noindent"><span class="ec-lmr-10">Relative</span>
+<span class="ec-lmr-10">reduction</span>
+<span class="ec-lmr-10">rate,</span>
+<span class="ec-lmr-10">permutation</span>
+<span class="ec-lmr-10">test</span> </p></td><td class="td11" id="TBL-33-27-2" style="text-align:left;">
+<!--l. 23--><p class="noindent"><span class="ec-lmtt-10">select_n_segments</span> </p></td><td class="td10" id="TBL-33-27-3" style="text-align:left;">
+<!--l. 23--><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-banko2015phd"><span class="ec-lmr-10">8</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144026"></a><a href="#X0-vasko2002"><span class="ec-lmr-10">79</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-28-"><td class="td01" id="TBL-33-28-1" style="text-align:left;">
+<!--l. 24--><p class="noindent"><span class="ec-lmr-10">Bayesian</span>
+<span class="ec-lmr-10">on-line</span>
+<span class="ec-lmr-10">change</span>
+<span class="ec-lmr-10">point</span>
+<span class="ec-lmr-10">detection</span> </p></td><td class="td11" id="TBL-33-28-2" style="text-align:left;">
+<!--l. 24--><p class="noindent"><span class="ec-lmtt-10">BOCPD</span> </p></td><td class="td10" id="TBL-33-28-3" style="text-align:left;">
+<!--l. 24--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144027"></a><a href="#X0-adams2007bocpd"><span class="ec-lmr-10">25</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-29-"><td class="td01" id="TBL-33-29-1" style="text-align:left;">
+<!--l. 25--><p class="noindent"><span class="ec-lmr-10">Sticky</span>
+<span class="ec-lmr-10">Gaussian</span>
+<span class="ec-lmr-10">HMM</span> </p></td><td class="td11" id="TBL-33-29-2" style="text-align:left;">
+<!--l. 25--><p class="noindent"><span class="ec-lmtt-10">GaussianHMMSegmenter</span> </p></td><td class="td10" id="TBL-33-29-3" style="text-align:left;">
+<!--l. 25--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144028"></a><a href="#X0-rabiner1989hmm"><span class="ec-lmr-10">91</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144029"></a><a href="#X0-fox2011sticky"><span class="ec-lmr-10">92</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-30-"><td class="td01" id="TBL-33-30-1" style="text-align:left;">
+<!--l. 26--><p class="noindent"><span class="ec-lmr-10">Sparse</span>
+<span class="ec-lmr-10">Gaussian</span>
+<span class="ec-lmr-10">states</span> </p></td><td class="td11" id="TBL-33-30-2" style="text-align:left;">
+<!--l. 26--><p class="noindent"><span class="ec-lmtt-10">SparseGaussianStateSegmenter</span> </p> </td><td class="td10" id="TBL-33-30-3" style="text-align:left;">
+<!--l. 26--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144030"></a><a href="#X0-hallac2017ticc"><span class="ec-lmr-10">95</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-31-"><td class="td01" id="TBL-33-31-1" style="text-align:left;">
+<!--l. 27--><p class="noindent"><span class="ec-lmr-10">Segment-then-cluster</span>
+<span class="ec-lmr-10">states</span>
+<span class="ec-lmr-10">(new)</span> </p></td><td class="td11" id="TBL-33-31-2" style="text-align:left;">
+<!--l. 27--><p class="noindent"><span class="ec-lmtt-10">StateSegmenter</span> </p></td><td class="td10" id="TBL-33-31-3" style="text-align:left;">
+<!--l. 27--><p class="noindent"><span class="ec-lmr-10">after</span>
+<span class="ec-lmr-10">[</span><a id="x18-144031"></a><a href="#X0-singhal2005clustering"><span class="ec-lmr-10">93</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-32-"><td class="td01" id="TBL-33-32-1" style="text-align:left;">
+<!--l. 28--><p class="noindent"><span class="ec-lmr-10">ClaSP,</span>
+<span class="ec-lmr-10">FLUSS</span>
+<span class="ec-lmr-10">(centred)</span> </p></td><td class="td11" id="TBL-33-32-2" style="text-align:left;">
+<!--l. 28--><p class="noindent"><span class="ec-lmtt-10">ClaSPSegmenter</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">FLUSSSegmenter</span> </p></td><td class="td10" id="TBL-33-32-3" style="text-align:left;">
+<!--l. 28--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144032"></a><a href="#X0-gharghabi2017fluss"><span class="ec-lmr-10">27</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144033"></a><a href="#X0-ermshaus2023clasp"><span class="ec-lmr-10">28</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-33-"><td class="td01" id="TBL-33-33-1" style="text-align:left;">
+<!--l. 29--><p class="noindent"><span class="ec-lmr-10">Predictive</span>
+<span class="ec-lmr-10">homogeneity</span>
+<span class="ec-lmr-10">(new)</span> </p></td><td class="td11" id="TBL-33-33-2" style="text-align:left;">
+<!--l. 29--><p class="noindent"><span class="ec-lmtt-10">PredictiveSegmenter</span> </p></td><td class="td10" id="TBL-33-33-3" style="text-align:left;">
+<!--l. 29--><p class="noindent"><span class="ec-lmr-10">after</span>
+<span class="ec-lmr-10">[</span><a id="x18-144034"></a><a href="#X0-lopezpaz2017c2st"><span class="ec-lmr-10">96</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-34-"><td class="td01" id="TBL-33-34-1" style="text-align:left;">
+<!--l. 30--><p class="noindent"><span class="ec-lmr-10">Consensus</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">(new)</span> </p></td><td class="td11" id="TBL-33-34-2" style="text-align:left;">
+<!--l. 30--><p class="noindent"><span class="ec-lmtt-10">ConsensusSegmenter</span> </p></td><td class="td10" id="TBL-33-34-3" style="text-align:left;">
+<!--l. 30--><p class="noindent"><span class="ec-lmr-10">this</span>
+<span class="ec-lmr-10">book</span> </p></td>
+</tr><tr id="TBL-33-35-"><td class="td01" id="TBL-33-35-1" style="text-align:left;">
+<!--l. 31--><p class="noindent"><span class="ec-lmr-10">CUSUM,</span>
+<span class="ec-lmr-10">buffered</span>
+<span class="ec-lmr-10">streaming</span> </p></td><td class="td11" id="TBL-33-35-2" style="text-align:left;">
+<!--l. 31--><p class="noindent"><span class="ec-lmtt-10">CUSUMDetector</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">StreamSegmenter</span> </p></td><td class="td10" id="TBL-33-35-3" style="text-align:left;">
+<!--l. 31--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144035"></a><a href="#X0-page1954cusum"><span class="ec-lmr-10">97</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr class="vspace" style="font-size:4.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-36-"><td class="td01" colspan="3" id="TBL-33-36-1" style="text-align:left;"><div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">Warping and similarity</span></div>
+</td></tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-37-"><td class="td01" id="TBL-33-37-1" style="text-align:left;">
+<!--l. 33--><p class="noindent"><span class="ec-lmr-10">Correlation-based</span>
+<span class="ec-lmr-10">DTW,</span>
+<span class="ec-lmr-10">SEGPCA</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-37-2" style="text-align:left;">
+<!--l. 33--><p class="noindent"><span class="ec-lmtt-10">CBDTW</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">segpca_distance</span> </p></td><td class="td10" id="TBL-33-37-3" style="text-align:left;">
+<!--l. 33--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144036"></a><a href="#X0-banko2007cbdtw"><span class="ec-lmr-10">4</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144037"></a><a href="#X0-banko2012cbdtw"><span class="ec-lmr-10">5</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-38-"><td class="td01" id="TBL-33-38-1" style="text-align:left;">
+<!--l. 34--><p class="noindent"><span class="ec-lmr-10">Dynamic-PCA</span>
+<span class="ec-lmr-10">CBDTW</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-38-2" style="text-align:left;">
+<!--l. 34--><p class="noindent"><span class="ec-lmtt-10">CBDTW(lags=...)</span> </p></td><td class="td10" id="TBL-33-38-3" style="text-align:left;">
+<!--l. 34--><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-banko2015phd"><span class="ec-lmr-10">8</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-39-"><td class="td01" id="TBL-33-39-1" style="text-align:left;">
+<!--l. 35--><p class="noindent"><span class="ec-lmr-10">MPLA,</span>
+<span class="ec-lmr-10">SPLA,</span>
+<span class="ec-lmr-10">MDPLA,</span>
+<span class="ec-lmr-10">tightness</span>
+<span class="ec-lmr-10">of</span>
+<span class="ec-lmr-10">warping</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-39-2" style="text-align:left;">
+<!--l. 35--><p class="noindent"><span class="ec-lmtt-10">PLADistance</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">tightness_of_warping</span> </p></td><td class="td10" id="TBL-33-39-3" style="text-align:left;">
+<!--l. 35--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144038"></a><a href="#X0-banko2015mdpla"><span class="ec-lmr-10">7</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-40-"><td class="td01" id="TBL-33-40-1" style="text-align:left;">
+<!--l. 36--><p class="noindent"><span class="ec-lmr-10">Episode</span>
+<span class="ec-lmr-10">alignment</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-40-2" style="text-align:left;">
+<!--l. 36--><p class="noindent"><span class="ec-lmtt-10">triangular_episodes</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">align_episodes</span> </p></td><td class="td10" id="TBL-33-40-3" style="text-align:left;">
+<!--l. 36--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144039"></a><a href="#X0-balasko2007med"><span class="ec-lmr-10">9</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144040"></a><a href="#X0-balasko2007aak"><span class="ec-lmr-10">10</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144041"></a><a href="#X0-cheung1990"><span class="ec-lmr-10">58</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-41-"><td class="td01" id="TBL-33-41-1" style="text-align:left;">
+<!--l. 37--><p class="noindent"><span class="ec-lmr-10">Riemannian</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">mixed</span>
+<span class="ec-lmr-10">segment</span>
+<span class="ec-lmr-10">distances,</span>
+<span class="ec-lmr-10">episode</span>
+<span class="ec-lmr-10">DTW</span>
+<span class="ec-lmr-10">(new)</span> </p></td><td class="td11" id="TBL-33-41-2" style="text-align:left;">
+<!--l. 37--><p class="noindent"><span class="ec-lmtt-10">LOCAL_DISTANCES</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">MixedSegmentDistance</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">episode_dtw</span> </p></td><td class="td10" id="TBL-33-41-3" style="text-align:left;">
+<!--l. 37--><p class="noindent"><span class="ec-lmr-10">this</span>
+<span class="ec-lmr-10">book,</span>
+<span class="ec-lmr-10">with</span>
+<span class="ec-lmr-10">[</span><a id="x18-144042"></a><a href="#X0-bhatia2019bw"><span class="ec-lmr-10">94</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144043"></a><a href="#X0-arsigny2007logeuclid"><span class="ec-lmr-10">122</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144044"></a><a href="#X0-pennec2006"><span class="ec-lmr-10">123</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-42-"><td class="td01" id="TBL-33-42-1" style="text-align:left;">
+<!--l. 38--><p class="noindent"><span class="ec-lmr-10">DTW,</span>
+<span class="ec-lmr-10">windows,</span>
+<span class="ec-lmr-10">step</span>
+<span class="ec-lmr-10">patterns,</span>
+<span class="ec-lmr-10">lower</span>
+<span class="ec-lmr-10">bounds</span> </p></td><td class="td11" id="TBL-33-42-2" style="text-align:left;">
+<!--l. 38--><p class="noindent"><span class="ec-lmtt-10">dtw</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">window_mask</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">lb_keogh</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">lb_kim</span> </p></td><td class="td10" id="TBL-33-42-3" style="text-align:left;">
+<!--l. 38--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144045"></a><a href="#X0-sakoe1978"><span class="ec-lmr-10">40</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144046"></a><a href="#X0-itakura1975"><span class="ec-lmr-10">41</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144047"></a><a href="#X0-kim2001lb"><span class="ec-lmr-10">102</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144048"></a><a href="#X0-keogh2005lb"><span class="ec-lmr-10">103</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-43-"><td class="td01" id="TBL-33-43-1" style="text-align:left;">
+<!--l. 39--><p class="noindent"><span class="ec-lmr-10">DDTW,</span>
+<span class="ec-lmr-10">WDTW,</span>
+<span class="ec-lmr-10">ADTW,</span>
+<span class="ec-lmr-10">shapeDTW,</span>
+<span class="ec-lmr-10">FastDTW</span> </p></td><td class="td11" id="TBL-33-43-2" style="text-align:left;">
+<!--l. 39--><p class="noindent"><span class="ec-lmtt-10">ddtw</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">wdtw</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">adtw</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">shape_dtw</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">fast_dtw</span> </p></td><td class="td10" id="TBL-33-43-3" style="text-align:left;">
+<!--l. 39--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144049"></a><a href="#X0-salvador2007fastdtw"><span class="ec-lmr-10">104</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144050"></a><a href="#X0-keogh2001ddtw"><span class="ec-lmr-10">105</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144051"></a><a href="#X0-jeong2011wdtw"><span class="ec-lmr-10">106</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144052"></a><a href="#X0-herrmann2023adtw"><span class="ec-lmr-10">107</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144053"></a><a href="#X0-zhao2018shapedtw"><span class="ec-lmr-10">108</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-44-"><td class="td01" id="TBL-33-44-1" style="text-align:left;">
+<!--l. 40--><p class="noindent"><span class="ec-lmr-10">Dependent</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">independent</span>
+<span class="ec-lmr-10">multivariate</span>
+<span class="ec-lmr-10">DTW</span> </p></td><td class="td11" id="TBL-33-44-2" style="text-align:left;">
+<!--l. 40--><p class="noindent"><span class="ec-lmtt-10">dtw</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">dtw_independent</span> </p></td><td class="td10" id="TBL-33-44-3" style="text-align:left;">
+<!--l. 40--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144054"></a><a href="#X0-shokoohi2017dtwd"><span class="ec-lmr-10">109</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144055"></a><a href="#X0-shifaz2023elastic"><span class="ec-lmr-10">110</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-45-"><td class="td01" id="TBL-33-45-1" style="text-align:left;">
+<!--l. 41--><p class="noindent"><span class="ec-lmr-10">LCSS,</span>
+<span class="ec-lmr-10">EDR,</span>
+<span class="ec-lmr-10">ERP,</span>
+<span class="ec-lmr-10">TWED,</span>
+<span class="ec-lmr-10">MSM</span> </p></td><td class="td11" id="TBL-33-45-2" style="text-align:left;">
+<!--l. 41--><p class="noindent"><span class="ec-lmtt-10">lcss</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">edr</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">erp</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">twed</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">msm</span> </p></td><td class="td10" id="TBL-33-45-3" style="text-align:left;">
+<!--l. 41--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144056"></a><a href="#X0-vlachos2002lcss"><span class="ec-lmr-10">111</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144057"></a><a href="#X0-chen2005edr"><span class="ec-lmr-10">112</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144058"></a><a href="#X0-chen2004erp"><span class="ec-lmr-10">113</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144059"></a><a href="#X0-marteau2009twed"><span class="ec-lmr-10">114</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144060"></a><a href="#X0-stefan2013msm"><span class="ec-lmr-10">115</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-46-"><td class="td01" id="TBL-33-46-1" style="text-align:left;">
+<!--l. 42--><p class="noindent"><span class="ec-lmr-10">Soft-DTW,</span>
+<span class="ec-lmr-10">divergence,</span>
+<span class="ec-lmr-10">GAK,</span>
+<span class="ec-lmr-10">SBD</span> </p></td><td class="td11" id="TBL-33-46-2" style="text-align:left;">
+<!--l. 42--><p class="noindent"><span class="ec-lmtt-10">soft_dtw</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">soft_dtw_divergence</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">gak</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">sbd</span> </p></td><td class="td10" id="TBL-33-46-3" style="text-align:left;">
+<!--l. 42--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144061"></a><a href="#X0-cuturi2017softdtw"><span class="ec-lmr-10">29</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144062"></a><a href="#X0-paparrizos2015kshape"><span class="ec-lmr-10">30</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144063"></a><a href="#X0-blondel2021divergence"><span class="ec-lmr-10">117</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144064"></a><a href="#X0-cuturi2011gak"><span class="ec-lmr-10">119</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-47-"><td class="td01" id="TBL-33-47-1" style="text-align:left;">
+<!--l. 43--><p class="noindent"><span class="ec-lmr-10">DBA,</span>
+<span class="ec-lmr-10">soft-DTW</span>
+<span class="ec-lmr-10">barycenter,</span>
+<span class="ec-lmr-10">elastic</span>
+<span class="ec-lmr-10">ensemble</span> </p></td><td class="td11" id="TBL-33-47-2" style="text-align:left;">
+<!--l. 43--><p class="noindent"><span class="ec-lmtt-10">dba</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">soft_dtw_barycenter</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">ElasticEnsemble</span> </p></td><td class="td10" id="TBL-33-47-3" style="text-align:left;">
+<!--l. 43--><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-cuturi2017softdtw"><span class="ec-lmr-10">29</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144065"></a><a href="#X0-petitjean2011dba"><span class="ec-lmr-10">33</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144066"></a><a href="#X0-lines2015ee"><span class="ec-lmr-10">120</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr class="vspace" style="font-size:4.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-48-"><td class="td01" colspan="3" id="TBL-33-48-1" style="text-align:left;"><div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">Clustering, representation, visualization</span></div>
+</td></tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-49-"><td class="td01" id="TBL-33-49-1" style="text-align:left;">
+<!--l. 45--><p class="noindent"><span class="ec-lmr-10">Fuzzy</span>
+<span class="ec-lmr-10">Sammon</span>
+<span class="ec-lmr-10">mapping</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-49-2" style="text-align:left;">
+<!--l. 45--><p class="noindent"><span class="ec-lmtt-10">fuzzy_sammon</span> </p></td><td class="td10" id="TBL-33-49-3" style="text-align:left;">
+<!--l. 45--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144067"></a><a href="#X0-feil2007fuzzsam"><span class="ec-lmr-10">18</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-50-"><td class="td01" id="TBL-33-50-1" style="text-align:left;">
+<!--l. 46--><p class="noindent"><span class="ec-lmr-10">Neighbourhood-preservation</span>
+<span class="ec-lmr-10">trajectory</span>
+<span class="ec-lmr-10">clustering</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-50-2" style="text-align:left;">
+<!--l. 46--><p class="noindent"><span class="ec-lmtt-10">TrajectoryClustering</span> </p></td><td class="td10" id="TBL-33-50-3" style="text-align:left;">
+<!--l. 46--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144068"></a><a href="#X0-tarcsay2025traj"><span class="ec-lmr-10">19</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-51-"><td class="td01" id="TBL-33-51-1" style="text-align:left;">
+<!--l. 47--><p class="noindent"><span class="ec-lmr-10">Six-sigma</span>
+<span class="ec-lmr-10">visibility</span>
+<span class="ec-lmr-10">graphs</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-51-2" style="text-align:left;">
+<!--l. 47--><p class="noindent"><span class="ec-lmtt-10">six_sigma_visibility_graph</span> </p> </td><td class="td10" id="TBL-33-51-3" style="text-align:left;">
+<!--l. 47--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144069"></a><a href="#X0-ferenczi2026sixsigma"><span class="ec-lmr-10">20</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-52-"><td class="td01" id="TBL-33-52-1" style="text-align:left;">
+<!--l. 48--><p class="noindent"><span class="ec-lmr-10">Decision-tree</span>
+<span class="ec-lmr-10">description</span>
+<span class="ec-lmr-10">of</span>
+<span class="ec-lmr-10">regimes</span>
+<span class="ec-lmr-10">(group)</span> </p></td><td class="td11" id="TBL-33-52-2" style="text-align:left;">
+<!--l. 48--><p class="noindent"><span class="ec-lmtt-10">explain_states</span> </p></td><td class="td10" id="TBL-33-52-3" style="text-align:left;">
+<!--l. 48--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144070"></a><a href="#X0-varga2007regimes"><span class="ec-lmr-10">17</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-53-"><td class="td01" id="TBL-33-53-1" style="text-align:left;">
+<!--l. 49--><p class="noindent"><span class="ec-lmr-10">k-Shape,</span>
+<span class="ec-lmr-10">DBA</span>
+<!--l. 49--><math display="inline">k</math><span class="ec-lmr-10">-means,</span>
+<!--l. 49--><math display="inline">k</math><span class="ec-lmr-10">-medoids,</span>
+<span class="ec-lmr-10">fuzzy</span>
+<!--l. 49--><math display="inline">c</math><span class="ec-lmr-10">-medoids</span> </p> </td><td class="td11" id="TBL-33-53-2" style="text-align:left;">
+<!--l. 49--><p class="noindent"><span class="ec-lmtt-10">KShape</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">TimeSeriesKMeans</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">KMedoids</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">FuzzyCMedoids</span> </p></td><td class="td10" id="TBL-33-53-3" style="text-align:left;">
+<!--l. 49--><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-paparrizos2015kshape"><span class="ec-lmr-10">30</span></a><span class="ec-lmr-10">,</span>
+<a href="#X0-petitjean2011dba"><span class="ec-lmr-10">33</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144071"></a><a href="#X0-kaufman1990"><span class="ec-lmr-10">130</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144072"></a><a href="#X0-krishnapuram2001fcmdd"><span class="ec-lmr-10">131</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-54-"><td class="td01" id="TBL-33-54-1" style="text-align:left;">
+<!--l. 50--><p class="noindent"><span class="ec-lmr-10">Spectral,</span>
+<span class="ec-lmr-10">density-based,</span>
+<span class="ec-lmr-10">consensus</span>
+<span class="ec-lmr-10">clustering</span> </p></td><td class="td11" id="TBL-33-54-2" style="text-align:left;">
+<!--l. 50--><p class="noindent"><span class="ec-lmtt-10">SpectralClustering</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">DensityClustering</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">ConsensusClustering</span> </p></td><td class="td10" id="TBL-33-54-3" style="text-align:left;">
+<!--l. 50--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144073"></a><a href="#X0-ng2002spectral"><span class="ec-lmr-10">133</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144074"></a><a href="#X0-ester1996dbscan"><span class="ec-lmr-10">134</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144075"></a><a href="#X0-campello2013hdbscan"><span class="ec-lmr-10">135</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144076"></a><a href="#X0-fred2005eac"><span class="ec-lmr-10">136</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-55-"><td class="td01" id="TBL-33-55-1" style="text-align:left;">
+<!--l. 51--><p class="noindent"><span class="ec-lmr-10">PAA,</span>
+<span class="ec-lmr-10">APCA,</span>
+<span class="ec-lmr-10">PLA,</span>
+<span class="ec-lmr-10">PIP,</span>
+<span class="ec-lmr-10">SAX,</span>
+<span class="ec-lmr-10">ABBA,</span>
+<span class="ec-lmr-10">SFA</span> </p></td><td class="td11" id="TBL-33-55-2" style="text-align:left;">
+<!--l. 51--><p class="noindent"><span class="ec-lmtt-10">paa</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">apca</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">pla</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">pip</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">sax</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">abba</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">sfa</span> </p></td><td class="td10" id="TBL-33-55-3" style="text-align:left;">
+<!--l. 51--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144077"></a><a href="#X0-keogh2001paa"><span class="ec-lmr-10">49</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144078"></a><a href="#X0-yi2000paa"><span class="ec-lmr-10">50</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144079"></a><a href="#X0-keogh2001apca"><span class="ec-lmr-10">51</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144080"></a><a href="#X0-chung2001pip"><span class="ec-lmr-10">52</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144081"></a><a href="#X0-lin2007sax"><span class="ec-lmr-10">55</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144082"></a><a href="#X0-elsworth2020abba"><span class="ec-lmr-10">56</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144083"></a><a href="#X0-schafer2012sfa"><span class="ec-lmr-10">57</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-56-"><td class="td01" id="TBL-33-56-1" style="text-align:left;">
+<!--l. 52--><p class="noindent"><span class="ec-lmr-10">Features,</span>
+<span class="ec-lmr-10">path</span>
+<span class="ec-lmr-10">signatures</span> </p></td><td class="td11" id="TBL-33-56-2" style="text-align:left;">
+<!--l. 52--><p class="noindent"><span class="ec-lmtt-10">extract_features</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">signature_features</span> </p></td><td class="td10" id="TBL-33-56-3" style="text-align:left;">
+<!--l. 52--><p class="noindent"><span class="ec-lmr-10">after</span>
+<span class="ec-lmr-10">[</span><a id="x18-144084"></a><a href="#X0-lubba2019catch22"><span class="ec-lmr-10">60</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144085"></a><a href="#X0-chen1958paths"><span class="ec-lmr-10">62</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144086"></a><a href="#X0-lyons2014rough"><span class="ec-lmr-10">63</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-57-"><td class="td01" id="TBL-33-57-1" style="text-align:left;">
+<!--l. 53--><p class="noindent"><span class="ec-lmr-10">Visibility,</span>
+<span class="ec-lmr-10">recurrence,</span>
+<span class="ec-lmr-10">ordinal</span>
+<span class="ec-lmr-10">networks;</span>
+<span class="ec-lmr-10">images</span> </p></td><td class="td11" id="TBL-33-57-2" style="text-align:left;">
+<!--l. 53--><p class="noindent"><span class="ec-lmtt-10">visibility_graph</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">recurrence_network</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">ordinal_partition_network</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">gramian_angular_field</span> </p></td><td class="td10" id="TBL-33-57-3" style="text-align:left;">
+<!--l. 53--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144087"></a><a href="#X0-lacasa2008vg"><span class="ec-lmr-10">64</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144088"></a><a href="#X0-luque2009hvg"><span class="ec-lmr-10">65</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144089"></a><a href="#X0-marwan2009rn"><span class="ec-lmr-10">66</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144090"></a><a href="#X0-small2013opn"><span class="ec-lmr-10">68</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144091"></a><a href="#X0-wang2015gaf"><span class="ec-lmr-10">70</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-58-"><td class="td01" id="TBL-33-58-1" style="text-align:left;">
+<!--l. 54--><p class="noindent"><span class="ec-lmr-10">Matrix</span>
+<span class="ec-lmr-10">profile,</span>
+<!--l. 54--><math display="inline">k</math><span class="ec-lmr-10">-NN</span>
+<span class="ec-lmr-10">profile</span> </p></td><td class="td11" id="TBL-33-58-2" style="text-align:left;">
+<!--l. 54--><p class="noindent"><span class="ec-lmtt-10">matrix_profile</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">knn_profile</span> </p></td><td class="td10" id="TBL-33-58-3" style="text-align:left;">
+<!--l. 54--><p class="noindent"><span class="ec-lmr-10">[</span><a id="x18-144092"></a><a href="#X0-yeh2016mp"><span class="ec-lmr-10">26</span></a><span class="ec-lmr-10">,</span>
+<a id="x18-144093"></a><a href="#X0-zhu2016stomp"><span class="ec-lmr-10">71</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-33-59-"><td class="td01" id="TBL-33-59-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-33-60-"><td class="td01" id="TBL-33-60-1" style="text-align:left;"> </td>
+</tr><tr id="TBL-33-61-"><td class="td01" id="TBL-33-61-1" style="text-align:left;"><!--l. 55--><p class="noindent"> </p></td>
+</tr><tr id="TBL-33-62-"><td class="td01" id="TBL-33-62-1" style="text-align:left;"><!--l. 55--><p class="noindent"> </p></td>
+</tr><tr id="TBL-33-63-"><td class="td01" id="TBL-33-63-1" style="text-align:left;"><!--l. 55--><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-33-11-"><td class="td01" colspan="3" id="TBL-33-11-1" style="text-align:left;"><span class="cmidrule"><!-- enable post-processing of cmidrule--></span>
+</td></tr><tr id="TBL-33-12-"><td class="td01" id="TBL-33-12-1" style="text-align:left;"><!--l. 9--><p class="noindent"> </p></td>
+</tr><tr id="TBL-33-13-"><td class="td01" id="TBL-33-13-1" style="text-align:left;"><!--l. 9--><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<h3 class="likesectionHead"> <a id="x18-145000"></a>Migration from the MATLAB toolboxes</h3>
+<a id="Q1-18-261"></a>
+<!--l. 60--><p class="noindent">Two MATLAB implementations of the group’s methods are available on the
+MathWorks File Exchange: <span class="ec-lmri-10x-x-109">Correlation based dynamic time warping of</span>
+<span class="ec-lmri-10x-x-109">multivariate time series </span>(CBDTW) and <span class="ec-lmri-10x-x-109">Fuzzy clustering based time-series</span>
+<span class="ec-lmri-10x-x-109">segmentation </span>(the modified Gath–Geva algorithm). Table <a href="#x18-145001r2">C.2</a> maps their main
+steps to the package. Three differences matter in practice. First, <span class="ec-lmtt-10x-x-109">mvtsa</span>
+standardizes explicitly and records the statistics in the fitted object, so
+that queries are segmented “according to the database”. Second, change
+points are the first samples of new segments (0-based), and the boundaries
+<!--l. 60--><math display="inline">0</math> and
+<!--l. 60--><math display="inline">T</math> are
+not listed. Third, the number of principal components can be a fraction of
+explained variance, resolved once on the whole series and then kept fixed for
+every segment, which keeps segment models comparable.
+</p>
+<div class="table">
+<!--l. 62--><p class="indent"> </p><figure class="float">
+<a id="x18-145001r2"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table</span><span class="ec-lmbx-10"> C.2</span><span class="ec-lmbx-10">. </span></span><span class="content"><span class="ec-lmr-10">From the MATLAB toolboxes to </span><span class="ec-lmtt-10">mvtsa</span><span class="ec-lmr-10">.</span> </span></figcaption><!--tex4ht:label?: x18-145001r2 -->
+<table class="tabular" id="TBL-36"><colgroup id="TBL-36-1g"><col id="TBL-36-1"/><col id="TBL-36-2"/></colgroup><tr id="TBL-36-1-"><td class="td01" id="TBL-36-1-1" style="text-align:left;"><!--l. 73--><p class="noindent"><span class="ec-lmr-10">MATLAB</span>
+<span class="ec-lmr-10">step</span> </p></td><td class="td10" id="TBL-36-1-2" style="text-align:left;"> <!--l. 73--><p class="noindent"><span class="ec-lmtt-10">mvtsa</span> </p></td>
+</tr><tr id="TBL-36-2-"><td class="td01" id="TBL-36-2-1" style="text-align:left;"><!--l. 73--><p class="noindent"><span class="ec-lmr-10">bottom-up</span>
+<span class="ec-lmr-10">PCA</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">of</span>
+<span class="ec-lmr-10">a</span>
+<span class="ec-lmr-10">series</span>
+<span class="ec-lmr-10">(</span><!--l. 73--><math display="inline">T2</math>
+<span class="ec-lmr-10">or</span>
+<!--l. 73--><math display="inline">Q</math>
+<span class="ec-lmr-10">cost)</span> </p></td><td class="td10" id="TBL-36-2-2" style="text-align:left;"> <!--l. 73--><p class="noindent"><span class="ec-lmtt-10">PCASegmenter(n_segments,</span>
+<span class="ec-lmtt-10">n_components,</span>
+<span class="ec-lmtt-10">statistic="Q")</span>
+<span class="ec-lmr-10">or</span>
+<span class="ec-lmtt-10">BottomUp("pca",</span>
+<span class="ec-lmtt-10">...)</span> </p></td>
+</tr><tr id="TBL-36-3-"><td class="td01" id="TBL-36-3-1" style="text-align:left;"><!--l. 73--><p class="noindent"><span class="ec-lmr-10">segment</span>
+<span class="ec-lmr-10">PCA</span>
+<span class="ec-lmr-10">models</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">the</span>
+<!--l. 73--><math display="inline">1 −s<mstyle mathvariant="normal">PCA</mstyle></math>
+<span class="ec-lmr-10">cost</span>
+<span class="ec-lmr-10">matrix</span> </p></td><td class="td10" id="TBL-36-3-2" style="text-align:left;"> <!--l. 73--><p class="noindent"><span class="ec-lmtt-10">segment_models</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">segment_local_cost</span> </p></td>
+</tr><tr id="TBL-36-4-"><td class="td01" id="TBL-36-4-1" style="text-align:left;"><!--l. 73--><p class="noindent"><span class="ec-lmr-10">DTW</span>
+<span class="ec-lmr-10">of</span>
+<span class="ec-lmr-10">the</span>
+<span class="ec-lmr-10">segment</span>
+<span class="ec-lmr-10">sequences</span>
+<span class="ec-lmr-10">(CBDTW)</span> </p></td><td class="td10" id="TBL-36-4-2" style="text-align:left;"> <!--l. 73--><p class="noindent"><span class="ec-lmtt-10">CBDTW(...)</span>
+<span class="ec-lmtt-10">.fit(collection)</span>
+<span class="ec-lmtt-10">.pairwise()</span> </p></td>
+</tr><tr id="TBL-36-5-"><td class="td01" id="TBL-36-5-1" style="text-align:left;"><!--l. 73--><p class="noindent"><span class="ec-lmr-10">SEGPCA</span>
+<span class="ec-lmr-10">baseline</span> </p></td><td class="td10" id="TBL-36-5-2" style="text-align:left;"> <!--l. 73--><p class="noindent"><span class="ec-lmtt-10">CBDTW(...,</span>
+<span class="ec-lmtt-10">warping=False)</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">segpca_distance</span> </p></td>
+</tr><tr id="TBL-36-6-"><td class="td01" id="TBL-36-6-1" style="text-align:left;"><!--l. 73--><p class="noindent"><span class="ec-lmr-10">precision–recall</span>
+<span class="ec-lmr-10">evaluation</span>
+<span class="ec-lmr-10">of</span>
+<span class="ec-lmr-10">retrieval</span> </p></td><td class="td10" id="TBL-36-6-2" style="text-align:left;"> <!--l. 73--><p class="noindent"><span class="ec-lmtt-10">precision_recall_curve_knn</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">plot_precision_recall</span> </p></td>
+</tr><tr id="TBL-36-7-"><td class="td01" id="TBL-36-7-1" style="text-align:left;"><!--l. 73--><p class="noindent"><span class="ec-lmr-10">modified</span>
+<span class="ec-lmr-10">Gath–Geva</span>
+<span class="ec-lmr-10">fuzzy</span>
+<span class="ec-lmr-10">segmentation</span>
+<span class="ec-lmr-10">with</span>
+<span class="ec-lmr-10">compatible</span>
+<span class="ec-lmr-10">merging</span> </p></td><td class="td10" id="TBL-36-7-2" style="text-align:left;"> <!--l. 73--><p class="noindent"><span class="ec-lmtt-10">GGSegmenter(n_segments,</span>
+<span class="ec-lmtt-10">n_components,</span>
+<span class="ec-lmtt-10">merge=True)</span> </p></td>
+</tr><tr id="TBL-36-8-"><td class="td01" id="TBL-36-8-1" style="text-align:left;"><!--l. 73--><p class="noindent"><span class="ec-lmr-10">fuzzy</span>
+<span class="ec-lmr-10">memberships</span>
+<span class="ec-lmr-10">and</span>
+<span class="ec-lmr-10">segment</span>
+<span class="ec-lmr-10">models</span> </p></td><td class="td10" id="TBL-36-8-2" style="text-align:left;"> <!--l. 73--><p class="noindent"><span class="ec-lmtt-10">memberships_</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">models_</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">centers_t_</span><span class="ec-lmr-10">,</span>
+<span class="ec-lmtt-10">sigmas_t_</span> </p></td>
+</tr><tr id="TBL-36-9-"><td class="td01" id="TBL-36-9-1" style="text-align:left;"><!--l. 73--><p class="noindent"> </p></td></tr></table>
+</figure>
+</div>
+<!--l. 43-->
+<!--l. 43--><p class="indent"> <a id="tailmain_webap3.html"></a> </p>
+<nav class='pager'><a class='prev' href='b-the-example-gallery.html'><small>Previous</small>The example gallery</a><a class='next' href='bibliography.html'><small>Next</small>Bibliography</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x18-145000'>Migration from the MATLAB toolboxes</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../mvtsa-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">mvtsa</a> (MIT) · <code>pip install mvtsa</code></footer>
+</body>
+</html>

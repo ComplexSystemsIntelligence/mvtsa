@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.criterion\_series
+====================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: criterion_series
+
+.. include:: mvtsa.segmentation.criterion_series.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

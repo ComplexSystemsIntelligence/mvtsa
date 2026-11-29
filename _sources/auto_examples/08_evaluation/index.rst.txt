@@ -1,0 +1,102 @@
+
+
+.. _sphx_glr_auto_examples_08_evaluation:
+
+Evaluation, validation and benchmarking
+---------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="No single number describes how good a segmentation is. The F1 score of the change points within a margin counts detections; the covering (Arbelaez et al., 2011) measures how well the segments overlap; the Hausdorff distance gives the worst boundary error; the annotation error compares the numbers of change points. The example shows how the metrics react to typical mistakes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_evaluation/images/thumb/sphx_glr_plot_01_metrics_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_evaluation/plot_01_metrics`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measuring segmentation quality</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Without ground truth, a segmentation can still be validated: change points that persist when the data are perturbed -- noise added, a random block segmented -- are trustworthy; those that come and go are not. The boundary frequency over the perturbed runs measures the support of every change point.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_evaluation/images/thumb/sphx_glr_plot_02_stability_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_evaluation/plot_02_stability`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Is the segmentation stable?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A fair comparison runs every method on many data sets and tests whether the differences are significant. The Friedman test checks whether the average ranks differ at all; the Nemenyi critical difference (Demšar, 2006) tells which pairs differ. Here ten synthetic series with changes of the mean, the variance and the correlation are segmented by eight methods.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_evaluation/images/thumb/sphx_glr_plot_03_benchmark_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_evaluation/plot_03_benchmark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Benchmarking segmenters with statistical tests</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Parameters can be tuned against labelled series by grid search on a segmentation metric, or without labels by maximizing stability. The sensitivity analysis of a single parameter shows how robust the method is.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_evaluation/images/thumb/sphx_glr_plot_04_tuning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_evaluation/plot_04_tuning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tuning segmenter parameters</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/08_evaluation/plot_01_metrics
+   /auto_examples/08_evaluation/plot_02_stability
+   /auto_examples/08_evaluation/plot_03_benchmark
+   /auto_examples/08_evaluation/plot_04_tuning
+

@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.annotation\_error
+==================================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: annotation_error
+
+.. include:: mvtsa.evaluation.annotation_error.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

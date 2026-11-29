@@ -1,0 +1,12 @@
+﻿mvtsa.io.matrix\_profile\_stumpy
+================================
+
+.. currentmodule:: mvtsa.io
+
+.. autofunction:: matrix_profile_stumpy
+
+.. include:: mvtsa.io.matrix_profile_stumpy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

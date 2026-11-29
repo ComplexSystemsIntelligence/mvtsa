@@ -1,0 +1,12 @@
+﻿mvtsa.distances.pca\_distance
+=============================
+
+.. currentmodule:: mvtsa.distances
+
+.. autofunction:: pca_distance
+
+.. include:: mvtsa.distances.pca_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

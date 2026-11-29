@@ -1,0 +1,12 @@
+﻿mvtsa.representation.eros\_similarity
+=====================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: eros_similarity
+
+.. include:: mvtsa.representation.eros_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

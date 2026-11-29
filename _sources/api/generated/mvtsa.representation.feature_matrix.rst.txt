@@ -1,0 +1,12 @@
+﻿mvtsa.representation.feature\_matrix
+====================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: feature_matrix
+
+.. include:: mvtsa.representation.feature_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

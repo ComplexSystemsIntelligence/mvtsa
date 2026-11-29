@@ -1,0 +1,12 @@
+﻿mvtsa.clustering.neighborhood\_preservation
+===========================================
+
+.. currentmodule:: mvtsa.clustering
+
+.. autofunction:: neighborhood_preservation
+
+.. include:: mvtsa.clustering.neighborhood_preservation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

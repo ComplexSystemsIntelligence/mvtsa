@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.select\_n\_segments
+======================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: select_n_segments
+
+.. include:: mvtsa.segmentation.select_n_segments.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

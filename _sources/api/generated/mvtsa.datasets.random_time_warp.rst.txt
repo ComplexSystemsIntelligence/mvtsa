@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.random\_time\_warp
+=================================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: random_time_warp
+
+.. include:: mvtsa.datasets.random_time_warp.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

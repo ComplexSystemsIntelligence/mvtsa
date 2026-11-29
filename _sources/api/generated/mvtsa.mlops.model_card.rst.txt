@@ -1,0 +1,12 @@
+﻿mvtsa.mlops.model\_card
+=======================
+
+.. currentmodule:: mvtsa.mlops
+
+.. autofunction:: model_card
+
+.. include:: mvtsa.mlops.model_card.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

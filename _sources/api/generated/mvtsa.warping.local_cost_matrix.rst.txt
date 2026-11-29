@@ -1,0 +1,12 @@
+﻿mvtsa.warping.local\_cost\_matrix
+=================================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: local_cost_matrix
+
+.. include:: mvtsa.warping.local_cost_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

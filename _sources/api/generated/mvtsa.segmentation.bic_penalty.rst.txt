@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.bic\_penalty
+===============================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: bic_penalty
+
+.. include:: mvtsa.segmentation.bic_penalty.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

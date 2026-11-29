@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.make\_dynamic\_sequences
+=======================================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: make_dynamic_sequences
+
+.. include:: mvtsa.datasets.make_dynamic_sequences.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

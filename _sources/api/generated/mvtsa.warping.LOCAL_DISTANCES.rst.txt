@@ -1,0 +1,6 @@
+﻿mvtsa.warping.LOCAL\_DISTANCES
+==============================
+
+.. currentmodule:: mvtsa.warping
+
+.. autodata:: LOCAL_DISTANCES

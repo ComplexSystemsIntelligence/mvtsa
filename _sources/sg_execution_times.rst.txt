@@ -1,0 +1,178 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**02:13.862** total execution time for 48 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_06_mixed_segments.py` (``_gallery_src/06_correlation_warping/plot_06_mixed_segments.py``)
+     - 00:50.489
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_05_pla_mdpla.py` (``_gallery_src/06_correlation_warping/plot_05_pla_mdpla.py``)
+     - 00:20.004
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_04_japanese_vowels.py` (``_gallery_src/06_correlation_warping/plot_04_japanese_vowels.py``)
+     - 00:11.088
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_clustering_plot_03_basic_motions.py` (``_gallery_src/07_clustering/plot_03_basic_motions.py``)
+     - 00:07.855
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_modern_segmentation_plot_04_predictive.py` (``_gallery_src/04_modern_segmentation/plot_04_predictive.py``)
+     - 00:07.668
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_01_cbdtw_signatures.py` (``_gallery_src/06_correlation_warping/plot_01_cbdtw_signatures.py``)
+     - 00:06.238
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_02_correlation_sequences.py` (``_gallery_src/06_correlation_warping/plot_02_correlation_sequences.py``)
+     - 00:06.080
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_warping_plot_02_dtw_variants.py` (``_gallery_src/05_warping/plot_02_dtw_variants.py``)
+     - 00:04.666
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_evaluation_plot_03_benchmark.py` (``_gallery_src/08_evaluation/plot_03_benchmark.py``)
+     - 00:02.148
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_evaluation_plot_04_tuning.py` (``_gallery_src/08_evaluation/plot_04_tuning.py``)
+     - 00:01.565
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_03_dynamic_cbdtw.py` (``_gallery_src/06_correlation_warping/plot_03_dynamic_cbdtw.py``)
+     - 00:01.565
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_modern_segmentation_plot_02_states.py` (``_gallery_src/04_modern_segmentation/plot_02_states.py``)
+     - 00:01.506
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_clustering_plot_01_partitional.py` (``_gallery_src/07_clustering/plot_01_partitional.py``)
+     - 00:01.320
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_warping_plot_03_soft_dtw.py` (``_gallery_src/05_warping/plot_03_soft_dtw.py``)
+     - 00:00.990
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_warping_plot_01_dtw_basics.py` (``_gallery_src/05_warping/plot_01_dtw_basics.py``)
+     - 00:00.940
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_modern_segmentation_plot_01_bocpd.py` (``_gallery_src/04_modern_segmentation/plot_01_bocpd.py``)
+     - 00:00.819
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_01_first_steps.py` (``_gallery_src/01_basics/plot_01_first_steps.py``)
+     - 00:00.727
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_visualization_plot_04_warping_maps.py` (``_gallery_src/09_visualization/plot_04_warping_maps.py``)
+     - 00:00.624
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_cost_segmentation_plot_01_costs_and_search.py` (``_gallery_src/02_cost_segmentation/plot_01_costs_and_search.py``)
+     - 00:00.580
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_latent_segmentation_plot_04_fuzzy_segmentation.py` (``_gallery_src/03_latent_segmentation/plot_04_fuzzy_segmentation.py``)
+     - 00:00.575
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_11_applications_plot_01_polymer_grades.py` (``_gallery_src/11_applications/plot_01_polymer_grades.py``)
+     - 00:00.540
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_cost_segmentation_plot_03_number_of_segments.py` (``_gallery_src/02_cost_segmentation/plot_03_number_of_segments.py``)
+     - 00:00.479
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_evaluation_plot_02_stability.py` (``_gallery_src/08_evaluation/plot_02_stability.py``)
+     - 00:00.453
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_modern_segmentation_plot_03_clasp_fluss.py` (``_gallery_src/04_modern_segmentation/plot_03_clasp_fluss.py``)
+     - 00:00.420
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_warping_plot_04_diagnostics_learning.py` (``_gallery_src/05_warping/plot_04_diagnostics_learning.py``)
+     - 00:00.378
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_visualization_plot_03_recurrence_images.py` (``_gallery_src/09_visualization/plot_03_recurrence_images.py``)
+     - 00:00.377
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_clustering_plot_02_hierarchical_maps.py` (``_gallery_src/07_clustering/plot_02_hierarchical_maps.py``)
+     - 00:00.366
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_latent_segmentation_plot_03_recursive_pca.py` (``_gallery_src/03_latent_segmentation/plot_03_recursive_pca.py``)
+     - 00:00.329
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_modern_segmentation_plot_05_consensus.py` (``_gallery_src/04_modern_segmentation/plot_05_consensus.py``)
+     - 00:00.310
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_latent_segmentation_plot_05_fisher_mma.py` (``_gallery_src/03_latent_segmentation/plot_05_fisher_mma.py``)
+     - 00:00.273
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_modern_segmentation_plot_06_streaming.py` (``_gallery_src/04_modern_segmentation/plot_06_streaming.py``)
+     - 00:00.232
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_mlops_plot_03_tracking_cards.py` (``_gallery_src/10_mlops/plot_03_tracking_cards.py``)
+     - 00:00.218
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_cost_segmentation_plot_02_segmentogram.py` (``_gallery_src/02_cost_segmentation/plot_02_segmentogram.py``)
+     - 00:00.203
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_correlation_warping_plot_07_episodes.py` (``_gallery_src/06_correlation_warping/plot_07_episodes.py``)
+     - 00:00.175
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_03_pca_models.py` (``_gallery_src/01_basics/plot_03_pca_models.py``)
+     - 00:00.171
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_02_representations.py` (``_gallery_src/01_basics/plot_02_representations.py``)
+     - 00:00.164
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_visualization_plot_01_dashboard.py` (``_gallery_src/09_visualization/plot_01_dashboard.py``)
+     - 00:00.152
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_11_applications_plot_03_regime_explanation.py` (``_gallery_src/11_applications/plot_03_regime_explanation.py``)
+     - 00:00.150
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_clustering_plot_04_segment_clustering.py` (``_gallery_src/07_clustering/plot_04_segment_clustering.py``)
+     - 00:00.150
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_visualization_plot_02_visibility_graphs.py` (``_gallery_src/09_visualization/plot_02_visibility_graphs.py``)
+     - 00:00.145
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_latent_segmentation_plot_02_dynamic_pca.py` (``_gallery_src/03_latent_segmentation/plot_02_dynamic_pca.py``)
+     - 00:00.139
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_latent_segmentation_plot_01_pca_t2_q.py` (``_gallery_src/03_latent_segmentation/plot_01_pca_t2_q.py``)
+     - 00:00.135
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_evaluation_plot_01_metrics.py` (``_gallery_src/08_evaluation/plot_01_metrics.py``)
+     - 00:00.110
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_11_applications_plot_02_ph_process.py` (``_gallery_src/11_applications/plot_02_ph_process.py``)
+     - 00:00.095
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_mlops_plot_01_pipeline_registry.py` (``_gallery_src/10_mlops/plot_01_pipeline_registry.py``)
+     - 00:00.071
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_clustering_plot_05_trajectories.py` (``_gallery_src/07_clustering/plot_05_trajectories.py``)
+     - 00:00.066
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_mlops_plot_02_drift_monitoring.py` (``_gallery_src/10_mlops/plot_02_drift_monitoring.py``)
+     - 00:00.066
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_latent_segmentation_plot_06_energy_regression.py` (``_gallery_src/03_latent_segmentation/plot_06_energy_regression.py``)
+     - 00:00.048
+     - 0.0

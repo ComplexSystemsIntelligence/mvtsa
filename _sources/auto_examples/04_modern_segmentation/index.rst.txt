@@ -1,0 +1,138 @@
+
+
+.. _sphx_glr_auto_examples_04_modern_segmentation:
+
+Probabilistic, profile-based and state-based segmentation
+---------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Adams and MacKay (2007) maintain the posterior distribution of the run length -- the time since the last change -- and update it with every new sample using the predictive distribution of a conjugate model. Here a Normal--inverse-Wishart model detects changes of the mean and the covariance of a three-variable series.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_modern_segmentation/images/thumb/sphx_glr_plot_01_bocpd_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_modern_segmentation/plot_01_bocpd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bayesian on-line change point detection</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Segments of a process often return to a few recurring states. Three ways to find them: a sticky Gaussian hidden Markov model, segmentation followed by clustering of the segments (with the 2-Wasserstein distance of their Gaussian descriptions), and a TICC-style model that assigns windows to sparse Gaussian graphical models with a switching penalty (Hallac et al., 2017).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_modern_segmentation/images/thumb/sphx_glr_plot_02_states_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_modern_segmentation/plot_02_states`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Recurring operating states</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When the segments differ in the shape of repeating patterns rather than in their statistics, subsequence methods work best. FLUSS (Gharghabi et al., 2017) counts the nearest-neighbour arcs of the matrix profile that cross every position: few crossings mean a boundary. ClaSP (Ermshaus et al., 2023) scores every split by how well a k-nearest-neighbour classifier can tell the subsequences of the two sides apart.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_modern_segmentation/images/thumb/sphx_glr_plot_03_clasp_fluss_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_modern_segmentation/plot_03_clasp_fluss`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Shape changes: ClaSP and FLUSS</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two neighbouring segments belong together if no model can tell their samples apart. PredictiveSegmenter turns this idea -- the classifier two-sample test (Lopez-Paz and Oquab, 2017) -- into a bottom-up merging criterion: the cross-validated accuracy of a classifier that predicts the side of every sample, rescaled so that chance level is zero. With kind=&quot;regression&quot; the criterion is the loss of predicting the variables of one segment with a model trained on the other. Any scikit-learn estimator can be plugged in.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_modern_segmentation/images/thumb/sphx_glr_plot_04_predictive_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_modern_segmentation/plot_04_predictive`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Predictive homogeneity with any scikit-learn model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Different segmenters make different mistakes. The boundary agreement -- the kernel-smoothed fraction of members that place a change point near every sample -- shows where they agree, and its peaks above one half form a consensus segmentation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_modern_segmentation/images/thumb/sphx_glr_plot_05_consensus_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_modern_segmentation/plot_05_consensus`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Consensus of segmentations</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three ways to segment data that arrive sample by sample: a multivariate CUSUM chart, recursive PCA (see the latent-variable examples) and a batch segmenter applied to a sliding buffer, which reports a change point once it is far enough from the end of the buffer to be stable.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_modern_segmentation/images/thumb/sphx_glr_plot_06_streaming_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_modern_segmentation/plot_06_streaming`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Segmentation of a data stream</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/04_modern_segmentation/plot_01_bocpd
+   /auto_examples/04_modern_segmentation/plot_02_states
+   /auto_examples/04_modern_segmentation/plot_03_clasp_fluss
+   /auto_examples/04_modern_segmentation/plot_04_predictive
+   /auto_examples/04_modern_segmentation/plot_05_consensus
+   /auto_examples/04_modern_segmentation/plot_06_streaming
+

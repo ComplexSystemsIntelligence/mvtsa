@@ -1,0 +1,12 @@
+﻿mvtsa.representation.knn\_profile
+=================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: knn_profile
+
+.. include:: mvtsa.representation.knn_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

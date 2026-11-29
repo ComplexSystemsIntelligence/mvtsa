@@ -1,0 +1,12 @@
+﻿mvtsa.mlops.to\_config
+======================
+
+.. currentmodule:: mvtsa.mlops
+
+.. autofunction:: to_config
+
+.. include:: mvtsa.mlops.to_config.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

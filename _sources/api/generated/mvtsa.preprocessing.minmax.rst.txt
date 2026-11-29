@@ -1,0 +1,12 @@
+﻿mvtsa.preprocessing.minmax
+==========================
+
+.. currentmodule:: mvtsa.preprocessing
+
+.. autofunction:: minmax
+
+.. include:: mvtsa.preprocessing.minmax.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

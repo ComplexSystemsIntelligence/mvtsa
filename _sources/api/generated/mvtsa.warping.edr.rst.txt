@@ -1,0 +1,12 @@
+﻿mvtsa.warping.edr
+=================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: edr
+
+.. include:: mvtsa.warping.edr.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

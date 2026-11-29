@@ -1,0 +1,12 @@
+﻿mvtsa.representation.episode\_string
+====================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: episode_string
+
+.. include:: mvtsa.representation.episode_string.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

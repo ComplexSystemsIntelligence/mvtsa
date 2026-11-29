@@ -1,0 +1,12 @@
+﻿mvtsa.representation.visibility\_graph
+======================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: visibility_graph
+
+.. include:: mvtsa.representation.visibility_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.wilcoxon\_holm
+===============================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: wilcoxon_holm
+
+.. include:: mvtsa.evaluation.wilcoxon_holm.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

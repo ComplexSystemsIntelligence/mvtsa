@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.make\_dynamic\_switching
+=======================================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: make_dynamic_switching
+
+.. include:: mvtsa.datasets.make_dynamic_switching.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

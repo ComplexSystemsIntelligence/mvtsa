@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.clustering\_stability
+======================================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: clustering_stability
+
+.. include:: mvtsa.evaluation.clustering_stability.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

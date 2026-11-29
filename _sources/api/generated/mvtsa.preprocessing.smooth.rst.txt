@@ -1,0 +1,12 @@
+﻿mvtsa.preprocessing.smooth
+==========================
+
+.. currentmodule:: mvtsa.preprocessing
+
+.. autofunction:: smooth
+
+.. include:: mvtsa.preprocessing.smooth.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

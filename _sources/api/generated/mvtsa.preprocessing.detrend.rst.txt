@@ -1,0 +1,12 @@
+﻿mvtsa.preprocessing.detrend
+===========================
+
+.. currentmodule:: mvtsa.preprocessing
+
+.. autofunction:: detrend
+
+.. include:: mvtsa.preprocessing.detrend.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

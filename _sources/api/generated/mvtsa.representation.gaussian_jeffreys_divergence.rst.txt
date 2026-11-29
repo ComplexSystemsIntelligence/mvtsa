@@ -1,0 +1,12 @@
+﻿mvtsa.representation.gaussian\_jeffreys\_divergence
+===================================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: gaussian_jeffreys_divergence
+
+.. include:: mvtsa.representation.gaussian_jeffreys_divergence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

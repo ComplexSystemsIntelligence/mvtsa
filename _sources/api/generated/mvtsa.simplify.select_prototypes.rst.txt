@@ -1,0 +1,12 @@
+﻿mvtsa.simplify.select\_prototypes
+=================================
+
+.. currentmodule:: mvtsa.simplify
+
+.. autofunction:: select_prototypes
+
+.. include:: mvtsa.simplify.select_prototypes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

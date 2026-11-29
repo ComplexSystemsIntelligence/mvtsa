@@ -1,0 +1,12 @@
+﻿mvtsa.representation.six\_sigma\_visibility\_graph
+==================================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: six_sigma_visibility_graph
+
+.. include:: mvtsa.representation.six_sigma_visibility_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

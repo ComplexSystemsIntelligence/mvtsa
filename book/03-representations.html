@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3 Representations · Segmentation, Warping and Clustering of Multivariate Time Series in Python</title>
+<meta name="description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/mvtsa/book/03-representations.html" />
+<meta property="og:title" content="3 Representations · Segmentation, Warping and Clustering of Multivariate Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/mvtsa/book/03-representations.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/mvtsa/book/cover.png" />
+<meta property="og:description" content="Open-access book on the segmentation, warping and clustering of multivariate time series with the mvtsa Python toolbox: cost-based, latent-variable, probabilistic and state segmentation, dynamic time warping and correlation-based warping, time-series clustering, evaluation, visualization and model operations, with runnable examples on process data and benchmark collections." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Segmentation, Warping and Clustering of Multivariate Time Series in Python</b><small>The mvtsa toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../mvtsa-book.pdf'>PDF</a><a href='../mvtsa-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li class='current'><a href='03-representations.html'><span class='num'>3</span>Representations</a></li><li><a href='04-cost-based-segmentation.html'><span class='num'>4</span>Cost-based segmentation</a></li><li><a href='05-latent-variable-segmentation.html'><span class='num'>5</span>Latent-variable segmentation</a></li><li><a href='06-probabilistic-profile-based-and-state.html'><span class='num'>6</span>Probabilistic, profile-based and state segmentation</a></li><li><a href='07-elastic-similarity.html'><span class='num'>7</span>Elastic similarity</a></li><li><a href='08-correlation-based-and-segment-level.html'><span class='num'>8</span>Correlation-based and segment-level warping</a></li><li><a href='09-clustering.html'><span class='num'>9</span>Clustering</a></li><li><a href='10-evaluation-and-validation.html'><span class='num'>10</span>Evaluation and validation</a></li><li><a href='11-visualization-and-explanation.html'><span class='num'>11</span>Visualization and explanation</a></li><li><a href='12-model-operations.html'><span class='num'>12</span>Model operations</a></li><li><a href='13-case-studies.html'><span class='num'>13</span>Case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesbasicsplotrepresentationspy2"></span><span id="examplesbasicsplotrepresentationspy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="representations"><span class="titlemark">Chapter 3</span><br/> <a id="x5-250003"></a>Representations</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   Segmentation, warping and clustering rarely work on the raw samples alone.
+This chapter collects the representations the later chapters build on: piecewise
+approximations that compress a series into segments, symbolic words, the
+qualitative episodes of trend analysis, feature vectors and path signatures that
+summarize a whole series, networks and images that expose its structure, and
+matrix profiles that index its repeating subsequences. Each representation
+answers a different question about a series, and each has a role in a later
+method.
+</p>
+</div>
+<h3 class="sectionHead" id="piecewise-approximations"><span class="titlemark">3.1   </span> <a id="x5-260003.1"></a>Piecewise approximations</h3>
+<!-- l. 9 --><p class="noindent">A piecewise approximation replaces a series by
+<!-- l. 9 --><math display="inline">c</math>
+segments and one simple model per segment. The piecewise aggregate
+approximation (PAA) uses frames of equal length and their means [<a id="x5-26001"></a><a id="page.51"></a><a href="#X0-keogh2001paa">49</a>, <a id="x5-26002"></a><a href="#X0-yi2000paa">50</a>]; the
+adaptive piecewise constant approximation (APCA) lets the segment lengths
+vary [<a id="x5-26003"></a><a href="#X0-keogh2001apca">51</a>]; the piecewise linear approximation (PLA) fits a line to every segment,
+which here is found by bottom-up segmentation with the linear cost of chapter <a href="04-cost-based-segmentation.html#costbased-segmentation">4</a>;
+perceptually important points (PIP) keep the samples that deviate most from
+the line between their already selected neighbours [<a id="x5-26004"></a><a href="#X0-chung2001pip">52</a>, <a id="x5-26005"></a><a href="#X0-fu2008pip">53</a>]. PLA is the
+representation of the MPLA, SPLA and MDPLA measures of section <a href="08-correlation-based-and-segment-level.html#warping-piecewise-linear-approximations">8.4</a>:
+every segment is described by its mean and by the angle of its slope
+[<a id="x5-26006"></a><a href="#X0-banko2015mdpla">7</a>].
+</p>
+<!-- l. 11 --><pre class="lstinputlisting" id="listing-5"><span class="label"><a id="x5-26007r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">p</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= rp.pla(x, n_segments=12)</span> 
+</span><span class="label"><a id="x5-26008r25"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">slope</span></span><span style="color:#008662"> <span class="ec-lmtt-9">angles (degrees):"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.degrees(p.angles[:, 0]).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(0)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 13 --><p class="noindent" id="piecewise-linear-approximation"><img alt="Figure 3.1" class="exfig" src="figures/01_basics/plot_02_representations_1.png"/> <a id="x5-26011r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.1.   </span></span><span class="content"><span class="ec-lmr-10">Piecewise   linear   approximation   of   a   noisy   two-tone   signal
+with   twelve   segments   found   by   bottom-up   segmentation.   Produced   by
+</span><span class="ec-lmtt-10">examples/01_basics/plot_02_representations.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x5-26011r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/01_basics/plot_02_representations.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_02_representations.html" target="_blank" rel="noopener">Example <code>plot_02_representations.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="symbolic-representations"><span class="titlemark">3.2   </span> <a id="x5-270003.2"></a>Symbolic representations</h3>
+<!-- l. 17 --><p class="noindent">Symbolic representations turn a series into a word over a small alphabet, which
+makes string algorithms, hashing and indexing applicable. SAX z-normalizes the
+series, computes its PAA, and maps every frame mean to a letter by breakpoints
+that cut the standard normal distribution into equiprobable intervals
+[<a id="x5-27001"></a><a id="page.54"></a><a href="#X0-lin2003sax">54</a>, <a id="x5-27002"></a><a href="#X0-lin2007sax">55</a>]; the MINDIST between two words lower-bounds the Euclidean
+distance of the series. ABBA compresses the series into linear pieces with a
+tolerance and clusters the pieces by their length and increment, so that
+the alphabet adapts to the data [<a id="x5-27003"></a><a href="#X0-elsworth2020abba">56</a>]. SFA quantizes the leading Fourier
+coefficients instead of frame means [<a id="x5-27004"></a><a href="#X0-schafer2012sfa">57</a>]. <span class="ec-lmtt-10x-x-109">sax</span>, <span class="ec-lmtt-10x-x-109">abba </span>and <span class="ec-lmtt-10x-x-109">sfa </span>implement the
+three.
+</p>
+<!-- l. 19 --><pre class="lstinputlisting" id="listing-6"><span class="label"><a id="x5-27005r33"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">SAX</span></span><span style="color:#008662"> <span class="ec-lmtt-9">word:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rp</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sax</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_segments=16, alphabet_size=5)))</span></span>
+   </pre>
+<h3 class="sectionHead" id="qualitative-episodes"><span class="titlemark">3.3   </span> <a id="x5-280003.3"></a>Qualitative episodes</h3>
+<!-- l. 23 --><p class="noindent">Process operators describe trends qualitatively: <span class="ec-lmri-10x-x-109">the temperature rose faster and
+faster, then levelled off</span>. Cheung and Stephanopoulos formalized such descriptions
+with seven triangular primitives defined by the signs of the first and second
+derivatives [<a id="x5-28001"></a><a href="#X0-cheung1990">58</a>]: A (increasing, concave), B (decreasing, concave), C (decreasing,
+convex), D (increasing, convex), E (linear increase), F (linear decrease) and G
+(steady) (fig. <a href="#the-seven-qualitative-episode-primitives">3.2</a>). A signal is smoothed, its derivatives are estimated, and
+maximal runs of equal sign patterns become episodes, each with a duration and a
+magnitude. Balaskó, Bankó and Abonyi compared process trends by
+aligning such episode strings [<a id="x5-28002"></a><a href="#X0-balasko2007med">9</a>, <a id="x5-28003"></a><a href="#X0-balasko2007aak">10</a>]; section <a href="08-correlation-based-and-segment-level.html#aligning-qualitative-episodes">8.5</a> shows the alignment.
+<span class="ec-lmtt-10x-x-109">triangular_episodes </span>extracts the episodes, <span class="ec-lmtt-10x-x-109">episode_string </span>writes them as
+letters (fig. <a href="#qualitative-episodes-of-a-signal">3.3</a>).
+</p>
+<figure class="figure">
+<!-- l. 26 --><p class="noindent" id="the-seven-qualitative-episode-primitives"><img alt="Figure 3.2" src="main_web6x.svg"/>
+<a id="x5-28004r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.2. </span></span><span class="content"><span class="ec-lmr-10">The seven triangular primitives of qualitative trend analysis [</span><a href="#X0-cheung1990"><span class="ec-lmr-10">58</span></a><span class="ec-lmr-10">],
+defined by the signs of the first and second derivatives of the smoothed signal.</span>
+</span></figcaption><!-- tex4ht:label?: x5-28004r2  -->
+</figure>
+<!-- l. 47 --><pre class="lstinputlisting" id="listing-7"><span class="label"><a id="x5-28006r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">eps</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= rp.triangular_episodes(x, sigma=6)</span> 
+</span><span class="label"><a id="x5-28007r42"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">episodes</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rp.episode_string(eps))</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 49 --><p class="noindent" id="qualitative-episodes-of-a-signal"><img alt="Figure 3.3" class="exfig" src="figures/01_basics/plot_02_representations_3.png"/> <a id="x5-28010r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.3. </span></span><span class="content"><span class="ec-lmr-10">Qualitative episodes of the signal of fig. </span><a href="#piecewise-linear-approximation"><span class="ec-lmr-10">3.1</span></a><span class="ec-lmr-10">: the smoothed signal,
+the  episodes  coloured  by  primitive,  and  their  triangles.  The  smoothing  width
+decides how many wiggles survive (parameter study of the script). Produced by
+</span><span class="ec-lmtt-10">examples/01_basics/plot_02_representations.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x5-28010r3  -->
+</figure>
+<h3 class="sectionHead" id="features-and-path-signatures"><span class="titlemark">3.4   </span> <a id="x5-290003.4"></a>Features and path signatures</h3>
+<!-- l. 53 --><p class="noindent">A feature vector summarizes a whole series: moments, autocorrelations, spectral
+and entropy measures, trend and crossing statistics. Feature-based methods are
+fast, robust to different lengths and interpretable; large feature libraries and their
+compact selections, such as hctsa and catch22, show how far this goes [<a id="x5-29001"></a><a id="page.61"></a><a href="#X0-fulcher2017hctsa">59</a>, <a id="x5-29002"></a><a href="#X0-lubba2019catch22">60</a>].
+<span class="ec-lmtt-10x-x-109">extract_features </span>computes seventeen features per variable, in the spirit of
+catch22 – moments, autocorrelation at the first lag and at its first zero crossing,
+the first minimum of the autocorrelation, permutation entropy [<a id="x5-29003"></a><a href="#X0-bandt2002pe">61</a>], spectral
+centroid and entropy, trend, mean crossings, longest monotone run and others –
+and the pairwise correlations of the variables; <span class="ec-lmtt-10x-x-109">feature_matrix </span>stacks them for a
+collection.
+</p><!-- l. 55 --><p class="indent">   The <span class="ec-lmri-10x-x-109">signature </span>of a path is the sequence of its iterated integrals, </p><table class="equation"><tr><td>
+<!-- l. 56 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x5-29004r1"></mstyle><!-- endlabel -->S<msup><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle>)</mrow><mrow><msub><mrow>i</mrow><mrow>1</mrow></msub>…<msub><mrow>i</mrow><mrow>k</mrow></msub>
+</mrow></msup> =<msub><mrow> ∫
+ <!-- nolimits --><!-- nolimits --></mrow><mrow>0&lt;<msub><mrow>t</mrow><mrow>1</mrow></msub>&lt;⋯&lt;<msub><mrow>t</mrow><mrow>k</mrow></msub>&lt;T </mrow></msub><mstyle mathvariant="normal"><mtext mathvariant="normal">d</mtext></mstyle><msubsup><mrow>x</mrow><mrow><msub><mrow>t</mrow><mrow>1</mrow></msub></mrow><mrow><msub><mrow>i</mrow><mrow>1</mrow></msub>
+</mrow></msubsup>⋯<mstyle mathvariant="normal"><mtext mathvariant="normal">d</mtext></mstyle><msubsup><mrow>x</mrow><mrow><msub><mrow>t</mrow><mrow>k</mrow></msub></mrow><mrow><msub><mrow>i</mrow><mrow>k</mrow></msub>
+</mrow></msubsup>,
+</mrow></math></td><td class="eq-no">(3.1)</td></tr></table>
+<!-- l. 58 --><p class="noindent">which characterizes the path up to reparametrization and is the natural feature
+map of multivariate streams in rough path theory [<a id="x5-29005"></a><a href="#X0-chen1958paths">62</a>, <a id="x5-29006"></a><a href="#X0-lyons2014rough">63</a>]. The first level
+holds the increments, the second level the signed areas between pairs
+of variables – a measure of which variable leads which. For piecewise
+linear paths the signature is computed exactly from Chen’s identity,
+segment by segment; <span class="ec-lmtt-10x-x-109">signature_features </span>returns the levels up to depth
+three, optionally with time as an extra channel and with the lead–lag
+transformation.
+   
+                                                                     
+
+                                                                     
+</p>
+<h3 class="sectionHead" id="networks-and-images"><span class="titlemark">3.5   </span> <a id="x5-300003.5"></a>Networks and images</h3>
+<!-- l. 63 --><p class="noindent">A series can be turned into a network whose structure reflects its dynamics. In
+the natural visibility graph two samples are linked if the straight line between
+them passes above all samples in between [<a id="x5-30001"></a><a id="page.62"></a><a href="#X0-lacasa2008vg">64</a>]; in the horizontal version the line
+must be horizontal [<a id="x5-30002"></a><a href="#X0-luque2009hvg">65</a>]. The degree distribution of the horizontal visibility graph
+of an uncorrelated series is known exactly, so departures from it measure
+correlation and nonlinearity. Labelling the nodes with the zones of a Shewhart
+control chart gives the six-sigma visibility graph of section <a href="11-visualization-and-explanation.html#sixsigma-visibility-graphs">11.4</a> [<a id="x5-30003"></a><a href="#X0-ferenczi2026sixsigma">20</a>]. The
+recurrence network links samples whose delay vectors are closer than
+<!-- l. 63 --><math display="inline">𝜀</math> [<a id="x5-30004"></a><a href="#X0-marwan2009rn">66</a>];
+its adjacency matrix is the recurrence plot [<a id="x5-30005"></a><a href="#X0-eckmann1987rp">67</a>]. The ordinal partition network has
+the ordinal patterns of the delay vectors as nodes and their transitions as edges
+[<a id="x5-30006"></a><a href="#X0-small2013opn">68</a>, <a id="x5-30007"></a><a href="#X0-mccullough2015opn">69</a>]. Gramian angular and Markov transition fields encode a series as an
+image [<a id="x5-30008"></a><a href="#X0-wang2015gaf">70</a>]. Figure <a href="#recurrence-plot">3.4</a> shows a recurrence plot of a series that switches from a
+periodic to a random-walk regime.
+</p>
+<figure class="figure">
+<!-- l. 65 --><p class="noindent" id="recurrence-plot"><img alt="Figure 3.4" class="exfig" src="figures/09_visualization/plot_03_recurrence_images_1.png"/> <a id="x5-30009r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.4. </span></span><span class="content"><span class="ec-lmr-10">Recurrence plot (10 % recurrence rate) of a series that is periodic
+in   its   first   half   and   a   random   walk   in   its   second   half:   diagonal   lines
+mark  the  periodic  regime,  a  blocky  texture  the  drifting  one.  Produced  by
+</span><span class="ec-lmtt-10">examples/09_visualization/plot_03_recurrence_images.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x5-30009r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/mvtsa/blob/gh-pages/notebooks/auto_examples/09_visualization/plot_03_recurrence_images.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/09_visualization/plot_03_recurrence_images.html" target="_blank" rel="noopener">Example <code>plot_03_recurrence_images.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="matrix-profiles"><span class="titlemark">3.6   </span> <a id="x5-310003.6"></a>Matrix profiles</h3>
+<!-- l. 69 --><p class="noindent">The matrix profile of a series stores, for every subsequence of length
+<!-- l. 69 --><math display="inline">w</math>,
+the distance to its nearest neighbour elsewhere in the series and the
+index of that neighbour [<a id="x5-31001"></a><a id="page.65"></a><a href="#X0-yeh2016mp">26</a>]; the STOMP algorithm computes it in
+<!-- l. 69 --><math display="inline"><mrow>O(<msup><mrow>T</mrow><mrow>2</mrow></msup>)</mrow></math>
+time by updating dot products along diagonals [<a id="x5-31002"></a><a href="#X0-zhu2016stomp">71</a>]. Low values mark
+motifs, high values discords, and the arcs between subsequences and their
+neighbours reveal the regime structure: few arcs cross a regime boundary.
+FLUSS turns this observation into a segmentation [<a id="x5-31003"></a><a href="#X0-gharghabi2017fluss">27</a>], and ClaSP uses the
+<!-- l. 69 --><math display="inline">k</math>-nearest-neighbour
+profile [<a id="x5-31004"></a><a href="#X0-ermshaus2023clasp">28</a>]; both are discussed in section <a href="06-probabilistic-profile-based-and-state.html#changes-of-shape-clasp-and-fluss">6.3</a>. <span class="ec-lmtt-10x-x-109">matrix_profile </span>and <span class="ec-lmtt-10x-x-109">knn_profile</span>
+compute the z-normalized (shape) or plain Euclidean (level-sensitive) profiles;
+<span class="ec-lmtt-10x-x-109">auto_window </span>estimates the subsequence width from the autocorrelation.
+</p>
+<div class="box summarybox">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Representations</span>
+</p><!-- l. 72 --><p class="indent">   Piecewise approximations (PAA, APCA, PLA, PIP) compress a series into
+segments; symbolic words (SAX, ABBA, SFA) make string methods applicable;
+qualitative episodes describe trends in the language of operators; features and
+path signatures summarize whole series; visibility, recurrence and ordinal
+networks and image encodings expose dynamics; matrix profiles index repeating
+subsequences. PLA and episodes are the representations of the segment-level
+warping methods of chapter <a href="08-correlation-based-and-segment-level.html#correlationbased-and-segmentlevel-warping">8</a>, features and signatures of feature-based
+clustering, matrix profiles of profile-based segmentation.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch3.html"></a> </p>
+<nav class='pager'><a class='prev' href='02-foundations.html'><small>Previous</small>Foundations</a><a class='next' href='04-cost-based-segmentation.html'><small>Next</small>Cost-based segmentation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x5-260003.1'>3.1 Piecewise approximations</a></li><li><a href='#x5-270003.2'>3.2 Symbolic representations</a></li><li><a href='#x5-280003.3'>3.3 Qualitative episodes</a></li><li><a href='#x5-290003.4'>3.4 Features and path signatures</a></li><li><a href='#x5-300003.5'>3.5 Networks and images</a></li><li><a href='#x5-310003.6'>3.6 Matrix profiles</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../mvtsa-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/mvtsa' target="_blank" rel="noopener">mvtsa</a> (MIT) · <code>pip install mvtsa</code></footer>
+</body>
+</html>

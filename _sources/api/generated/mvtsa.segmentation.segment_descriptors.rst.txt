@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.segment\_descriptors
+=======================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: segment_descriptors
+
+.. include:: mvtsa.segmentation.segment_descriptors.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

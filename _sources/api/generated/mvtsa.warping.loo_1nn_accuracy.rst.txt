@@ -1,0 +1,12 @@
+﻿mvtsa.warping.loo\_1nn\_accuracy
+================================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: loo_1nn_accuracy
+
+.. include:: mvtsa.warping.loo_1nn_accuracy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

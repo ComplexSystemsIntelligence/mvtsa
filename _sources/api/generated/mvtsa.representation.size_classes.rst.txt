@@ -1,0 +1,12 @@
+﻿mvtsa.representation.size\_classes
+==================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: size_classes
+
+.. include:: mvtsa.representation.size_classes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.representation.haar\_dwt
+==============================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: haar_dwt
+
+.. include:: mvtsa.representation.haar_dwt.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

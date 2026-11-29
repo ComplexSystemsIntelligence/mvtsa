@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.silhouette
+===========================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: silhouette
+
+.. include:: mvtsa.evaluation.silhouette.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

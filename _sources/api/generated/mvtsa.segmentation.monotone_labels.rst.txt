@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.monotone\_labels
+===================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: monotone_labels
+
+.. include:: mvtsa.segmentation.monotone_labels.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

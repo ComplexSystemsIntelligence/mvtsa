@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_dendrogram
+==========================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_dendrogram
+
+.. include:: mvtsa.viz.plot_dendrogram.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

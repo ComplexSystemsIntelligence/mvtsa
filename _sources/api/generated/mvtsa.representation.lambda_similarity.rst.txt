@@ -1,0 +1,12 @@
+﻿mvtsa.representation.lambda\_similarity
+=======================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: lambda_similarity
+
+.. include:: mvtsa.representation.lambda_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
