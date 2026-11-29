@@ -20,7 +20,7 @@ Symbolic representations turn a series into a word over a small alphabet, which 
 
 \section{Qualitative episodes}\label{sec:repr:episodes}
 
-Process operators describe trends qualitatively: \emph{the temperature rose faster and faster, then levelled off}. Cheung and Stephanopoulos formalized such descriptions with seven triangular primitives defined by the signs of the first and second derivatives \cite{cheung1990}: A (increasing, concave), B (decreasing, concave), C (decreasing, convex), D (increasing, convex), E (linear increase), F (linear decrease) and G (steady) (\cref{fig:repr:episodes}). A signal is smoothed, its derivatives are estimated, and maximal runs of equal sign patterns become episodes, each with a duration and a magnitude. Balask\'o, Bank\'o and Abonyi compared process trends by aligning such episode strings \cite{balasko2007med,balasko2007aak}; \cref{sec:cbdtw:episodes} shows the alignment. \code{triangular\_episodes} extracts the episodes, \code{episode\_string} writes them as letters.
+Process operators describe trends qualitatively: \emph{the temperature rose faster and faster, then levelled off}. Cheung and Stephanopoulos formalized such descriptions with seven triangular primitives defined by the signs of the first and second derivatives \cite{cheung1990}: A (increasing, concave), B (decreasing, concave), C (decreasing, convex), D (increasing, convex), E (linear increase), F (linear decrease) and G (steady) (\cref{fig:repr:episodes}). A signal is smoothed, its derivatives are estimated, and maximal runs of equal sign patterns become episodes, each with a duration and a magnitude. Balask\'o, Bank\'o and Abonyi compared process trends by aligning such episode strings \cite{balasko2007med,balasko2007aak}; \cref{sec:cbdtw:episodes} shows the alignment. \code{triangular\_episodes} extracts the episodes, \code{episode\_string} writes them as letters (\cref{fig:repr:episodesignal}).
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[x=1cm,y=1cm, line cap=round]
@@ -46,7 +46,7 @@ Process operators describe trends qualitatively: \emph{the temperature rose fast
 
 \pysnippet{examples/01_basics/plot_02_representations.py}{episodes}
 
-\exfig{01_basics/plot_02_representations_3}[Qualitative episodes of a signal]{Qualitative episodes of the signal of \cref{fig:repr:pla}: the smoothed signal, the episodes coloured by primitive, and their triangles. The smoothing width decides how many wiggles survive (parameter study of the script). Produced by \code{examples/01\_basics/plot\_02\_representations.py}.}{repr:episodes}
+\exfig{01_basics/plot_02_representations_3}[Qualitative episodes of a signal]{Qualitative episodes of the signal of \cref{fig:repr:pla}: the smoothed signal, the episodes coloured by primitive, and their triangles. The smoothing width decides how many wiggles survive (parameter study of the script). Produced by \code{examples/01\_basics/plot\_02\_representations.py}.}{repr:episodesignal}
 
 \section{Features and path signatures}\label{sec:repr:features}
 
