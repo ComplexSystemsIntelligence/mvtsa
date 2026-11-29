@@ -4,6 +4,7 @@ type: software
 title: "mvtsa: segmentation, warping and clustering of multivariate time series in Python"
 version: "1.0.1"
 date-released: 2026-11-29
+doi: 10.5281/zenodo.24646850
 license: MIT
 repository-code: "https://github.com/ComplexSystemsIntelligence/mvtsa"
 url: "https://complexsystemsintelligence.github.io/mvtsa"

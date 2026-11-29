@@ -5,6 +5,8 @@
 [![tests](https://github.com/ComplexSystemsIntelligence/mvtsa/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/mvtsa/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/mvtsa)
 [![book](https://img.shields.io/badge/book-PDF%20%C2%B7%20EPUB%20%C2%B7%20web-D55E00)](https://complexsystemsintelligence.github.io/mvtsa/book.html)
+[![PyPI](https://img.shields.io/pypi/v/mvtsa.svg)](https://pypi.org/project/mvtsa/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24646850.svg)](https://doi.org/10.5281/zenodo.24646850)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/mvtsa/blob/main/LICENSE)
 
 **mvtsa** cuts multivariate time series into homogeneous segments, compares
@@ -68,9 +70,10 @@ labels = mv.clustering.KMedoids(6, metric="precomputed").fit(D).labels_
 ## Citing
 
 J. Abonyi, *mvtsa: segmentation, warping and clustering of multivariate time
-series in Python*, version 1.0, 2026 — together with the original publications
-of the methods you use (see `CITATION.cff` and the method lineage page of the
-documentation).
+series in Python*, 2026. Zenodo, [doi:10.5281/zenodo.24646850](https://doi.org/10.5281/zenodo.24646850)
+(all versions; version 1.0 is [doi:10.5281/zenodo.24646851](https://doi.org/10.5281/zenodo.24646851)) —
+together with the original publications of the methods you use (see
+`CITATION.cff` and the method lineage page of the documentation).
 
 ## Acknowledgement
 

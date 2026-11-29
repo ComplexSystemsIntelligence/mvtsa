@@ -6,7 +6,15 @@ the original publications of the methods you use — every docstring, the
 :doc:`method lineage <methods>` and every chapter of the book list them.
 
    J. Abonyi, *mvtsa: segmentation, warping and clustering of multivariate time
-   series in Python*, version 1.0, 2026.
+   series in Python*, 2026. Zenodo,
+   `doi:10.5281/zenodo.24646850 <https://doi.org/10.5281/zenodo.24646850>`__.
+
+The DOI `10.5281/zenodo.24646850 <https://doi.org/10.5281/zenodo.24646850>`__ always resolves to the latest
+version; version 1.0 is `10.5281/zenodo.24646851 <https://doi.org/10.5281/zenodo.24646851>`__. The book is
+
+   J. Abonyi, *Segmentation, Warping and Clustering of Multivariate Time Series in
+   Python: The mvtsa toolbox*, version 1.0, University of Pannonia, 2026.
+   `PDF <mvtsa-book.pdf>`__.
 
 The core methods of the package are described in
 
