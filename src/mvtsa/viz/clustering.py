@@ -13,6 +13,22 @@ __all__ = ["sammon", "fuzzy_sammon", "plot_dendrogram", "plot_cluster_prototypes
            "plot_embedding"]
 
 
+
+def _precomputed_mds(n_components, n_init=1):
+    """Metric MDS on a precomputed dissimilarity matrix, for old and new scikit-learn.
+
+    scikit-learn 1.8 replaced ``dissimilarity="precomputed"`` by ``metric="precomputed"``.
+    """
+    from sklearn.manifold import MDS
+
+    try:
+        return MDS(n_components, metric="precomputed", random_state=0, n_init=n_init, init="random")
+    except TypeError:  # scikit-learn < 1.8
+        try:
+            return MDS(n_components, dissimilarity="precomputed", random_state=0, n_init=n_init, normalized_stress="auto")
+        except TypeError:  # pragma: no cover - very old scikit-learn
+            return MDS(n_components, dissimilarity="precomputed", random_state=0, n_init=n_init)
+
 def sammon(D, n_components: int = 2, max_iter: int = 300, tol: float = 1e-7, init=None, random_state=0):
     """Sammon mapping (Sammon, 1969) of a distance matrix by Newton-type
     iterations; returns ``(Y, stress)``. The stress weights the errors of
@@ -25,11 +41,7 @@ def sammon(D, n_components: int = 2, max_iter: int = 300, tol: float = 1e-7, ini
     if init is None:
         from sklearn.manifold import MDS
 
-        try:
-            Y = MDS(n_components, dissimilarity="precomputed", random_state=0, n_init=1, normalized_stress="auto"
-                    ).fit_transform(D)
-        except TypeError:  # pragma: no cover - older scikit-learn
-            Y = MDS(n_components, dissimilarity="precomputed", random_state=0, n_init=1).fit_transform(D)
+        Y = _precomputed_mds(n_components, n_init=1).fit_transform(D)
     else:
         Y = np.asarray(init, float)
     Y = Y + 1e-6 * rng.normal(size=Y.shape)
@@ -175,7 +187,7 @@ def plot_embedding(D, labels=None, method: str = "sammon", ax=None, annotate=Non
     elif method == "mds":
         from sklearn.manifold import MDS
 
-        Y = MDS(2, dissimilarity="precomputed", random_state=0, n_init=4).fit_transform(D)
+        Y = _precomputed_mds(2, n_init=4).fit_transform(D)
         title = "metric MDS"
     elif method == "tsne":
         from sklearn.manifold import TSNE
