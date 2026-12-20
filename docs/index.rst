@@ -111,5 +111,6 @@ Quick start
    api/index
    methods
    book
+   choosing
    citing
    changelog

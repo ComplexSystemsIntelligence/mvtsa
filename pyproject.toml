@@ -59,6 +59,10 @@ Repository = "https://github.com/ComplexSystemsIntelligence/mvtsa"
 Issues = "https://github.com/ComplexSystemsIntelligence/mvtsa/issues"
 Changelog = "https://github.com/ComplexSystemsIntelligence/mvtsa/blob/main/CHANGELOG.md"
 "Book (PDF)" = "https://complexsystemsintelligence.github.io/mvtsa/mvtsa-book.pdf"
+"Book (online)" = "https://complexsystemsintelligence.github.io/mvtsa/book/"
+Citation = "https://complexsystemsintelligence.github.io/mvtsa/citing.html"
+DOI = "https://doi.org/10.5281/zenodo.24646850"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/mvtsa/choosing.html"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/mvtsa"]

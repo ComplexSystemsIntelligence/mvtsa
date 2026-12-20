@@ -19,6 +19,8 @@ dynamic time warping, mixed piecewise-linear measures and episode alignment —
 next to the strongest methods of the field and several new ones, with tools to
 evaluate, validate, explain, simplify and operate the resulting models.
 
+How does mvtsa compare with other packages for multivariate time series segmentation? See [choosing a package](https://complexsystemsintelligence.github.io/mvtsa/choosing.html).
+
 | Module | Contents |
 |---|---|
 | `mvtsa.segmentation` | costs (L2, L1, Gaussian, linear, AR, kernel, PCA T²/Q, regression) × searches (bottom-up with a merge hierarchy, top-down, sliding window, SWAB, optimal partitioning, PELT, window discrepancy); PCA, dynamic-PCA, Krzanowski and recursive-PCA segmentation; modified Gath–Geva fuzzy segmentation; Fisher-information segmentation; BOCPD; sticky Gaussian HMM; sparse Gaussian states; ClaSP; FLUSS; segment-then-cluster states; predictive homogeneity with any scikit-learn model; consensus; streaming and CUSUM; selection of the number of segments |
