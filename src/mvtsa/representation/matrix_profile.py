@@ -23,7 +23,8 @@ def sliding_mean_std(x: np.ndarray, w: int):
     c2 = np.r_[0.0, np.cumsum(x * x)]
     mu = (c1[w:] - c1[:-w]) / w
     var = (c2[w:] - c2[:-w]) / w - mu**2
-    return mu, np.sqrt(np.maximum(var, 1e-12))
+    # floor for flat windows, relative to the variance of the series: no dependence on its unit
+    return mu, np.sqrt(np.maximum(var, 1e-12 * (float(np.var(x)) or 1.0)))
 
 
 def zdist_row(qt, w, mu_i, sd_i, mu, sd):
