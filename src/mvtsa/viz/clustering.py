@@ -39,8 +39,6 @@ def sammon(D, n_components: int = 2, max_iter: int = 300, tol: float = 1e-7, ini
     Dp = D + np.eye(n)
     rng = check_random_state(random_state)
     if init is None:
-        from sklearn.manifold import MDS
-
         Y = _precomputed_mds(n_components, n_init=1).fit_transform(D)
     else:
         Y = np.asarray(init, float)
@@ -185,8 +183,6 @@ def plot_embedding(D, labels=None, method: str = "sammon", ax=None, annotate=Non
         Y, stress = sammon(D)
         title = f"Sammon mapping (stress {stress:.3f})"
     elif method == "mds":
-        from sklearn.manifold import MDS
-
         Y = _precomputed_mds(2, n_init=4).fit_transform(D)
         title = "metric MDS"
     elif method == "tsne":
