@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.dunn\_index
+============================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: dunn_index
+
+.. include:: mvtsa.evaluation.dunn_index.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

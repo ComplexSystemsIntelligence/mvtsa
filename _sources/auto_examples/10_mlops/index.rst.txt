@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_10_mlops:
+
+Reproducible analyses and model operations
+------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An analysis that should run every day has to be reproducible: the same configuration, the same preprocessing and the same learned regimes. The AnalysisPipeline standardizes the data, segments it, learns recurring regimes from the segments of the training data and labels new data with them. Every object can be written to a JSON or YAML configuration; fitted models are saved with checksums, library versions and a fingerprint of the training data, and a registry keeps their versions and stages.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_mlops/images/thumb/sphx_glr_plot_01_pipeline_registry_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_mlops/plot_01_pipeline_registry`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From analysis to a deployable model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A model learned on reference data is only valid while the process behaves like the reference. The DriftMonitor checks every new batch: the exceedance rates of the T^2 and Q limits of the reference PCA model, the Krzanowski similarity of the batch model, the distribution shift of every variable (Kolmogorov--Smirnov, population stability index) and, optionally, the distribution of segment durations. A data contract catches schema and range violations before any of this.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_mlops/images/thumb/sphx_glr_plot_02_drift_monitoring_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_mlops/plot_02_drift_monitoring`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Monitoring a deployed model for drift</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Comparing settings is an experiment, and experiments should leave a trace. The ExperimentTracker logs parameters, metrics, figures and models of every run to a local folder (and to MLflow when it is installed and requested). A model card documents what a model is for, how it was evaluated and where its limits are (Mitchell et al., 2019).">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_mlops/images/thumb/sphx_glr_plot_03_tracking_cards_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_mlops/plot_03_tracking_cards`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Experiment tracking and model cards</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/10_mlops/plot_01_pipeline_registry
+   /auto_examples/10_mlops/plot_02_drift_monitoring
+   /auto_examples/10_mlops/plot_03_tracking_cards
+

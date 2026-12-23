@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.load\_basic\_motions
+===================================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: load_basic_motions
+
+.. include:: mvtsa.datasets.load_basic_motions.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

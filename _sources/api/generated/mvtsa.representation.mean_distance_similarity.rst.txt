@@ -1,0 +1,12 @@
+﻿mvtsa.representation.mean\_distance\_similarity
+===============================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: mean_distance_similarity
+
+.. include:: mvtsa.representation.mean_distance_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

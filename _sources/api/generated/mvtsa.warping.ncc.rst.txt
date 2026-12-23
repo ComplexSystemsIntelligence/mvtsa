@@ -1,0 +1,12 @@
+﻿mvtsa.warping.ncc
+=================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: ncc
+
+.. include:: mvtsa.warping.ncc.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

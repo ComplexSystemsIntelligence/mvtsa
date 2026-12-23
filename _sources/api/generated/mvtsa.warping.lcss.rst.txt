@@ -1,0 +1,12 @@
+﻿mvtsa.warping.lcss
+==================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: lcss
+
+.. include:: mvtsa.warping.lcss.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

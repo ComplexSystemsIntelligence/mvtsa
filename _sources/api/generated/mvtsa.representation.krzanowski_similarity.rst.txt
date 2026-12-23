@@ -1,0 +1,12 @@
+﻿mvtsa.representation.krzanowski\_similarity
+===========================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: krzanowski_similarity
+
+.. include:: mvtsa.representation.krzanowski_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.representation.grassmann\_distance
+========================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: grassmann_distance
+
+.. include:: mvtsa.representation.grassmann_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

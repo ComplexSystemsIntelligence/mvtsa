@@ -1,0 +1,6 @@
+﻿mvtsa.segmentation.COSTS
+========================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autodata:: COSTS

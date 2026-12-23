@@ -1,0 +1,12 @@
+﻿mvtsa.preprocessing.dynamize
+============================
+
+.. currentmodule:: mvtsa.preprocessing
+
+.. autofunction:: dynamize
+
+.. include:: mvtsa.preprocessing.dynamize.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

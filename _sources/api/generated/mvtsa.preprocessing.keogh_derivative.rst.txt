@@ -1,0 +1,12 @@
+﻿mvtsa.preprocessing.keogh\_derivative
+=====================================
+
+.. currentmodule:: mvtsa.preprocessing
+
+.. autofunction:: keogh_derivative
+
+.. include:: mvtsa.preprocessing.keogh_derivative.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

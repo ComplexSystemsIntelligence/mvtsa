@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_distance\_matrix
+================================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_distance_matrix
+
+.. include:: mvtsa.viz.plot_distance_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

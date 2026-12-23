@@ -1,0 +1,12 @@
+﻿mvtsa.representation.spc\_zones
+===============================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: spc_zones
+
+.. include:: mvtsa.representation.spc_zones.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

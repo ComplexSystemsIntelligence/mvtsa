@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.change\_point\_scores
+======================================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: change_point_scores
+
+.. include:: mvtsa.evaluation.change_point_scores.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

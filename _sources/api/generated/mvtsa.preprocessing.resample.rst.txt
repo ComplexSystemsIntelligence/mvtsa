@@ -1,0 +1,12 @@
+﻿mvtsa.preprocessing.resample
+============================
+
+.. currentmodule:: mvtsa.preprocessing
+
+.. autofunction:: resample
+
+.. include:: mvtsa.preprocessing.resample.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

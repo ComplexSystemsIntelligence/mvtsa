@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.knee\_point
+==============================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: knee_point
+
+.. include:: mvtsa.segmentation.knee_point.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

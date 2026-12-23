@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_stability
+=========================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_stability
+
+.. include:: mvtsa.viz.plot_stability.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

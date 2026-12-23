@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_cost\_matrix
+============================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_cost_matrix
+
+.. include:: mvtsa.viz.plot_cost_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_cluster\_prototypes
+===================================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_cluster_prototypes
+
+.. include:: mvtsa.viz.plot_cluster_prototypes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

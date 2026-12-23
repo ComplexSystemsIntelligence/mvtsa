@@ -1,0 +1,12 @@
+﻿mvtsa.representation.abba
+=========================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: abba
+
+.. include:: mvtsa.representation.abba.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

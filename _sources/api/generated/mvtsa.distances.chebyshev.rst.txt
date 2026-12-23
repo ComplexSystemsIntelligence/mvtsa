@@ -1,0 +1,12 @@
+﻿mvtsa.distances.chebyshev
+=========================
+
+.. currentmodule:: mvtsa.distances
+
+.. autofunction:: chebyshev
+
+.. include:: mvtsa.distances.chebyshev.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

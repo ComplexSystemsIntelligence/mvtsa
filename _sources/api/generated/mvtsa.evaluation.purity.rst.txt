@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.purity
+=======================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: purity
+
+.. include:: mvtsa.evaluation.purity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

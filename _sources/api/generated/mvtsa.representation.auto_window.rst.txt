@@ -1,0 +1,12 @@
+﻿mvtsa.representation.auto\_window
+=================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: auto_window
+
+.. include:: mvtsa.representation.auto_window.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

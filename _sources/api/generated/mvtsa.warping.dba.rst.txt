@@ -1,0 +1,12 @@
+﻿mvtsa.warping.dba
+=================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: dba
+
+.. include:: mvtsa.warping.dba.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

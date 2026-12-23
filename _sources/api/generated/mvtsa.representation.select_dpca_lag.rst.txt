@@ -1,0 +1,12 @@
+﻿mvtsa.representation.select\_dpca\_lag
+======================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: select_dpca_lag
+
+.. include:: mvtsa.representation.select_dpca_lag.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

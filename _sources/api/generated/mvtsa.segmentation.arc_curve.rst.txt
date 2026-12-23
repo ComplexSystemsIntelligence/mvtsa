@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.arc\_curve
+=============================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: arc_curve
+
+.. include:: mvtsa.segmentation.arc_curve.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

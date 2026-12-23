@@ -1,0 +1,12 @@
+﻿mvtsa.representation.apca
+=========================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: apca
+
+.. include:: mvtsa.representation.apca.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

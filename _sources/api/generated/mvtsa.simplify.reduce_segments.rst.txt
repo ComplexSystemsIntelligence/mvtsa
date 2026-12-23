@@ -1,0 +1,12 @@
+﻿mvtsa.simplify.reduce\_segments
+===============================
+
+.. currentmodule:: mvtsa.simplify
+
+.. autofunction:: reduce_segments
+
+.. include:: mvtsa.simplify.reduce_segments.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

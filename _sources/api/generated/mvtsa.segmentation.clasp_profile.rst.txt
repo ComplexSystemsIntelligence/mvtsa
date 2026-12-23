@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.clasp\_profile
+=================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: clasp_profile
+
+.. include:: mvtsa.segmentation.clasp_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

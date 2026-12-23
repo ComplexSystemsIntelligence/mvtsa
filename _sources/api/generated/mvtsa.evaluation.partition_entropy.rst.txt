@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.partition\_entropy
+===================================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: partition_entropy
+
+.. include:: mvtsa.evaluation.partition_entropy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

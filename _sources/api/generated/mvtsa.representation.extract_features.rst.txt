@@ -1,0 +1,12 @@
+﻿mvtsa.representation.extract\_features
+======================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: extract_features
+
+.. include:: mvtsa.representation.extract_features.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,6 @@
+﻿mvtsa.distances.DISTANCES
+=========================
+
+.. currentmodule:: mvtsa.distances
+
+.. autodata:: DISTANCES

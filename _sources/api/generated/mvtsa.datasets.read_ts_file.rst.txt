@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.read\_ts\_file
+=============================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: read_ts_file
+
+.. include:: mvtsa.datasets.read_ts_file.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

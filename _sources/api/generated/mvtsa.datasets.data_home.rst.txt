@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.data\_home
+=========================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: data_home
+
+.. include:: mvtsa.datasets.data_home.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

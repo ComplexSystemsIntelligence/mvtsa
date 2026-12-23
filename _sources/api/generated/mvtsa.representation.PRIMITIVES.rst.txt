@@ -1,0 +1,6 @@
+﻿mvtsa.representation.PRIMITIVES
+===============================
+
+.. currentmodule:: mvtsa.representation
+
+.. autodata:: PRIMITIVES

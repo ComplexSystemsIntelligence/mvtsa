@@ -1,0 +1,12 @@
+﻿mvtsa.representation.bures\_wasserstein\_distance
+=================================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: bures_wasserstein_distance
+
+.. include:: mvtsa.representation.bures_wasserstein_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

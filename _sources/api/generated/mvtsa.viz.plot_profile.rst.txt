@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_profile
+=======================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_profile
+
+.. include:: mvtsa.viz.plot_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

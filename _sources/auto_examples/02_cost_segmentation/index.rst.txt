@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_02_cost_segmentation:
+
+Cost-based segmentation: costs, search strategies, number of segments
+---------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Any cost can be combined with any search strategy. Here a piecewise stationary series with changes of the mean, the variance and the correlation is segmented with five costs and five strategies.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_cost_segmentation/images/thumb/sphx_glr_plot_01_costs_and_search_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_cost_segmentation/plot_01_costs_and_search`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Costs and search strategies</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bottom-up segmentation produces a whole hierarchy of segmentations in one run. The segmentogram shows every level; change points that survive many merges are the important ones. The cost curve and its relative reduction rate (Bankó, 2015) tell where adding segments stops paying off.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_cost_segmentation/images/thumb/sphx_glr_plot_02_segmentogram_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_cost_segmentation/plot_02_segmentogram`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The merge hierarchy: segmentogram and persistence</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Five rules for the number of segments on one series: the knee of the cost curve, the relative reduction rate, BIC, a permutation test (after Vasko and Toivonen, 2002) and the persistence of the change points.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_cost_segmentation/images/thumb/sphx_glr_plot_03_number_of_segments_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_cost_segmentation/plot_03_number_of_segments`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How many segments?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/02_cost_segmentation/plot_01_costs_and_search
+   /auto_examples/02_cost_segmentation/plot_02_segmentogram
+   /auto_examples/02_cost_segmentation/plot_03_number_of_segments
+

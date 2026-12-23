@@ -1,0 +1,6 @@
+﻿mvtsa.representation.FEATURES
+=============================
+
+.. currentmodule:: mvtsa.representation
+
+.. autodata:: FEATURES

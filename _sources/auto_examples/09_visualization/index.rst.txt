@@ -1,0 +1,102 @@
+
+
+.. _sphx_glr_auto_examples_09_visualization:
+
+Visualization and interpretation
+--------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A segmentation is only useful if it can be explained. The dashboard combines the segmented series, the timeline of states, the cost curve of the merge hierarchy and the contributions of the variables to every change (shifts of the mean, the variance and the correlation). The segment table summarizes every segment by its statistics and principal directions.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_visualization/images/thumb/sphx_glr_plot_01_dashboard_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_visualization/plot_01_dashboard`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A one-page segmentation report</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A visibility graph turns a series into a network: two samples are linked if the straight line between them passes above all samples in between (Lacasa et al., 2008); in the horizontal version the line must be horizontal (Luque et al., 2009). Labelling the nodes with the zones of a Shewhart control chart -- C within one sigma, B within two, A within three -- and the Western Electric rule violations gives a network view of process capability: the zone-transition statistics of the edges change when the process drifts.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_visualization/images/thumb/sphx_glr_plot_02_visibility_graphs_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_visualization/plot_02_visibility_graphs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Six-sigma visibility graphs</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Recurrence plots (Eckmann et al., 1987) show when a trajectory returns to earlier states; their texture reveals periodicity, drift and regime changes. Gramian angular and Markov transition fields (Wang and Oates, 2015) encode a series as an image for image-based learning, and the ordinal partition network (Small, 2013) describes the transitions between ordinal patterns.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_visualization/images/thumb/sphx_glr_plot_03_recurrence_images_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_visualization/plot_03_recurrence_images`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Series as images and networks</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Warping paths, the accumulated cost and the uncertainty of an alignment explain why two series are similar; maps of a distance matrix show the structure of a whole collection; prototypes summarize the clusters. The example uses GunPoint (two classes of hand movements, UEA &amp; UCR archive).">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_visualization/images/thumb/sphx_glr_plot_04_warping_maps_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_visualization/plot_04_warping_maps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Looking inside alignments and collections</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/09_visualization/plot_01_dashboard
+   /auto_examples/09_visualization/plot_02_visibility_graphs
+   /auto_examples/09_visualization/plot_03_recurrence_images
+   /auto_examples/09_visualization/plot_04_warping_maps
+

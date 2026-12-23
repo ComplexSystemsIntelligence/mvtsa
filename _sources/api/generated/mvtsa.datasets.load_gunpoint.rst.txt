@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.load\_gunpoint
+=============================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: load_gunpoint
+
+.. include:: mvtsa.datasets.load_gunpoint.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

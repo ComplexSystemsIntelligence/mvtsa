@@ -1,0 +1,12 @@
+﻿mvtsa.simplify.simplify\_pla
+============================
+
+.. currentmodule:: mvtsa.simplify
+
+.. autofunction:: simplify_pla
+
+.. include:: mvtsa.simplify.simplify_pla.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

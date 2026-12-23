@@ -1,0 +1,12 @@
+﻿mvtsa.representation.pip
+========================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: pip
+
+.. include:: mvtsa.representation.pip.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.hausdorff
+==========================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: hausdorff
+
+.. include:: mvtsa.evaluation.hausdorff.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

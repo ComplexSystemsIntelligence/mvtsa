@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_cost\_curve
+===========================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_cost_curve
+
+.. include:: mvtsa.viz.plot_cost_curve.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

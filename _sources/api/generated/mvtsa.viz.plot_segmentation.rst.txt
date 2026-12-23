@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_segmentation
+============================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_segmentation
+
+.. include:: mvtsa.viz.plot_segmentation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

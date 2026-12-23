@@ -1,0 +1,12 @@
+﻿mvtsa.representation.principal\_angles
+======================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: principal_angles
+
+.. include:: mvtsa.representation.principal_angles.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

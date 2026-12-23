@@ -1,0 +1,6 @@
+﻿mvtsa.datasets.MMA\_PARAMETERS
+==============================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autodata:: MMA_PARAMETERS

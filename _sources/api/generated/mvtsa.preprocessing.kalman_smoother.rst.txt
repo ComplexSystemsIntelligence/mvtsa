@@ -1,0 +1,12 @@
+﻿mvtsa.preprocessing.kalman\_smoother
+====================================
+
+.. currentmodule:: mvtsa.preprocessing
+
+.. autofunction:: kalman_smoother
+
+.. include:: mvtsa.preprocessing.kalman_smoother.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

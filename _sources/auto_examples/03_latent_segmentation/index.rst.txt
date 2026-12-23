@@ -1,0 +1,138 @@
+
+
+.. _sphx_glr_auto_examples_03_latent_segmentation:
+
+Latent-variable segmentation: PCA, dynamic PCA, recursive PCA, fuzzy and Fisher segmentation
+--------------------------------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Abonyi et al. (2005) segment a multivariate series so that the PCA model of every segment describes its samples well: the cost of a segment is the sum of the reconstruction errors (Q) or of the Hotelling T^2 values of its samples. Bankó (2015, Eq. 3.1) uses the same costs with bottom-up search for correlation-based warping. Q reacts to changes of the correlation structure, T^2 to changes of the variation within the model; their sum is the full squared reconstruction distance.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_latent_segmentation/images/thumb/sphx_glr_plot_01_pca_t2_q_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_latent_segmentation/plot_01_pca_t2_q`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PCA segmentation with the T² and Q statistics</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When the segments differ in their dynamics -- here a second-order system whose parameters change while the static gain is kept -- a static PCA model sees nothing. Dynamic PCA (Ku et al., 1995) augments every sample with its lagged values, so that the principal subspace of the lag matrix encodes the input--output dynamics; segmenting with it (Dobos and Abonyi, 2012; Bankó, 2015) recovers the changes. The number of lags can be chosen from the eigenvalues of the covariance of the lag matrix: a lag that completes a dynamic relation makes the smallest eigenvalue drop by orders of magnitude.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_latent_segmentation/images/thumb/sphx_glr_plot_02_dynamic_pca_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_latent_segmentation/plot_02_dynamic_pca`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dynamic PCA segmentation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dobos and Abonyi (2012) segment process data on line: a recursive PCA model is updated at every sample with a variable forgetting factor, and the Krzanowski similarity between the running model and the model of the current segment signals a change. Because the recursive model needs some samples to follow a change, the detection comes with a delay; a retrospective search over the samples of the closing segment localizes the change exactly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_latent_segmentation/images/thumb/sphx_glr_plot_03_recursive_pca_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_latent_segmentation/plot_03_recursive_pca`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">On-line segmentation with recursive PCA</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Abonyi, Feil, Nemeth and Arva (2005) treat segmentation as clustering in which every cluster has a Gaussian membership in time and a probabilistic PCA model of the variables. The memberships are fuzzy, so gradual transitions show up as overlapping segments; compatible clusters are merged and a monotone crisp labelling is read off at the end.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_latent_segmentation/images/thumb/sphx_glr_plot_04_fuzzy_segmentation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_latent_segmentation/plot_04_fuzzy_segmentation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fuzzy segmentation with the modified Gath--Geva algorithm</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which parts of a long operating record are worth using to identify a process model? Dobos, Bankó and Abonyi (2009) answer it with optimal experiment design: the Fisher information matrix of a time window, built from the output sensitivities with respect to the model parameters, tells how much the window says about the parameters. The criterion series is segmented, and the segments are ranked by information. The case study is the isothermal free-radical polymerization of methyl methacrylate in a CSTR (Doyle, Ogunnaike and Pearson, 1995).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_latent_segmentation/images/thumb/sphx_glr_plot_05_fisher_mma_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_latent_segmentation/plot_05_fisher_mma`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Informative segments for parameter estimation (MMA polymerization)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Abonyi, Kulcsár, Balaton and Nagy (2013) segment energy monitoring data so that within every segment the key energy indicator depends linearly on the operating variables. The cost of a segment is the residual of a regression of the target column on the others (~mvtsa.segmentation.CostRegression); a change of the coefficients -- a different operating regime -- is a change point even when every variable moves smoothly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_latent_segmentation/images/thumb/sphx_glr_plot_06_energy_regression_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_latent_segmentation/plot_06_energy_regression`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Operating ranges of an energy indicator</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/03_latent_segmentation/plot_01_pca_t2_q
+   /auto_examples/03_latent_segmentation/plot_02_dynamic_pca
+   /auto_examples/03_latent_segmentation/plot_03_recursive_pca
+   /auto_examples/03_latent_segmentation/plot_04_fuzzy_segmentation
+   /auto_examples/03_latent_segmentation/plot_05_fisher_mma
+   /auto_examples/03_latent_segmentation/plot_06_energy_regression
+

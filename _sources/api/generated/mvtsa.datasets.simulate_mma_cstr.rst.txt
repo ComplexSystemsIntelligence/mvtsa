@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.simulate\_mma\_cstr
+==================================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: simulate_mma_cstr
+
+.. include:: mvtsa.datasets.simulate_mma_cstr.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_segment\_alignment
+==================================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_segment_alignment
+
+.. include:: mvtsa.viz.plot_segment_alignment.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

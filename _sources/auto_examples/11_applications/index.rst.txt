@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_11_applications:
+
+Case studies
+------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A polymer plant produces several grades -- here three target molecular weights of poly(methyl methacrylate) -- and switches between them. The historical record of such a plant is the raw material of three questions studied by Dobos, Bankó and Abonyi: where are the steady grades and the transitions, which grade is the reactor in, and which periods carry information on the kinetic parameters. The isothermal MMA reactor of Doyle, Ogunnaike and Pearson (1995) produces the data.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_applications/images/thumb/sphx_glr_plot_01_polymer_grades_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_applications/plot_01_polymer_grades`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Grade transitions of a polymerization reactor</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The process gain of a pH reactor changes by orders of magnitude along the titration curve, so a single linear model cannot describe it. Segmenting the record by its local dynamics (dynamic PCA, Bankó, 2015) and fitting a first-order ARX model to every segment shows how the local gain and time constant depend on the operating point -- the information needed to schedule a gain-scheduled controller.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_applications/images/thumb/sphx_glr_plot_02_ph_process_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_applications/plot_02_ph_process`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Operating regions of a pH neutralization process</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Once the regimes of a process are found, the operators need to know what they mean. A shallow decision tree turns the state labels into readable rules on the process variables; the regime transition network shows how the process moves between them; the boundary contributions tell which variables changed at every switch.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_applications/images/thumb/sphx_glr_plot_03_regime_explanation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_applications/plot_03_regime_explanation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Explaining operating regimes</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/11_applications/plot_01_polymer_grades
+   /auto_examples/11_applications/plot_02_ph_process
+   /auto_examples/11_applications/plot_03_regime_explanation
+

@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.get\_cost
+============================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: get_cost
+
+.. include:: mvtsa.segmentation.get_cost.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

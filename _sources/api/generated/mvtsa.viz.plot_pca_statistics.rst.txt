@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_pca\_statistics
+===============================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_pca_statistics
+
+.. include:: mvtsa.viz.plot_pca_statistics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

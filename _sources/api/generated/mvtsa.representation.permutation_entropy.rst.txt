@@ -1,0 +1,12 @@
+﻿mvtsa.representation.permutation\_entropy
+=========================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: permutation_entropy
+
+.. include:: mvtsa.representation.permutation_entropy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

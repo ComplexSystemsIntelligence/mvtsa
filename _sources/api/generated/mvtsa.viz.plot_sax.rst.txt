@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_sax
+===================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_sax
+
+.. include:: mvtsa.viz.plot_sax.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

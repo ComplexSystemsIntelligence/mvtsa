@@ -1,0 +1,6 @@
+﻿mvtsa.warping.STEP\_PATTERNS
+============================
+
+.. currentmodule:: mvtsa.warping
+
+.. autodata:: STEP_PATTERNS

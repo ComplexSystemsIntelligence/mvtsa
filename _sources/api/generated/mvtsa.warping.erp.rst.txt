@@ -1,0 +1,12 @@
+﻿mvtsa.warping.erp
+=================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: erp
+
+.. include:: mvtsa.warping.erp.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

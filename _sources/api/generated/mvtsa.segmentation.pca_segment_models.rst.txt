@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.pca\_segment\_models
+=======================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: pca_segment_models
+
+.. include:: mvtsa.segmentation.pca_segment_models.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

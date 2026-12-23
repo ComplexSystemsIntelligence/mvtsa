@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_segmentogram
+============================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_segmentogram
+
+.. include:: mvtsa.viz.plot_segmentogram.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

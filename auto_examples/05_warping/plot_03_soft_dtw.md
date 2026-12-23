@@ -1,0 +1,88 @@
+> Soft-DTW (Cuturi and Blondel, 2017) replaces the minimum of the DTW recursion by a soft minimum with temperature γ.
+
+Source: https://complexsystemsintelligence.github.io/mvtsa/auto_examples/05_warping/plot_03_soft_dtw.html
+
+# Soft-DTW: a differentiable alignment and its uncertainty
+
+Soft-DTW (Cuturi and Blondel, 2017) replaces the minimum of the DTW recursion by a soft minimum with temperature $\gamma$. The value is differentiable, its gradient with respect to the cost matrix is the *expected alignment* – a probability map that shows how certain the alignment is – and barycenters can be computed by gradient descent. The soft-DTW divergence (Blondel et al., 2021) is non-negative and zero only for identical series.
+
+```Python
+import matplotlib.pyplot as plt
+import numpy as np
+
+from mvtsa import viz
+from mvtsa import warping as wp
+from mvtsa.datasets import [random_time_warp](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.datasets.random_time_warp.html#mvtsa.datasets.random_time_warp)
+
+t = [np.linspace](https://numpy.org/doc/stable/reference/generated/numpy.linspace.html#numpy.linspace)(0, 1, 80)
+x = [np.sin](https://numpy.org/doc/stable/reference/generated/numpy.sin.html#numpy.sin)(2 * [np.pi](https://numpy.org/doc/stable/reference/constants.html#numpy.pi) * 2 * t) * [np.exp](https://numpy.org/doc/stable/reference/generated/numpy.exp.html#numpy.exp)(-2 * t)
+y = [random_time_warp](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.datasets.random_time_warp.html#mvtsa.datasets.random_time_warp)(x, strength=0.2, random_state=3)
+
+```
+
+## Expected alignment for three temperatures
+
+```Python
+fig, axes = [plt.subplots](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots)(1, 3, figsize=(9, 3.2))
+for ax, g in zip(axes, (0.01, 0.1, 1.0), strict=True):
+    value, E = [wp.soft_dtw_alignment](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.warping.soft_dtw_alignment.html#mvtsa.warping.soft_dtw_alignment)(x, y, gamma=g)
+    [viz.plot_alignment_uncertainty](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.viz.plot_alignment_uncertainty.html#mvtsa.viz.plot_alignment_uncertainty)(E, path=[wp.dtw_path](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.warping.dtw_path.html#mvtsa.warping.dtw_path)(x, y).path, ax=ax)
+    ax.set_title(f"$\\gamma$={g}, soft-DTW={value:.2f}")
+fig.tight_layout()
+
+```
+
+![$\gamma$=0.01, soft-DTW=-0.96, $\gamma$=0.1, soft-DTW=-12.31, $\gamma$=1.0, soft-DTW=-132.17](https://complexsystemsintelligence.github.io/mvtsa/_images/sphx_glr_plot_03_soft_dtw_001.png)
+
+## Divergence versus soft-DTW
+
+Soft-DTW of a series with itself is negative; the divergence corrects it.
+
+```Python
+for g in (0.01, 0.1, 1.0):
+    print(
+        f"gamma {g}: sdtw(x,x)={[wp.soft_dtw](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.warping.soft_dtw.html#mvtsa.warping.soft_dtw)(x, x, gamma=g):8.3f}  "
+        f"divergence(x,y)={[wp.soft_dtw_divergence](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.warping.soft_dtw_divergence.html#mvtsa.warping.soft_dtw_divergence)(x, y, g):.3f}"
+    )
+
+```
+
+```
+gamma 0.01: sdtw(x,x)=  -1.000  divergence(x,y)=0.051
+gamma 0.1: sdtw(x,x)= -12.588  divergence(x,y)=0.274
+gamma 1.0: sdtw(x,x)=-133.852  divergence(x,y)=1.676
+
+```
+
+## Barycenters: DBA and soft-DTW
+
+```Python
+rng = [np.random.default_rng](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng)(0)
+coll = [
+    [random_time_warp](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.datasets.random_time_warp.html#mvtsa.datasets.random_time_warp)(x, 0.25, random_state=s) + 0.03 * rng.normal(size=80)
+    for s in range(12)
+]
+avg_dba = [wp.dba](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.warping.dba.html#mvtsa.warping.dba)(coll, n_iter=10)
+avg_soft = [wp.soft_dtw_barycenter](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.warping.soft_dtw_barycenter.html#mvtsa.warping.soft_dtw_barycenter)(coll, gamma=0.1)
+fig, ax = [plt.subplots](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots)(figsize=(6, 3))
+for c in coll:
+    ax.plot(c, color="0.8", lw=0.8)
+ax.plot(
+    [np.mean](https://numpy.org/doc/stable/reference/generated/numpy.mean.html#numpy.mean)(coll, axis=0),
+    color="#999999",
+    lw=1.5,
+    ls="--",
+    label="arithmetic mean",
+)
+ax.plot(avg_dba, color="#285780", lw=2, label="DBA")
+ax.plot(avg_soft, color="#E69F00", lw=2, label="soft-DTW barycenter")
+ax.legend(frameon=False)
+[plt.show](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show)()
+
+```
+
+![plot 03 soft dtw](https://complexsystemsintelligence.github.io/mvtsa/_images/sphx_glr_plot_03_soft_dtw_002.png)
+
+**Total running time of the script:** (0 minutes 1.136 seconds)
+
+[Gallery generated by Sphinx-Gallery](https://sphinx-gallery.github.io)

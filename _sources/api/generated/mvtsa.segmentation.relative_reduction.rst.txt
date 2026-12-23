@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.relative\_reduction
+======================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: relative_reduction
+
+.. include:: mvtsa.segmentation.relative_reduction.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

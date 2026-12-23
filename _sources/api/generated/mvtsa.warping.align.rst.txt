@@ -1,0 +1,12 @@
+﻿mvtsa.warping.align
+===================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: align
+
+.. include:: mvtsa.warping.align.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

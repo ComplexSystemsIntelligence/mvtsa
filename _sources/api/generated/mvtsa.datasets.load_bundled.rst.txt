@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.load\_bundled
+============================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: load_bundled
+
+.. include:: mvtsa.datasets.load_bundled.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

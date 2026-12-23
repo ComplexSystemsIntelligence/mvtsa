@@ -1,0 +1,6 @@
+﻿mvtsa.segmentation.SEGMENTERS
+=============================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autodata:: SEGMENTERS

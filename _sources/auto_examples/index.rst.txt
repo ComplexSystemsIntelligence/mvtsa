@@ -1,0 +1,1115 @@
+:orphan:
+
+Example gallery
+===============
+
+Every example generates or loads its own data -- synthetic series whose
+segments, regimes, classes or warpings are known, simulated chemical
+processes (a pH neutralization reactor and the methyl methacrylate
+polymerization reactor), and three real collections of the UEA & UCR
+archives -- explains the method, draws the result and ends with a short
+study of the main parameter. The same scripts produce the figures of the
+book; the code printed in the book is extracted from them.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+First steps: series, segmentations, representations, PCA models
+---------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A multivariate series of three variables whose correlation structure switches three times -- the means and variances stay the same, so no variable shows the changes on its own. A PCA-based bottom-up segmentation (Abonyi et al., 2005) finds them, and the result is compared with the truth.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_first_steps_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_first_steps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">First steps: segment, look, evaluate</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Four ways to summarize a noisy signal: piecewise aggregate and piecewise linear approximations, the symbolic SAX word and the qualitative episodes of trend analysis (Cheung and Stephanopoulos, 1990; Balaskó et al., 2007).">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_02_representations_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_02_representations`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Representations: PAA, PLA, SAX, episodes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A PCA model fitted on normal operation describes the correlation of the variables; the Hotelling T^2 statistic measures the variation inside the model, the Q statistic the distance from it. When the correlation structure changes, Q exceeds its control limit -- the principle behind PCA-based segmentation and monitoring.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_03_pca_models_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_03_pca_models`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PCA models: T², Q and similarity factors</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Cost-based segmentation: costs, search strategies, number of segments
+---------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Any cost can be combined with any search strategy. Here a piecewise stationary series with changes of the mean, the variance and the correlation is segmented with five costs and five strategies.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_cost_segmentation/images/thumb/sphx_glr_plot_01_costs_and_search_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_cost_segmentation/plot_01_costs_and_search`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Costs and search strategies</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bottom-up segmentation produces a whole hierarchy of segmentations in one run. The segmentogram shows every level; change points that survive many merges are the important ones. The cost curve and its relative reduction rate (Bankó, 2015) tell where adding segments stops paying off.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_cost_segmentation/images/thumb/sphx_glr_plot_02_segmentogram_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_cost_segmentation/plot_02_segmentogram`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The merge hierarchy: segmentogram and persistence</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Five rules for the number of segments on one series: the knee of the cost curve, the relative reduction rate, BIC, a permutation test (after Vasko and Toivonen, 2002) and the persistence of the change points.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_cost_segmentation/images/thumb/sphx_glr_plot_03_number_of_segments_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_cost_segmentation/plot_03_number_of_segments`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How many segments?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Latent-variable segmentation: PCA, dynamic PCA, recursive PCA, fuzzy and Fisher segmentation
+--------------------------------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Abonyi et al. (2005) segment a multivariate series so that the PCA model of every segment describes its samples well: the cost of a segment is the sum of the reconstruction errors (Q) or of the Hotelling T^2 values of its samples. Bankó (2015, Eq. 3.1) uses the same costs with bottom-up search for correlation-based warping. Q reacts to changes of the correlation structure, T^2 to changes of the variation within the model; their sum is the full squared reconstruction distance.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_latent_segmentation/images/thumb/sphx_glr_plot_01_pca_t2_q_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_latent_segmentation/plot_01_pca_t2_q`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PCA segmentation with the T² and Q statistics</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When the segments differ in their dynamics -- here a second-order system whose parameters change while the static gain is kept -- a static PCA model sees nothing. Dynamic PCA (Ku et al., 1995) augments every sample with its lagged values, so that the principal subspace of the lag matrix encodes the input--output dynamics; segmenting with it (Dobos and Abonyi, 2012; Bankó, 2015) recovers the changes. The number of lags can be chosen from the eigenvalues of the covariance of the lag matrix: a lag that completes a dynamic relation makes the smallest eigenvalue drop by orders of magnitude.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_latent_segmentation/images/thumb/sphx_glr_plot_02_dynamic_pca_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_latent_segmentation/plot_02_dynamic_pca`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dynamic PCA segmentation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dobos and Abonyi (2012) segment process data on line: a recursive PCA model is updated at every sample with a variable forgetting factor, and the Krzanowski similarity between the running model and the model of the current segment signals a change. Because the recursive model needs some samples to follow a change, the detection comes with a delay; a retrospective search over the samples of the closing segment localizes the change exactly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_latent_segmentation/images/thumb/sphx_glr_plot_03_recursive_pca_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_latent_segmentation/plot_03_recursive_pca`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">On-line segmentation with recursive PCA</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Abonyi, Feil, Nemeth and Arva (2005) treat segmentation as clustering in which every cluster has a Gaussian membership in time and a probabilistic PCA model of the variables. The memberships are fuzzy, so gradual transitions show up as overlapping segments; compatible clusters are merged and a monotone crisp labelling is read off at the end.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_latent_segmentation/images/thumb/sphx_glr_plot_04_fuzzy_segmentation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_latent_segmentation/plot_04_fuzzy_segmentation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fuzzy segmentation with the modified Gath--Geva algorithm</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which parts of a long operating record are worth using to identify a process model? Dobos, Bankó and Abonyi (2009) answer it with optimal experiment design: the Fisher information matrix of a time window, built from the output sensitivities with respect to the model parameters, tells how much the window says about the parameters. The criterion series is segmented, and the segments are ranked by information. The case study is the isothermal free-radical polymerization of methyl methacrylate in a CSTR (Doyle, Ogunnaike and Pearson, 1995).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_latent_segmentation/images/thumb/sphx_glr_plot_05_fisher_mma_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_latent_segmentation/plot_05_fisher_mma`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Informative segments for parameter estimation (MMA polymerization)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Abonyi, Kulcsár, Balaton and Nagy (2013) segment energy monitoring data so that within every segment the key energy indicator depends linearly on the operating variables. The cost of a segment is the residual of a regression of the target column on the others (~mvtsa.segmentation.CostRegression); a change of the coefficients -- a different operating regime -- is a change point even when every variable moves smoothly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_latent_segmentation/images/thumb/sphx_glr_plot_06_energy_regression_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_latent_segmentation/plot_06_energy_regression`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Operating ranges of an energy indicator</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Probabilistic, profile-based and state-based segmentation
+---------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Adams and MacKay (2007) maintain the posterior distribution of the run length -- the time since the last change -- and update it with every new sample using the predictive distribution of a conjugate model. Here a Normal--inverse-Wishart model detects changes of the mean and the covariance of a three-variable series.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_modern_segmentation/images/thumb/sphx_glr_plot_01_bocpd_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_modern_segmentation/plot_01_bocpd`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bayesian on-line change point detection</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Segments of a process often return to a few recurring states. Three ways to find them: a sticky Gaussian hidden Markov model, segmentation followed by clustering of the segments (with the 2-Wasserstein distance of their Gaussian descriptions), and a TICC-style model that assigns windows to sparse Gaussian graphical models with a switching penalty (Hallac et al., 2017).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_modern_segmentation/images/thumb/sphx_glr_plot_02_states_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_modern_segmentation/plot_02_states`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Recurring operating states</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When the segments differ in the shape of repeating patterns rather than in their statistics, subsequence methods work best. FLUSS (Gharghabi et al., 2017) counts the nearest-neighbour arcs of the matrix profile that cross every position: few crossings mean a boundary. ClaSP (Ermshaus et al., 2023) scores every split by how well a k-nearest-neighbour classifier can tell the subsequences of the two sides apart.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_modern_segmentation/images/thumb/sphx_glr_plot_03_clasp_fluss_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_modern_segmentation/plot_03_clasp_fluss`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Shape changes: ClaSP and FLUSS</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two neighbouring segments belong together if no model can tell their samples apart. PredictiveSegmenter turns this idea -- the classifier two-sample test (Lopez-Paz and Oquab, 2017) -- into a bottom-up merging criterion: the cross-validated accuracy of a classifier that predicts the side of every sample, rescaled so that chance level is zero. With kind=&quot;regression&quot; the criterion is the loss of predicting the variables of one segment with a model trained on the other. Any scikit-learn estimator can be plugged in.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_modern_segmentation/images/thumb/sphx_glr_plot_04_predictive_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_modern_segmentation/plot_04_predictive`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Predictive homogeneity with any scikit-learn model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Different segmenters make different mistakes. The boundary agreement -- the kernel-smoothed fraction of members that place a change point near every sample -- shows where they agree, and its peaks above one half form a consensus segmentation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_modern_segmentation/images/thumb/sphx_glr_plot_05_consensus_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_modern_segmentation/plot_05_consensus`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Consensus of segmentations</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three ways to segment data that arrive sample by sample: a multivariate CUSUM chart, recursive PCA (see the latent-variable examples) and a batch segmenter applied to a sliding buffer, which reports a change point once it is far enough from the end of the buffer to be stable.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_modern_segmentation/images/thumb/sphx_glr_plot_06_streaming_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_modern_segmentation/plot_06_streaming`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Segmentation of a data stream</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Elastic similarity: DTW and its relatives
+-----------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="DTW (Sakoe and Chiba, 1978) aligns two series by a monotone warping path that minimizes the accumulated local cost. Global constraints -- the Sakoe--Chiba band or the Itakura parallelogram -- limit how far the path may leave the diagonal: they speed up the computation and prevent pathological alignments. Lower bounds (Kim et al., 2001; Keogh, 2002) prune nearest-neighbour searches.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_warping/images/thumb/sphx_glr_plot_01_dtw_basics_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_warping/plot_01_dtw_basics`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dynamic time warping and global constraints</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The CBF problem (Saito, 1994) is the classic test of elastic measures: the three classes differ in shape, but the onset and length of the events vary. The leave-one-out 1-nearest-neighbour accuracy compares Euclidean distance, DTW and its variants (derivative, weighted, amerced, shape-based) and the edit-type measures (LCSS, EDR, ERP, TWED, MSM).">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_warping/images/thumb/sphx_glr_plot_02_dtw_variants_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_warping/plot_02_dtw_variants`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A family of elastic measures on Cylinder--Bell--Funnel</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Soft-DTW (Cuturi and Blondel, 2017) replaces the minimum of the DTW recursion by a soft minimum with temperature \gamma. The value is differentiable, its gradient with respect to the cost matrix is the expected alignment -- a probability map that shows how certain the alignment is -- and barycenters can be computed by gradient descent. The soft-DTW divergence (Blondel et al., 2021) is non-negative and zero only for identical series.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_warping/images/thumb/sphx_glr_plot_03_soft_dtw_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_warping/plot_03_soft_dtw`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Soft-DTW: a differentiable alignment and its uncertainty</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How much warping does a data set need? Path statistics (the share of diagonal steps, the longest horizontal or vertical run, the area between the path and the diagonal) and the tightness of warping (ToW) describe the alignments; the window that maximizes the leave-one-out accuracy can be learned (Ratanamahatana and Keogh, 2004); and an elastic ensemble (Lines and Bagnall, 2015) combines several measures.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_warping/images/thumb/sphx_glr_plot_04_diagnostics_learning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_warping/plot_04_diagnostics_learning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Diagnosing and tuning warping</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Correlation-based and segment-level warping
+-------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bankó and Abonyi (2012) compare multivariate series by the sequence of their correlation structures: every series is segmented bottom-up so that the segments are homogeneous in the PCA sense, and DTW aligns the segment sequences with the local dissimilarity 1-s_{PCA} (Krzanowski). The warping runs over a few dozen segments instead of hundreds of samples, so it is fast, and it ignores differences that do not change the correlation of the variables. The example uses synthetic on-line signatures (pen position, pressure and angles).">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_01_cbdtw_signatures_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_01_cbdtw_signatures`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Correlation-based dynamic time warping</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The classes of this collection share the same pool of correlation structures and differ only in their order; the means and variances are the same everywhere and the noise is strong. Sample-level DTW sees mostly noise, while CBDTW compares the latent structures directly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_02_correlation_sequences_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_02_correlation_sequences`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">When the information is in the correlation structure</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bankó&#x27;s second thesis extends CBDTW with dynamic PCA: the segments are homogeneous in their dynamics, and the segment models are built on lag-augmented data, so that series are compared by the sequence of their input--output behaviour. Here the classes differ only in the order in which the time constant of a first-order system changes; every series has three regimes, so three segments are used.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_03_dynamic_cbdtw_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_03_dynamic_cbdtw`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Process-dynamics-aware warping: DPCA-CBDTW</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Twelve LPC cepstrum coefficients of nine speakers uttering the vowel pair /ae/ (Kudo, Toyama and Shimbo, 1999; UEA archive). The series are short (7 to 29 frames), so a segment carries few samples. The correlation structure alone (Krzanowski) separates the speakers poorly; local dissimilarities that compare whole Gaussian segment models -- mean and covariance -- work as well as sample-level DTW at a fraction of the cost.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_04_japanese_vowels_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_04_japanese_vowels`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Real data: Japanese vowels and Riemannian local distances</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bankó and Abonyi (2015) warp piecewise linear approximations. A segment is described by its mean and by the angle of its slope; MPLA compares means, SPLA the slope angles, and the mixed MDPLA measure their weighted sum. The tightness of warping (ToW) -- the average warping path length relative to the segment count -- shows that the mixed measure warps less, i.e. its alignments are more natural.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_05_pla_mdpla_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_05_pla_mdpla`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Piecewise linear warping: MPLA, SPLA and MDPLA</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="MixedSegmentDistance generalizes MDPLA to multivariate segment models: the dissimilarity of two segments is a weighted sum of the differences of their levels, trends, correlation structures, scales and durations. The weights are learned by leave-one-out accuracy on a simplex grid. The example uses the BasicMotions recordings (accelerometer and gyroscope, UEA archive).">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_06_mixed_segments_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_06_mixed_segments`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A multivariate mixed segment distance</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Balaskó, Bankó and Abonyi (2007) describe a signal by its sequence of triangular episodes (concave/convex increase and decrease, steady and linear parts) and compare two signals by aligning their episode strings with the Needleman--Wunsch algorithm and a primitive substitution table. Weighting the episodes by their size makes small wiggles count less. The alignment works on a handful of symbols, so it is fast and insensitive to the time scale.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_correlation_warping/images/thumb/sphx_glr_plot_07_episodes_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_correlation_warping/plot_07_episodes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Comparing qualitative trends: episode alignment</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Clustering time series, segments and trajectories
+-------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Partitional clustering needs a distance and a notion of a cluster centre. TimeSeriesKMeans averages with the arithmetic mean (Euclidean), DBA (DTW; Petitjean et al., 2011) or the soft-DTW barycenter; k-Shape (Paparrizos and Gravano, 2015) uses the shape-based distance and a centroid computed from the leading eigenvector; k-medoids and fuzzy c-medoids only need a distance matrix, so any elastic measure works. The synthetic control chart data (Alcock and Manolopoulos, 1999) have six classes: normal, cyclic, increasing and decreasing trends, upward and downward shifts.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_clustering/images/thumb/sphx_glr_plot_01_partitional_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_clustering/plot_01_partitional`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Partitional clustering: k-means, k-Shape, k-medoids</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Hierarchical clustering of a distance matrix shows the structure of a collection at every level. Sammon mapping (Sammon, 1969) draws the matrix in two dimensions while preserving small distances; the fuzzy Sammon mapping (Feil, Balaskó and Abonyi, 2007) maps the objects relative to the cluster prototypes using the fuzzy memberships, which makes the map of a large collection fast and faithful to the clustering.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_clustering/images/thumb/sphx_glr_plot_02_hierarchical_maps_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_clustering/plot_02_hierarchical_maps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hierarchical clustering and distance maps</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Forty recordings of four activities (standing, walking, running, badminton) from a wrist-worn accelerometer and gyroscope (UEA archive). Elastic measures, correlation-based warping, interpretable features and path signatures (Chen, 1958; Lyons, 2014) are compared as bases for clustering, and consensus clustering combines them.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_clustering/images/thumb/sphx_glr_plot_03_basic_motions_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_clustering/plot_03_basic_motions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Clustering multivariate recordings: BasicMotions</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Instead of clustering whole series, every series is segmented and the segments of all series are clustered. The result is a vocabulary of operating patterns: each series becomes a sequence of pattern labels, and the patterns can be compared across batches, shifts or units.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_clustering/images/thumb/sphx_glr_plot_04_segment_clustering_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_clustering/plot_04_segment_clustering`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Clustering segments: recurring patterns across series</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When many objects (units, sensors, countries, customers) are observed in the same phase space over time, two questions arise: which objects move along similar paths, and which ones stay neighbours over time. The neighbourhood-preservation similarity -- the share of time steps at which two objects are among each other&#x27;s nearest neighbours -- answers the second, and DBSCAN on it yields groups of co-moving objects.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_clustering/images/thumb/sphx_glr_plot_05_trajectories_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_clustering/plot_05_trajectories`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Objects that move together: trajectory clustering</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Evaluation, validation and benchmarking
+---------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="No single number describes how good a segmentation is. The F1 score of the change points within a margin counts detections; the covering (Arbelaez et al., 2011) measures how well the segments overlap; the Hausdorff distance gives the worst boundary error; the annotation error compares the numbers of change points. The example shows how the metrics react to typical mistakes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_evaluation/images/thumb/sphx_glr_plot_01_metrics_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_evaluation/plot_01_metrics`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measuring segmentation quality</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Without ground truth, a segmentation can still be validated: change points that persist when the data are perturbed -- noise added, a random block segmented -- are trustworthy; those that come and go are not. The boundary frequency over the perturbed runs measures the support of every change point.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_evaluation/images/thumb/sphx_glr_plot_02_stability_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_evaluation/plot_02_stability`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Is the segmentation stable?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A fair comparison runs every method on many data sets and tests whether the differences are significant. The Friedman test checks whether the average ranks differ at all; the Nemenyi critical difference (Demšar, 2006) tells which pairs differ. Here ten synthetic series with changes of the mean, the variance and the correlation are segmented by eight methods.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_evaluation/images/thumb/sphx_glr_plot_03_benchmark_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_evaluation/plot_03_benchmark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Benchmarking segmenters with statistical tests</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Parameters can be tuned against labelled series by grid search on a segmentation metric, or without labels by maximizing stability. The sensitivity analysis of a single parameter shows how robust the method is.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_evaluation/images/thumb/sphx_glr_plot_04_tuning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_evaluation/plot_04_tuning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tuning segmenter parameters</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Visualization and interpretation
+--------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A segmentation is only useful if it can be explained. The dashboard combines the segmented series, the timeline of states, the cost curve of the merge hierarchy and the contributions of the variables to every change (shifts of the mean, the variance and the correlation). The segment table summarizes every segment by its statistics and principal directions.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_visualization/images/thumb/sphx_glr_plot_01_dashboard_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_visualization/plot_01_dashboard`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A one-page segmentation report</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A visibility graph turns a series into a network: two samples are linked if the straight line between them passes above all samples in between (Lacasa et al., 2008); in the horizontal version the line must be horizontal (Luque et al., 2009). Labelling the nodes with the zones of a Shewhart control chart -- C within one sigma, B within two, A within three -- and the Western Electric rule violations gives a network view of process capability: the zone-transition statistics of the edges change when the process drifts.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_visualization/images/thumb/sphx_glr_plot_02_visibility_graphs_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_visualization/plot_02_visibility_graphs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Six-sigma visibility graphs</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Recurrence plots (Eckmann et al., 1987) show when a trajectory returns to earlier states; their texture reveals periodicity, drift and regime changes. Gramian angular and Markov transition fields (Wang and Oates, 2015) encode a series as an image for image-based learning, and the ordinal partition network (Small, 2013) describes the transitions between ordinal patterns.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_visualization/images/thumb/sphx_glr_plot_03_recurrence_images_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_visualization/plot_03_recurrence_images`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Series as images and networks</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Warping paths, the accumulated cost and the uncertainty of an alignment explain why two series are similar; maps of a distance matrix show the structure of a whole collection; prototypes summarize the clusters. The example uses GunPoint (two classes of hand movements, UEA &amp; UCR archive).">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_visualization/images/thumb/sphx_glr_plot_04_warping_maps_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_visualization/plot_04_warping_maps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Looking inside alignments and collections</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Reproducible analyses and model operations
+------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An analysis that should run every day has to be reproducible: the same configuration, the same preprocessing and the same learned regimes. The AnalysisPipeline standardizes the data, segments it, learns recurring regimes from the segments of the training data and labels new data with them. Every object can be written to a JSON or YAML configuration; fitted models are saved with checksums, library versions and a fingerprint of the training data, and a registry keeps their versions and stages.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_mlops/images/thumb/sphx_glr_plot_01_pipeline_registry_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_mlops/plot_01_pipeline_registry`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From analysis to a deployable model</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A model learned on reference data is only valid while the process behaves like the reference. The DriftMonitor checks every new batch: the exceedance rates of the T^2 and Q limits of the reference PCA model, the Krzanowski similarity of the batch model, the distribution shift of every variable (Kolmogorov--Smirnov, population stability index) and, optionally, the distribution of segment durations. A data contract catches schema and range violations before any of this.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_mlops/images/thumb/sphx_glr_plot_02_drift_monitoring_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_mlops/plot_02_drift_monitoring`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Monitoring a deployed model for drift</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Comparing settings is an experiment, and experiments should leave a trace. The ExperimentTracker logs parameters, metrics, figures and models of every run to a local folder (and to MLflow when it is installed and requested). A model card documents what a model is for, how it was evaluated and where its limits are (Mitchell et al., 2019).">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_mlops/images/thumb/sphx_glr_plot_03_tracking_cards_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_mlops/plot_03_tracking_cards`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Experiment tracking and model cards</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Case studies
+------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A polymer plant produces several grades -- here three target molecular weights of poly(methyl methacrylate) -- and switches between them. The historical record of such a plant is the raw material of three questions studied by Dobos, Bankó and Abonyi: where are the steady grades and the transitions, which grade is the reactor in, and which periods carry information on the kinetic parameters. The isothermal MMA reactor of Doyle, Ogunnaike and Pearson (1995) produces the data.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_applications/images/thumb/sphx_glr_plot_01_polymer_grades_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_applications/plot_01_polymer_grades`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Grade transitions of a polymerization reactor</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The process gain of a pH reactor changes by orders of magnitude along the titration curve, so a single linear model cannot describe it. Segmenting the record by its local dynamics (dynamic PCA, Bankó, 2015) and fitting a first-order ARX model to every segment shows how the local gain and time constant depend on the operating point -- the information needed to schedule a gain-scheduled controller.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_applications/images/thumb/sphx_glr_plot_02_ph_process_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_applications/plot_02_ph_process`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Operating regions of a pH neutralization process</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Once the regimes of a process are found, the operators need to know what they mean. A shallow decision tree turns the state labels into readable rules on the process variables; the regime transition network shows how the process moves between them; the boundary contributions tell which variables changed at every switch.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_applications/images/thumb/sphx_glr_plot_03_regime_explanation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_applications/plot_03_regime_explanation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Explaining operating regimes</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /auto_examples/01_basics/index.rst
+   /auto_examples/02_cost_segmentation/index.rst
+   /auto_examples/03_latent_segmentation/index.rst
+   /auto_examples/04_modern_segmentation/index.rst
+   /auto_examples/05_warping/index.rst
+   /auto_examples/06_correlation_warping/index.rst
+   /auto_examples/07_clustering/index.rst
+   /auto_examples/08_evaluation/index.rst
+   /auto_examples/09_visualization/index.rst
+   /auto_examples/10_mlops/index.rst
+   /auto_examples/11_applications/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: auto_examples_python.zip </auto_examples/auto_examples_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: auto_examples_jupyter.zip </auto_examples/auto_examples_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

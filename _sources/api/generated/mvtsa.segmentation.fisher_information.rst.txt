@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.fisher\_information
+======================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: fisher_information
+
+.. include:: mvtsa.segmentation.fisher_information.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

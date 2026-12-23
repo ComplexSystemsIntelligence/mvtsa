@@ -1,0 +1,12 @@
+﻿mvtsa.representation.ordinal\_partition\_network
+================================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: ordinal_partition_network
+
+.. include:: mvtsa.representation.ordinal_partition_network.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.preprocessing.moving\_average
+===================================
+
+.. currentmodule:: mvtsa.preprocessing
+
+.. autofunction:: moving_average
+
+.. include:: mvtsa.preprocessing.moving_average.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

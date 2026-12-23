@@ -1,0 +1,12 @@
+﻿mvtsa.warping.episode\_distance
+===============================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: episode_distance
+
+.. include:: mvtsa.warping.episode_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

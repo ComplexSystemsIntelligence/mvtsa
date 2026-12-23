@@ -1,0 +1,6 @@
+﻿mvtsa.representation.QTA\_SUBSTITUTION
+======================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autodata:: QTA_SUBSTITUTION

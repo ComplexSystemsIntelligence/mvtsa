@@ -1,0 +1,12 @@
+﻿mvtsa.representation.horizontal\_visibility\_graph
+==================================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: horizontal_visibility_graph
+
+.. include:: mvtsa.representation.horizontal_visibility_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

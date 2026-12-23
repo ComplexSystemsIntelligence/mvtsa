@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.segmentation\_stability
+========================================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: segmentation_stability
+
+.. include:: mvtsa.evaluation.segmentation_stability.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

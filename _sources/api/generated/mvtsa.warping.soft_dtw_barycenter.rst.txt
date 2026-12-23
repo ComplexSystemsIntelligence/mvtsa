@@ -1,0 +1,12 @@
+﻿mvtsa.warping.soft\_dtw\_barycenter
+===================================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: soft_dtw_barycenter
+
+.. include:: mvtsa.warping.soft_dtw_barycenter.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

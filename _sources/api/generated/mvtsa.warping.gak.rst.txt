@@ -1,0 +1,12 @@
+﻿mvtsa.warping.gak
+=================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: gak
+
+.. include:: mvtsa.warping.gak.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

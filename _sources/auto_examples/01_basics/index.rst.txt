@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_01_basics:
+
+First steps: series, segmentations, representations, PCA models
+---------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A multivariate series of three variables whose correlation structure switches three times -- the means and variances stay the same, so no variable shows the changes on its own. A PCA-based bottom-up segmentation (Abonyi et al., 2005) finds them, and the result is compared with the truth.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_first_steps_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_first_steps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">First steps: segment, look, evaluate</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Four ways to summarize a noisy signal: piecewise aggregate and piecewise linear approximations, the symbolic SAX word and the qualitative episodes of trend analysis (Cheung and Stephanopoulos, 1990; Balaskó et al., 2007).">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_02_representations_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_02_representations`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Representations: PAA, PLA, SAX, episodes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A PCA model fitted on normal operation describes the correlation of the variables; the Hotelling T^2 statistic measures the variation inside the model, the Q statistic the distance from it. When the correlation structure changes, Q exceeds its control limit -- the principle behind PCA-based segmentation and monitoring.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_03_pca_models_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_03_pca_models`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PCA models: T², Q and similarity factors</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_basics/plot_01_first_steps
+   /auto_examples/01_basics/plot_02_representations
+   /auto_examples/01_basics/plot_03_pca_models
+

@@ -1,0 +1,12 @@
+﻿mvtsa.simplify.compression\_report
+==================================
+
+.. currentmodule:: mvtsa.simplify
+
+.. autofunction:: compression_report
+
+.. include:: mvtsa.simplify.compression_report.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

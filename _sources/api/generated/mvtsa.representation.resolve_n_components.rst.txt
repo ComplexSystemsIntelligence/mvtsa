@@ -1,0 +1,12 @@
+﻿mvtsa.representation.resolve\_n\_components
+===========================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: resolve_n_components
+
+.. include:: mvtsa.representation.resolve_n_components.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

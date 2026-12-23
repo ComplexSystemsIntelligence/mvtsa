@@ -1,0 +1,12 @@
+﻿mvtsa.simplify.smooth\_states
+=============================
+
+.. currentmodule:: mvtsa.simplify
+
+.. autofunction:: smooth_states
+
+.. include:: mvtsa.simplify.smooth_states.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.distances.cosine\_distance
+================================
+
+.. currentmodule:: mvtsa.distances
+
+.. autofunction:: cosine_distance
+
+.. include:: mvtsa.distances.cosine_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

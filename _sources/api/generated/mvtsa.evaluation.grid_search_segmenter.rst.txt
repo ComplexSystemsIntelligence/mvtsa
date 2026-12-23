@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.grid\_search\_segmenter
+========================================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: grid_search_segmenter
+
+.. include:: mvtsa.evaluation.grid_search_segmenter.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.make\_correlation\_sequences
+===========================================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: make_correlation_sequences
+
+.. include:: mvtsa.datasets.make_correlation_sequences.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

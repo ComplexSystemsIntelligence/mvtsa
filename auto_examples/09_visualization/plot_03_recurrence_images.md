@@ -1,0 +1,93 @@
+> Recurrence plots (Eckmann et al., 1987) show when a trajectory returns to earlier states; their texture reveals periodicity, drift and regime changes.
+
+Source: https://complexsystemsintelligence.github.io/mvtsa/auto_examples/09_visualization/plot_03_recurrence_images.html
+
+# Series as images and networks
+
+Recurrence plots (Eckmann et al., 1987) show when a trajectory returns to earlier states; their texture reveals periodicity, drift and regime changes. Gramian angular and Markov transition fields (Wang and Oates, 2015) encode a series as an image for image-based learning, and the ordinal partition network (Small, 2013) describes the transitions between ordinal patterns.
+
+```Python
+import matplotlib.pyplot as plt
+import numpy as np
+
+from mvtsa import representation as rp
+from mvtsa import viz
+
+t = [np.arange](https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange)(600)
+rng = [np.random.default_rng](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng)(0)
+x = [np.r_](https://numpy.org/doc/stable/reference/generated/numpy.r_.html#numpy.r_)[
+    [np.sin](https://numpy.org/doc/stable/reference/generated/numpy.sin.html#numpy.sin)(2 * [np.pi](https://numpy.org/doc/stable/reference/constants.html#numpy.pi) * t[:300] / 30), [np.cumsum](https://numpy.org/doc/stable/reference/generated/numpy.cumsum.html#numpy.cumsum)(rng.normal(0, 0.15, 300))
+] + 0.05 * rng.normal(size=600)
+
+```
+
+## Recurrence plot of a periodic and a random-walk regime
+
+```Python
+R = [rp.recurrence_plot](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.representation.recurrence_plot.html#mvtsa.representation.recurrence_plot)(x, dim=3, tau=5, percentage=10)
+G = [rp.recurrence_network](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.representation.recurrence_network.html#mvtsa.representation.recurrence_network)(x, dim=3, tau=5)
+print(
+    "recurrence rate:",
+    R.mean().round(3),
+    "| network:",
+    {
+        k: round(v, 3)
+        for k, v in [rp.graph_features](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.representation.graph_features.html#mvtsa.representation.graph_features)(G).items()
+        if k in ("mean_degree", "clustering")
+    },
+)
+[viz.plot_recurrence](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.viz.plot_recurrence.html#mvtsa.viz.plot_recurrence)(R, title="recurrence plot (10 % recurrence rate)")
+
+```
+
+![recurrence plot (10 % recurrence rate)](https://complexsystemsintelligence.github.io/mvtsa/_images/sphx_glr_plot_03_recurrence_images_001.png)
+
+```
+recurrence rate: 0.1 | network: {'mean_degree': 58.902, 'clustering': 0.676}
+
+<Axes: title={'center': 'recurrence plot (10 % recurrence rate)'}, xlabel='time', ylabel='time'>
+
+```
+
+## Gramian angular and Markov transition fields
+
+```Python
+gaf = [rp.gramian_angular_field](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.representation.gramian_angular_field.html#mvtsa.representation.gramian_angular_field)(x[:300], n_bins=100)
+mtf = [rp.markov_transition_field](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.representation.markov_transition_field.html#mvtsa.representation.markov_transition_field)(x[:300], n_states=8, n_bins=100)
+fig, axes = [plt.subplots](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots)(1, 2, figsize=(8, 3.8))
+axes[0].imshow(gaf, origin="lower", cmap="RdBu_r")
+axes[0].set_title("Gramian angular summation field")
+axes[1].imshow(mtf, origin="lower", cmap="viridis")
+axes[1].set_title("Markov transition field")
+
+```
+
+![Gramian angular summation field, Markov transition field](https://complexsystemsintelligence.github.io/mvtsa/_images/sphx_glr_plot_03_recurrence_images_002.png)
+
+```
+Text(0.5, 1.0, 'Markov transition field')
+
+```
+
+## Ordinal partition networks
+
+```Python
+for name, seg in [("periodic", x[:300]), ("random walk", x[300:])]:
+    N = [rp.ordinal_partition_network](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.representation.ordinal_partition_network.html#mvtsa.representation.ordinal_partition_network)(seg, order=4, delay=3)
+    print(
+        f"{name:12s}: {N.number_of_nodes()} ordinal patterns, {N.number_of_edges()} transitions, "
+        f"permutation entropy {[rp.permutation_entropy](https://complexsystemsintelligence.github.io/mvtsa/api/generated/mvtsa.representation.permutation_entropy.html#mvtsa.representation.permutation_entropy)(seg, order=4, delay=3):.3f}"
+    )
+[plt.show](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show)()
+
+```
+
+```
+periodic    : 14 ordinal patterns, 30 transitions, permutation entropy 0.633
+random walk : 24 ordinal patterns, 147 transitions, permutation entropy 0.910
+
+```
+
+**Total running time of the script:** (0 minutes 0.414 seconds)
+
+[Gallery generated by Sphinx-Gallery](https://sphinx-gallery.github.io)

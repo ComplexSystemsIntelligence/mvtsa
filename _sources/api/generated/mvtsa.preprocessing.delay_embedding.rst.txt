@@ -1,0 +1,12 @@
+﻿mvtsa.preprocessing.delay\_embedding
+====================================
+
+.. currentmodule:: mvtsa.preprocessing
+
+.. autofunction:: delay_embedding
+
+.. include:: mvtsa.preprocessing.delay_embedding.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

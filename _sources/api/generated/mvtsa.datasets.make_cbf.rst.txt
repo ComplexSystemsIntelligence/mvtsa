@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.make\_cbf
+========================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: make_cbf
+
+.. include:: mvtsa.datasets.make_cbf.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

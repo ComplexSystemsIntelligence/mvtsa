@@ -1,0 +1,12 @@
+﻿mvtsa.io.collection\_from\_long
+===============================
+
+.. currentmodule:: mvtsa.io
+
+.. autofunction:: collection_from_long
+
+.. include:: mvtsa.io.collection_from_long.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

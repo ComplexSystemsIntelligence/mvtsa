@@ -1,0 +1,12 @@
+﻿mvtsa.explain.describe\_segments
+================================
+
+.. currentmodule:: mvtsa.explain
+
+.. autofunction:: describe_segments
+
+.. include:: mvtsa.explain.describe_segments.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

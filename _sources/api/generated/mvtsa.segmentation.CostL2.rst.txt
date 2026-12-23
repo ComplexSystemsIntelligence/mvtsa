@@ -1,0 +1,15 @@
+﻿mvtsa.segmentation.CostL2
+=========================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autoclass:: CostL2
+   :members:
+   :inherited-members:
+   :exclude-members: set_fit_request, set_predict_request, set_score_request, set_transform_request, set_partial_fit_request, set_output
+
+.. include:: mvtsa.segmentation.CostL2.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.warping.shape\_dtw
+========================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: shape_dtw
+
+.. include:: mvtsa.warping.shape_dtw.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.distances.pairwise\_distances
+===================================
+
+.. currentmodule:: mvtsa.distances
+
+.. autofunction:: pairwise_distances
+
+.. include:: mvtsa.distances.pairwise_distances.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

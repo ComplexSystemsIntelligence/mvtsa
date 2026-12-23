@@ -1,0 +1,12 @@
+﻿mvtsa.warping.align\_episodes
+=============================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: align_episodes
+
+.. include:: mvtsa.warping.align_episodes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

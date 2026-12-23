@@ -1,0 +1,12 @@
+﻿mvtsa.datasets.fetch\_ucr\_uea
+==============================
+
+.. currentmodule:: mvtsa.datasets
+
+.. autofunction:: fetch_ucr_uea
+
+.. include:: mvtsa.datasets.fetch_ucr_uea.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

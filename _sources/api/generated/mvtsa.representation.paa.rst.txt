@@ -1,0 +1,12 @@
+﻿mvtsa.representation.paa
+========================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: paa
+
+.. include:: mvtsa.representation.paa.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

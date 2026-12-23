@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.penalty\_path
+================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: penalty_path
+
+.. include:: mvtsa.segmentation.penalty_path.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

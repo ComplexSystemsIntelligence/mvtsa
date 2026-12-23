@@ -1,0 +1,12 @@
+﻿mvtsa.warping.learn\_segment\_weights
+=====================================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: learn_segment_weights
+
+.. include:: mvtsa.warping.learn_segment_weights.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.mean\_boundary\_error
+======================================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: mean_boundary_error
+
+.. include:: mvtsa.evaluation.mean_boundary_error.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

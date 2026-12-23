@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.sensitivity
+============================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: sensitivity
+
+.. include:: mvtsa.evaluation.sensitivity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.f1\_score\_cp
+==============================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: f1_score_cp
+
+.. include:: mvtsa.evaluation.f1_score_cp.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

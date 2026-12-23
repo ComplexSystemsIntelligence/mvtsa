@@ -1,0 +1,12 @@
+﻿mvtsa.representation.multivariate\_episodes
+===========================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: multivariate_episodes
+
+.. include:: mvtsa.representation.multivariate_episodes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.representation.matrix\_profile
+====================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: matrix_profile
+
+.. include:: mvtsa.representation.matrix_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

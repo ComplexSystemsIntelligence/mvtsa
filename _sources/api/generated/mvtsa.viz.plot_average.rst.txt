@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_average
+=======================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_average
+
+.. include:: mvtsa.viz.plot_average.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

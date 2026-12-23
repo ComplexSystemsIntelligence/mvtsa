@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.matched\_accuracy
+==================================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: matched_accuracy
+
+.. include:: mvtsa.evaluation.matched_accuracy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿mvtsa.segmentation.boundary\_agreement
+======================================
+
+.. currentmodule:: mvtsa.segmentation
+
+.. autofunction:: boundary_agreement
+
+.. include:: mvtsa.segmentation.boundary_agreement.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

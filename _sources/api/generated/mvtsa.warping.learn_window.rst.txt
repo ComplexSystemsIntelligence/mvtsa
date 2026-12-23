@@ -1,0 +1,12 @@
+﻿mvtsa.warping.learn\_window
+===========================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: learn_window
+
+.. include:: mvtsa.warping.learn_window.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

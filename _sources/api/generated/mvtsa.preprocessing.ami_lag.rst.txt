@@ -1,0 +1,12 @@
+﻿mvtsa.preprocessing.ami\_lag
+============================
+
+.. currentmodule:: mvtsa.preprocessing
+
+.. autofunction:: ami_lag
+
+.. include:: mvtsa.preprocessing.ami_lag.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

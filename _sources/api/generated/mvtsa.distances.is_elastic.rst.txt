@@ -1,0 +1,12 @@
+﻿mvtsa.distances.is\_elastic
+===========================
+
+.. currentmodule:: mvtsa.distances
+
+.. autofunction:: is_elastic
+
+.. include:: mvtsa.distances.is_elastic.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

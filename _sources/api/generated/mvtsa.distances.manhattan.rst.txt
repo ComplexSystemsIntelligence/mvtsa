@@ -1,0 +1,12 @@
+﻿mvtsa.distances.manhattan
+=========================
+
+.. currentmodule:: mvtsa.distances
+
+.. autofunction:: manhattan
+
+.. include:: mvtsa.distances.manhattan.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

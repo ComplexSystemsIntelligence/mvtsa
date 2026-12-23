@@ -1,0 +1,12 @@
+﻿mvtsa.warping.lb\_kim
+=====================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: lb_kim
+
+.. include:: mvtsa.warping.lb_kim.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

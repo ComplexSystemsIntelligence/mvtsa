@@ -1,0 +1,6 @@
+﻿mvtsa.viz.OKABE\_ITO
+====================
+
+.. currentmodule:: mvtsa.viz
+
+.. autodata:: OKABE_ITO

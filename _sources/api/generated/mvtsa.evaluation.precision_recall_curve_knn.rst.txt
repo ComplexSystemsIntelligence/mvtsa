@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.precision\_recall\_curve\_knn
+==============================================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: precision_recall_curve_knn
+
+.. include:: mvtsa.evaluation.precision_recall_curve_knn.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

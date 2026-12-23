@@ -1,0 +1,12 @@
+﻿mvtsa.mlops.data\_fingerprint
+=============================
+
+.. currentmodule:: mvtsa.mlops
+
+.. autofunction:: data_fingerprint
+
+.. include:: mvtsa.mlops.data_fingerprint.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

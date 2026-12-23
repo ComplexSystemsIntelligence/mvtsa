@@ -1,0 +1,6 @@
+﻿mvtsa.viz.CATEGORICAL
+=====================
+
+.. currentmodule:: mvtsa.viz
+
+.. autodata:: CATEGORICAL

@@ -1,0 +1,12 @@
+﻿mvtsa.viz.plot\_critical\_difference
+====================================
+
+.. currentmodule:: mvtsa.viz
+
+.. autofunction:: plot_critical_difference
+
+.. include:: mvtsa.viz.plot_critical_difference.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

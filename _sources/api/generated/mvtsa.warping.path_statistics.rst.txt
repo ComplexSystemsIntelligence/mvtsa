@@ -1,0 +1,12 @@
+﻿mvtsa.warping.path\_statistics
+==============================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: path_statistics
+
+.. include:: mvtsa.warping.path_statistics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

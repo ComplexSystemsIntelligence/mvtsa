@@ -1,0 +1,12 @@
+﻿mvtsa.representation.eros\_weights
+==================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: eros_weights
+
+.. include:: mvtsa.representation.eros_weights.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

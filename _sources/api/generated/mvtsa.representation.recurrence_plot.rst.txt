@@ -1,0 +1,12 @@
+﻿mvtsa.representation.recurrence\_plot
+=====================================
+
+.. currentmodule:: mvtsa.representation
+
+.. autofunction:: recurrence_plot
+
+.. include:: mvtsa.representation.recurrence_plot.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

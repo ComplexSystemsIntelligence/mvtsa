@@ -1,0 +1,12 @@
+﻿mvtsa.evaluation.mean\_average\_precision
+=========================================
+
+.. currentmodule:: mvtsa.evaluation
+
+.. autofunction:: mean_average_precision
+
+.. include:: mvtsa.evaluation.mean_average_precision.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

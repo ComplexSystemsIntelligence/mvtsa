@@ -1,0 +1,12 @@
+﻿mvtsa.warping.window\_mask
+==========================
+
+.. currentmodule:: mvtsa.warping
+
+.. autofunction:: window_mask
+
+.. include:: mvtsa.warping.window_mask.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
