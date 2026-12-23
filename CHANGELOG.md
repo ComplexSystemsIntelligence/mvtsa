@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.2 (2026-12-23)
+
+* Fixed: `visibility_graph` of decimal data. A sample on the line of sight blocks the
+  view, but rounding could hide or create such ties; slopes whose rounding intervals
+  overlap now count as equal, and the graph equals that of the same data stored as integers.
+* Fixed: the matrix profile and the T2 statistic of the PCA models used an absolute floor
+  (1e-12) for variances, so data on a very small scale gave a different result. The floors
+  are relative now.
+* Results that may change: visibility graphs of series rounded to a few decimals, and data
+  with a standard deviation of about 1e-5 or less. The gallery and the book are unchanged.
+
 ## 1.0.1 (2026-11-29)
 
 * The PCA cost with the Q statistic keeps at most `n - 1` components: a

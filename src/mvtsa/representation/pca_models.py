@@ -179,8 +179,13 @@ class PCAModel:
         S = self.transform(X)
         if not scaled:
             return np.einsum("ij,ij->i", S, S)
-        lam = np.maximum(self.eigenvalues_[: self.n_components_], 1e-12)
+        lam = self._score_variances()
         return np.einsum("ij,ij->i", S / lam, S)
+
+    def _score_variances(self) -> np.ndarray:
+        """Variances of the scores with a floor relative to the largest one."""
+        lam = self.eigenvalues_
+        return np.maximum(lam[: self.n_components_], 1e-12 * (float(np.max(lam)) or 1.0))
 
     def contributions(self, X, statistic: str = "Q") -> np.ndarray:
         """Contribution of every variable to :math:`Q` or :math:`T^2` at every
@@ -189,7 +194,7 @@ class PCAModel:
         if statistic.upper() == "Q":
             R = Z - Z @ self.components_ @ self.components_.T
             return R**2
-        lam = np.maximum(self.eigenvalues_[: self.n_components_], 1e-12)
+        lam = self._score_variances()
         S = Z @ self.components_
         return Z * ((S / lam) @ self.components_.T)
 

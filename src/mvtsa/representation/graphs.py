@@ -37,8 +37,13 @@ def _uni(x):
 
 def visibility_graph(x) -> nx.Graph:
     """Natural visibility graph (divide and conquer, :math:`O(T\\log T)` on
-    average)."""
+    average).
+
+    A sample on the line of sight blocks the view. Slopes that differ by less
+    than their rounding error count as equal, so the graph of decimal data is
+    that of the same data stored as integers."""
     v = _uni(x)
+    eps = 8 * np.finfo(float).eps
     T = len(v)
     G = nx.Graph()
     G.add_nodes_from((i, {"value": float(v[i])}) for i in range(T))
@@ -48,12 +53,14 @@ def visibility_graph(x) -> nx.Graph:
             return
         k = lo + int(np.argmax(v[lo:hi + 1]))
         for side in (range(k - 1, lo - 1, -1), range(k + 1, hi + 1)):
-            max_slope = -np.inf
+            blocked = -np.inf  # largest upper bound of the slopes so far
             for j in side:
-                s = (v[j] - v[k]) / abs(j - k)
-                if s > max_slope:
+                dt = abs(j - k)
+                s = (v[j] - v[k]) / dt
+                tol = eps * (abs(v[j]) + abs(v[k])) / dt  # rounding error of the slope
+                if s - tol > blocked:
                     G.add_edge(k, j)
-                    max_slope = s
+                blocked = max(blocked, s + tol)
         rec(lo, k - 1)
         rec(k + 1, hi)
 
