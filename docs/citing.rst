@@ -10,7 +10,7 @@ the original publications of the methods you use — every docstring, the
    `doi:10.5281/zenodo.24646850 <https://doi.org/10.5281/zenodo.24646850>`__.
 
 The DOI `10.5281/zenodo.24646850 <https://doi.org/10.5281/zenodo.24646850>`__ always resolves to the latest
-version; version 1.0 is `10.5281/zenodo.24646851 <https://doi.org/10.5281/zenodo.24646851>`__. The book is
+version; version 1.0.2 is `10.5281/zenodo.25567365 <https://doi.org/10.5281/zenodo.25567365>`__. The book is
 
    J. Abonyi, *Segmentation, Warping and Clustering of Multivariate Time Series in
    Python: The mvtsa toolbox*, version 1.0, University of Pannonia, 2026.

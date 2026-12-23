@@ -5,6 +5,13 @@ title: "mvtsa: segmentation, warping and clustering of multivariate time series 
 version: "1.0.2"
 date-released: 2026-12-23
 doi: 10.5281/zenodo.24646850
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25567365"
+    description: "Version 1.0.2 (Zenodo)"
+  - type: doi
+    value: "10.5281/zenodo.24646850"
+    description: "All versions (Zenodo concept DOI)"
 license: MIT
 repository-code: "https://github.com/ComplexSystemsIntelligence/mvtsa"
 url: "https://complexsystemsintelligence.github.io/mvtsa"

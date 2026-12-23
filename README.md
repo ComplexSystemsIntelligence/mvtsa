@@ -73,7 +73,7 @@ labels = mv.clustering.KMedoids(6, metric="precomputed").fit(D).labels_
 
 J. Abonyi, *mvtsa: segmentation, warping and clustering of multivariate time
 series in Python*, 2026. Zenodo, [doi:10.5281/zenodo.24646850](https://doi.org/10.5281/zenodo.24646850)
-(all versions; version 1.0 is [doi:10.5281/zenodo.24646851](https://doi.org/10.5281/zenodo.24646851)) —
+(all versions; version 1.0.2 is [doi:10.5281/zenodo.25567365](https://doi.org/10.5281/zenodo.25567365)) —
 together with the original publications of the methods you use (see
 `CITATION.cff` and the method lineage page of the documentation).
 
